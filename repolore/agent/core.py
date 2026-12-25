@@ -117,7 +117,7 @@ class Notebook:
             parts.append("files_changed: " + ", ".join(n["files_changed"]))
         for c in (n.get("comments") or [])[:40]:
             if isinstance(c, dict):
-                who = c.get("author") or c.get("user") or (c.get("meta") or {}).get("author") if isinstance(c.get("meta"), dict) else c.get("author")
+                who = c.get("author") or c.get("user")
                 parts.append(f"comment by {who} at {c.get('created_at')}: {_trunc(str(c.get('body') or ''), 1500)}")
         return _trunc("\n".join(str(p) for p in parts), 8000)
 
@@ -260,7 +260,7 @@ class Notebook:
             path = result.get("path")
             own = result.get("owners")
             self.add(f"file:{path}", "file", path, self.url_for(f"file:{path}"),
-                     f"owners({path}) = {_dump(own, 4000)}", tool)
+                     _owners_summary(path, own), tool, full=True)
             self._ids_in(own, tool, f"file:{path}")
             for c in result.get("top_commits_by_surviving_lines") or []:
                 self.add(c["id"], "commit", c.get("subject", ""), self.url_for(c["id"]),
@@ -294,6 +294,27 @@ class Notebook:
 # --------------------------------------------------------------------------
 # Prompts / schemas
 # --------------------------------------------------------------------------
+def _owners_summary(path: str, own) -> str:
+    if not isinstance(own, dict):
+        return f"owners({path}) = {_dump(own, 3000)}"
+    lines = [f"Ownership data for {path}:"]
+    if own.get("codeowners_file"):
+        lines.append(f"CODEOWNERS file: {own['codeowners_file']}; matching rule: {_dump(own.get('codeowners_rule'), 300)}; code owners: {own.get('codeowners')}")
+    else:
+        lines.append("This repository has no CODEOWNERS file, so no one is formally designated as owner.")
+    total = own.get("blame_total_lines")
+    lines.append(f"git blame at HEAD ({total} lines): share of surviving lines by author:")
+    for b in (own.get("blame") or [])[:10]:
+        lines.append(f"  {b.get('owner')}: {b.get('lines')} lines ({round(100 * (b.get('share') or 0), 1)}%)")
+    lines.append("commits that modified the file, by author:")
+    for c in (own.get("commits") or [])[:10]:
+        lines.append(f"  {c.get('owner')}: {c.get('commits')} commits")
+    lines.append("combined ranking (blame share, commit share, CODEOWNERS):")
+    for c in (own.get("ranked") or [])[:10]:
+        lines.append(f"  {c.get('owner')}: score {c.get('score')}, blame_lines {c.get('blame_lines')}, commits {c.get('commits')}")
+    return "\n".join(lines)
+
+
 def _tools_doc() -> str:
     return "\n".join(f"- {name}: {spec['description']}" for name, spec in TOOL_SPECS.items())
 
@@ -373,7 +394,7 @@ Return JSON."""
 
 
 def _decide(llm: LLM, repo: str, question: str, plan: dict, trace: list[dict], nb: Notebook,
-            step: int, max_steps: int) -> dict:
+            step: int, max_steps: int, force: bool = False) -> dict:
     trace_txt = "\n".join(
         f"step {t['step']}: {t['tool']}({json.dumps(t['args'], ensure_ascii=False)}) -> {t['result_summary']}" for t in trace
     ) or "(none yet)"
@@ -398,6 +419,7 @@ Guidance:
 - For "was it reverted" questions, look for reverts edges, and use search/git_log with "revert".
 - Do not repeat a call with the same arguments.
 - If the question names something that does not exist in this repo, confirm with searches and finish.
+{"You stopped before investigating. Choose the most useful next tool calls now (done must be false)." if force else ""}
 Return JSON: {{"thought": "...", "actions": [{{"tool": "...", "args": {{...}}}}], "done": false}}"""
     res = llm.complete([{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}], json_schema=ACTION_SCHEMA)
     if not isinstance(res, dict):
@@ -410,6 +432,8 @@ WRITER_RULES = """Writing rules:
 - Every sentence that states a fact (a reason, a person, a date, a PR/issue/commit, a behaviour) must end with one or more citation markers of the form [[id]], using ids exactly as they appear in brackets in the evidence, e.g. [[pr:1234]], [[issue:99]], [[commit:<full sha>]], [[file:src/pkg/mod.py@<sha>#L10-L20]].
 - Only cite ids that appear in the evidence. Never invent ids, numbers or quotes.
 - Be precise: name PR/issue/commit numbers, authors and dates as given in the evidence. Distinguish who opened a PR from who committed.
+- Ownership questions: if the repo has no CODEOWNERS entry for the file, answer from the ownership data that was retrieved: who wrote most of the lines that survive at HEAD (git blame share) and who made most commits to the file, with the ranking numbers, citing the file node and the top commits. Say plainly that there is no CODEOWNERS file/rule if that is what the data shows. Do not say not found when ownership data is present.
+- Prefer primary sources (the PR/issue that made a change, with its discussion) over release notes when both are in the evidence, and say which PR introduced the change.
 - If the evidence does not answer the question, set not_found=true and answer_markdown="Not found in the history."
 - Keep the answer concise (usually 1-3 short paragraphs or a short list).
 - quotes: for each cited id, copy a short verbatim quote from that evidence item that supports your claim.
@@ -586,10 +610,44 @@ def ask(repo: str, question: str, max_steps: int = 8, on_event: EventFn | None =
     for q in (plan.get("search_queries") or [])[:3]:
         if isinstance(q, str) and q.strip():
             _exec(tb, nb, "search", {"query": q, "k": 8}, trace, step_rec, on_event, seen, "Seed search from the plan.")
+    # open the best seed hits so the loop starts from full PR/issue/commit content, not snippets
+    opened = 0
+    for h in _top_seed_ids(nb):
+        if opened >= 3:
+            break
+        before = len(trace)
+        _exec(tb, nb, "get_node", {"id": h}, trace, step_rec, on_event, seen,
+              "Open the full content of a top search hit.")
+        if len(trace) > before and not trace[-1]["result_summary"].startswith(("error", "duplicate")):
+            opened += 1
     for f in ((plan.get("entities") or {}).get("files") or [])[:2]:
         if isinstance(f, str) and f.strip():
             _exec(tb, nb, "find_files", {"pattern": f.strip().split("/")[-1]}, trace, step_rec, on_event, seen,
                   "Locate the file named in the question.")
+
+    # a single file named in the question, used when the model omits the path argument
+    default_path = None
+    mentioned = [f.strip().lstrip("/") for f in ((plan.get("entities") or {}).get("files") or []) if isinstance(f, str)]
+    mentioned += re.findall(r"[\w./-]+\.(?:py|rst|md|toml|cfg|txt|yml|yaml)", question)
+    resolved = []
+    for f in mentioned:
+        for cand in tb.find_files(f.split("/")[-1]) if tb.clone else []:
+            if cand == f or cand.endswith("/" + f) or "/" not in f:
+                resolved.append(cand)
+    if len(set(resolved)) == 1:
+        default_path = resolved[0]
+    elif mentioned:
+        exact = [c for c in resolved if c in mentioned]
+        if len(set(exact)) == 1:
+            default_path = exact[0]
+
+    # deterministic seeds by question type, using the real graph and git
+    if default_path and plan.get("question_type") in ("who-owns", "when-changed", "regression-hunt", "why"):
+        if plan.get("question_type") == "who-owns":
+            _exec(tb, nb, "owners", {"path": default_path}, trace, step_rec, on_event, seen,
+                  "Get ownership data for the file named in the question.")
+        _exec(tb, nb, "file_history", {"path": default_path}, trace, step_rec, on_event, seen,
+              "Get the change history of the file named in the question.")
 
     # 3. tool loop
     tool_steps = 0
@@ -597,14 +655,20 @@ def ask(repo: str, question: str, max_steps: int = 8, on_event: EventFn | None =
         decision = _decide(llm, repo, question, plan, trace, nb, tool_steps + 1, max_steps)
         thought = str(decision.get("thought") or "")
         actions = decision.get("actions") or []
-        if decision.get("done") or not actions:
+        if decision.get("done") and tool_steps == 0 and plan.get("question_type") != "general" and llm.calls < max_calls - 3:
+            # Don't accept "done" before the loop has done any investigating of its own.
+            decision = _decide(llm, repo, question, plan, trace, nb, 1, max_steps, force=True)
+            thought = str(decision.get("thought") or thought)
+            actions = decision.get("actions") or []
+        if (decision.get("done") and not actions) or not actions:
             rec = step_rec(thought, "stop", {}, "Evidence judged sufficient." if decision.get("done") else "No further actions.")
             _emit(on_event, {"type": "stop", **rec})
             break
         tool_steps += 1
         for a in actions[:3]:
             if isinstance(a, dict):
-                _exec(tb, nb, str(a.get("tool")), a.get("args") or {}, trace, step_rec, on_event, seen, thought)
+                _exec(tb, nb, str(a.get("tool")), a.get("args") or {}, trace, step_rec, on_event, seen, thought,
+                        default_path)
         if len(trace) >= 3 and all("duplicate" in t["result_summary"] for t in trace[-3:]):
             break
 
@@ -643,6 +707,11 @@ def ask(repo: str, question: str, max_steps: int = 8, on_event: EventFn | None =
     return answer
 
 
+def _top_seed_ids(nb: Notebook) -> list[str]:
+    ids = [k for k, it in nb.items.items() if "search" in it["tools"] and k.split(":")[0] in ("pr", "issue", "commit")]
+    return ids[:6]
+
+
 def _summarize(tool: str, result: Any) -> str:
     if isinstance(result, list):
         if tool == "search":
@@ -673,9 +742,13 @@ def _summarize(tool: str, result: Any) -> str:
 
 
 def _exec(tb: Toolbox, nb: Notebook, tool: str, args: Any, trace: list[dict], step_rec, on_event, seen: set[str],
-          thought: str) -> None:
+          thought: str, default_path: str | None = None) -> None:
     if not isinstance(args, dict):
         args = {}
+    if tool in ("owners", "file_history", "blame", "read_file") and not args.get("path") and default_path:
+        args = dict(args, path=default_path)
+    if tool == "git_log" and not args.get("path") and default_path and not args.get("grep"):
+        args = dict(args, path=default_path)
     key = tool + json.dumps(args, sort_keys=True, default=str)
     if key in seen:
         summary = "duplicate call skipped"

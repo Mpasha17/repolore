@@ -23,7 +23,7 @@ class ToolError(RuntimeError):
 
 
 def data_root() -> Path:
-    return Path(os.environ.get("REPOLORE_DATA_DIR", "data"))
+    return Path(os.environ.get("REPOLORE_DATA_DIR") or os.environ.get("REPOLORE_DATA") or "data")
 
 
 def normalize_repo(repo: str) -> str:
@@ -110,6 +110,7 @@ class Toolbox:
         self._store = None
         self._retriever = None
         self._head: str | None = None
+        self._git_cache: dict = {}
 
     @property
     def store(self):
@@ -132,9 +133,18 @@ class Toolbox:
     def git(self, *args: str, check: bool = True) -> str:
         if self.clone is None:
             raise ToolError(f"no local git clone found under {self.dir}; re-run 'repolore sync {self.repo}'")
-        p = subprocess.run(
-            ["git", "-C", str(self.clone), *args], capture_output=True, text=True, errors="replace"
-        )
+        key = tuple(args)
+        if key in self._git_cache:
+            rc, out, err = self._git_cache[key]
+        else:
+            p = subprocess.run(
+                ["git", "-C", str(self.clone), *args], capture_output=True, text=True, errors="replace"
+            )
+            rc, out, err = p.returncode, p.stdout, p.stderr
+            if rc == 0:
+                self._git_cache[key] = (rc, out, err)
+        class p:  # noqa: N801 - tiny result holder
+            returncode, stdout, stderr = rc, out, err
         if check and p.returncode != 0:
             raise ToolError(p.stderr.strip()[:500] or f"git {' '.join(args)} failed")
         return p.stdout
