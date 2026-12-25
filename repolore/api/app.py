@@ -18,7 +18,7 @@ import os
 import threading
 import time
 import traceback
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -38,7 +38,7 @@ _jobs_lock = threading.Lock()
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def _token() -> str | None:
@@ -66,9 +66,9 @@ def _db_stats(repo: str) -> dict[str, Any] | None:
             st.close()
         stats["vectors_ready"] = (db.parent / "vectors.npz").exists()
         stats["db_bytes"] = db.stat().st_size
-        stats["db_modified"] = datetime.fromtimestamp(db.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
+        stats["db_modified"] = datetime.fromtimestamp(db.stat().st_mtime, UTC).isoformat(timespec="seconds")
         return stats
-    except Exception as e:  # pragma: no cover - reported, not hidden
+    except Exception as e:  # noqa: BLE001 - reported, not hidden
         return {"error": f"{type(e).__name__}: {e}"}
 
 
@@ -80,7 +80,7 @@ def _run_sync(repo: str, limit: int | None) -> None:
         d = stats.to_dict() if hasattr(stats, "to_dict") else dict(getattr(stats, "__dict__", {}) or stats)
         with _jobs_lock:
             _jobs[repo].update(state="done", finished_at=_now(), stats=json.loads(json.dumps(d, default=str)))
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - recorded/reported to the caller
         with _jobs_lock:
             _jobs[repo].update(state="error", finished_at=_now(), error=f"{type(e).__name__}: {e}")
         traceback.print_exc()
@@ -175,7 +175,7 @@ def ask_endpoint(body: AskIn) -> dict[str, Any]:
     repo = _norm(body.repo)
     try:
         return ask(repo, body.question, max_steps=body.max_steps)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - recorded/reported to the caller
         raise _ask_errors(e) from None
 
 
@@ -199,7 +199,7 @@ async def ask_stream(repo: str = Query(...), question: str = Query(..., min_leng
         try:
             ans = ask(repo_n, question, max_steps=max_steps, on_event=on_event)
             loop.call_soon_threadsafe(q.put_nowait, ("result", ans))
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - recorded/reported to the caller
             err = _ask_errors(e)
             loop.call_soon_threadsafe(q.put_nowait, ("error", {"status": err.status_code, "detail": err.detail}))
 
@@ -210,7 +210,7 @@ async def ask_stream(repo: str = Query(...), question: str = Query(..., min_leng
         while True:
             try:
                 kind, payload = await asyncio.wait_for(q.get(), timeout=15)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 yield ": keepalive\n\n"
                 continue
             if kind == "event":

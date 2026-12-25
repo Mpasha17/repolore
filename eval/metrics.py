@@ -1,7 +1,6 @@
 """Scoring for the RepoLore eval. Gold labels come from eval/data/questions.json (real history)."""
 from __future__ import annotations
 
-import json
 import re
 import subprocess
 from typing import Any
@@ -26,9 +25,9 @@ def canon_id(tb: Toolbox, cid: str) -> str | None:
         sha = base.split(":", 1)[1]
         if re.fullmatch(r"[0-9a-fA-F]{6,40}", sha):
             p = subprocess.run(["git", "-C", str(tb.clone), "cat-file", "-e", f"{sha}^{{commit}}"],
-                               capture_output=True)
+                               capture_output=True, check=False)
             if p.returncode == 0:
-                full = subprocess.run(["git", "-C", str(tb.clone), "rev-parse", sha], capture_output=True, text=True)
+                full = subprocess.run(["git", "-C", str(tb.clone), "rev-parse", sha], capture_output=True, text=True, check=False)
                 return "commit:" + full.stdout.strip()
     r = tb.resolve_node_id(base)
     return r
@@ -67,10 +66,10 @@ def exact_match(item: dict, answer: str, cited: list[str]) -> bool:
     low = text.lower()
     cat = item["category"]
     if cat == "why":
-        pr = [g for g in item["gold_ids"] if g.startswith("pr:")][0].split(":")[1]
+        pr = next(g for g in item["gold_ids"] if g.startswith("pr:")).split(":")[1]
         return bool(re.search(rf"(?<![\d]){pr}(?![\d])", text)) or matches_any(f"pr:{pr}", cited)
     if cat == "revert":
-        sha = [g for g in item["gold_ids"] if g.startswith("commit:")][0].split(":")[1]
+        sha = next(g for g in item["gold_ids"] if g.startswith("commit:")).split(":")[1]
         prs = [g.split(":")[1] for g in item["gold_ids"] if g.startswith("pr:")]
         found = sha[:7] in low or any(matches_any(c, [f"commit:{sha}"]) for c in cited)
         found = found or any(re.search(rf"(?<![\d]){p}(?![\d])", text) for p in prs)
@@ -103,7 +102,7 @@ def _evidence(tb: Toolbox, cid: str, limit: int = 2500) -> str:
     if n is None:
         if cid.startswith("commit:") and tb.clone:
             p = subprocess.run(["git", "-C", str(tb.clone), "show", "-s", "--format=%H%n%an %ad%n%B", cid[7:]],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, check=False)
             return p.stdout[:limit]
         return ""
     txt = f"{n.get('title') or ''}\n{n.get('body') or ''}"

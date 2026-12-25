@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Real GitHub API access for the small real sync tests.
+      GITHUB_TOKEN: ${{ github.token }}
+      # LLM tests call the real provider only when a key secret is configured; otherwise they skip.
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest ruff
+      - name: Lint (errors that break the code, whole repo)
+        run: ruff check --select E9,F63,F7,F82 repolore eval tests
+      - name: Lint (full rule set for the API, eval runner and their tests)
+        run: ruff check eval/metrics.py eval/variants.py eval/run_eval.py eval/report.py repolore/api tests/test_api_eval.py
+      - name: Tests (real GitHub sync; LLM tests skip without an LLM secret)
+        run: pytest -q -rs tests

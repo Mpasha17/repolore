@@ -120,7 +120,7 @@ def main() -> None:
             row.update({k: res.get(k) for k in ("answer_markdown", "citations", "retrieved_ids", "context_ids",
                                                 "usage", "latency_s", "confidence", "steps") if k in res})
             row.update(score(tb, item, res, not a.no_judge))
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - recorded/reported to the caller
             row["error"] = f"{type(e).__name__}: {e}"
             row["traceback"] = traceback.format_exc()[-2000:]
             row["latency_s"] = round(time.perf_counter() - t0, 3)
