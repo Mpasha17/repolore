@@ -98,7 +98,11 @@ def test_comments_and_releases_match_github(small_db, gh):
     assert stored == api_comments == 3
     api_rel = {r["tag_name"] for r in gh.paginate(f"/repos/{SMALL_REPO}/releases")}
     stored_rel = {r[0] for r in q(small_db, "SELECT key FROM nodes WHERE type='release'")}
-    assert stored_rel == api_rel
+    assert api_rel <= stored_rel
+    # Releases published only as git tags are stored too (moving series tags such as 1.x are not releases).
+    clone = small_db.parent / "repo"
+    tags = {t for t in git(clone, "tag").split() if not t.endswith(".x")}
+    assert stored_rel == api_rel | tags
 
 
 def test_interrupted_sync_resumes_from_checkpoint(data_dir, tmp_path):
@@ -129,3 +133,48 @@ def test_interrupted_sync_resumes_from_checkpoint(data_dir, tmp_path):
     assert stats["nodes"]["commit"] == 30 and stats["nodes"]["pr"] >= 30
     assert q(db, "SELECT value FROM meta WHERE key='sync_progress'") == []
     assert q(db, "SELECT COUNT(*) FROM nodes WHERE type IN ('issue','pr') AND title IS NULL")[0][0] == 0
+
+
+def test_tag_only_releases_are_real_git_tags(small_db, gh):
+    """Every release node is a real GitHub release or a real git tag, and tag-only releases link their commits."""
+    api_rel = {r["tag_name"] for r in gh.paginate(f"/repos/{SMALL_REPO}/releases")}
+    clone = small_db.parent / "repo"
+    tags = set(git(clone, "tag").split())
+    rows = q(small_db, "SELECT key, meta_json FROM nodes WHERE type='release'")
+    tag_only = {k for k, m in rows if '"git_tag"' in (m or "")}
+    assert tag_only, "pallets/markupsafe has releases that exist only as git tags"
+    assert tag_only == (tags - api_rel) - {t for t in tags if t.endswith(".x")}
+    for k, m in rows:
+        assert k in api_rel or k in tags
+    for k in tag_only:
+        sha = git(clone, "rev-list", "-n", "1", k).strip()
+        meta = json.loads(dict(rows)[k])
+        assert meta["tagged_commit"] == sha
+        # The limited sync stores only the 40 most recent commits; a tag whose commits are all older
+        # than that window has no stored commit to link.
+        window = git(clone, "rev-list", k).split()
+        stored = {r[0] for r in q(small_db, "SELECT key FROM nodes WHERE type='commit'")}
+        linked = q(small_db, "SELECT COUNT(*) FROM edges WHERE type='part_of_release' AND dst=?", f"release:{k}")[0][0]
+        if set(window) & stored:
+            assert linked >= 1, k
+
+
+def test_ownership_documents_match_git_blame(small_db):
+    """File ownership documents come from real git blame and name the top blame author."""
+    clone = small_db.parent / "repo"
+    path = "src/markupsafe/__init__.py"
+    body = q(small_db, "SELECT body FROM nodes WHERE id=?", f"file:{path}")[0][0]
+    assert body and "git blame" in body
+    out = git(clone, "blame", "--line-porcelain", "HEAD", "--", path)
+    emails = [l[len("author-mail "):].strip().strip("<>").lower() for l in out.splitlines() if l.startswith("author-mail ")]
+    idents = dict(q(small_db, "SELECT email, login FROM identities"))
+    counts = {}
+    for e in emails:
+        who = idents.get(e) or e
+        counts[who] = counts.get(who, 0) + 1
+    top = max(counts.items(), key=lambda kv: kv[1])[0]
+    assert f"largest share of the lines currently in {path} is {top} (" in body, body
+    owns = q(small_db, "SELECT src FROM edges WHERE type='owns' AND dst=? ORDER BY json_extract(meta_json, '$.rank')", f"file:{path}")
+    assert owns and owns[0][0] == f"person:{top}"
+    chunks = q(small_db, "SELECT text FROM chunks WHERE node_id=? AND source='ownership'", f"file:{path}")
+    assert chunks and chunks[0][0] == body

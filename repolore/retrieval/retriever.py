@@ -115,6 +115,10 @@ def build_index(conn: sqlite3.Connection, db_path: str | Path, log=print, embed_
         title = n["title"] or n["key"] or n["id"]
         if n["type"] == "file":
             add(f"{n['id']}#path", n["id"], "file", "title", n["key"], n["key"], n["url"])
+            if n["body"]:
+                # Code-ownership document (git blame + commit history), see ingest/ownership.py.
+                add(f"{n['id']}#ownership", n["id"], "file", "ownership", f"Code ownership of {n['key']}",
+                    n["body"], n["url"])
             continue
         if n["type"] == "person":
             continue

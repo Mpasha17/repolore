@@ -13,9 +13,11 @@ jobs:
     env:
       # Real GitHub API access for the small real sync tests.
       GITHUB_TOKEN: ${{ github.token }}
-      # LLM tests call the real provider only when a key secret is configured; otherwise they skip.
+      # LLM tests call the real providers when the key secrets are configured; otherwise they skip.
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      # Pin Gemini to a model with its own free-tier quota; Groq stays the fallback with its own model.
+      REPOLORE_GEMINI_MODEL: gemini-3.1-flash-lite
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,5 +32,31 @@ jobs:
         run: ruff check --target-version py313 --select E9,F63,F7,F82 repolore eval tests
       - name: Lint (full rule set for the API, eval runner and their tests)
         run: ruff check eval/metrics.py eval/variants.py eval/run_eval.py eval/report.py repolore/api tests/test_api_eval.py
-      - name: Tests (real GitHub sync; LLM tests skip without an LLM secret)
+      - name: Tests (real GitHub sync of pallets/markupsafe; real LLM calls when a key secret is configured)
         run: pytest -q -rs tests
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t repolore:ci .
+      - name: Start container
+        run: docker run -d --name repolore -p 8000:8000 repolore:ci
+      - name: Smoke test /health
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/health; then echo; echo "healthy after $i tries"; exit 0; fi
+            sleep 2
+          done
+          echo "container did not become healthy"
+          docker logs repolore
+          exit 1
+      - name: Smoke test web UI and repo list
+        run: |
+          curl -fsS -o /dev/null -w 'GET / -> %{http_code}\n' http://127.0.0.1:8000/
+          curl -fsS http://127.0.0.1:8000/api/repos; echo
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs repolore || true

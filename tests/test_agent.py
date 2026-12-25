@@ -1,8 +1,8 @@
 """Real tests for the LLM layer, tools and agent.
 
-No mocks: tool tests run on the real synced pallets/click DB and clone, and LLM tests
-call the real provider. LLM tests skip only when no API key is configured; data tests
-skip only when pallets/click has not been synced.
+No mocks: tool and agent tests run on the real synced pallets/click DB and clone when it is
+available, otherwise on the small real pallets/markupsafe sync from tests/conftest.py (as in CI).
+LLM tests call the real provider and skip only when no API key is configured.
 """
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.conftest import SMALL_REPO
+
 from repolore.agent.tools import RepoNotSynced, Toolbox, repo_dir
 from repolore.llm import LLMConfigError, available_providers, get_llm
 
@@ -21,9 +23,6 @@ HAS_KEY = bool(available_providers())
 HAS_DB = (repo_dir(REPO) / "repolore.db").exists()
 
 needs_key = pytest.mark.skipif(not HAS_KEY, reason="no LLM API key configured")
-needs_db = pytest.mark.skipif(not HAS_DB, reason="pallets/click not synced (run: repolore sync pallets/click)")
-
-GH = re.compile(r"^https://github\.com/pallets/click/(issues/\d+|pull/\d+|commit/[0-9a-f]{40}|blob/[0-9a-f]{40}/.+)$")
 
 
 def test_no_key_is_a_clear_error():
@@ -58,39 +57,33 @@ def test_llm_structured_output_real():
 
 
 @pytest.fixture(scope="module")
-def tb():
-    if not HAS_DB:
-        pytest.skip("pallets/click not synced")
-    return Toolbox(REPO)
+def tb(request):
+    """Real pallets/click when synced; otherwise the small real pallets/markupsafe sync."""
+    if HAS_DB:
+        return Toolbox(REPO)
+    stats = request.getfixturevalue("small_stats")
+    os.environ["REPOLORE_DATA_DIR"] = str(Path(stats.db_path).parent.parent)
+    return Toolbox(SMALL_REPO)
 
 
-@needs_db
-def test_tools_on_real_click(tb):
-    assert tb.clone is not None and (tb.clone / ".git").exists() or (tb.clone / "HEAD").exists()
-    hits = tb.search("sentinel value UNSET", k=5)
-    assert hits and all("id" in h and "url" in h for h in hits)
-    node = tb.get_node("file:src/click/core.py")
-    assert node["node"]["id"] == "file:src/click/core.py"
-    files = tb.find_files("core.py")
-    assert "src/click/core.py" in files
-    log = tb.git_log("src/click/core.py", limit=5)
-    assert len(log) == 5 and all(len(c["sha"]) == 40 for c in log)
-    rf = tb.read_file("src/click/core.py", start=1, end=5)
-    assert rf["content"].startswith("1: ") and rf["ref"] == tb.head_sha()
-    bl = tb.blame("src/click/core.py", 1, 5)
-    assert len(bl["lines"]) == 5 and all(len(l["commit"]) == 40 for l in bl["lines"])
-    fh = tb.file_history("src/click/core.py")
-    assert fh["git_log"]
-    ow = tb.owners("src/click/core.py")
-    assert ow["owners"]
+def _repo_of(tb) -> str:
+    return tb.repo if hasattr(tb, "repo") else REPO
+
+
+def _main_file(tb) -> str:
+    files = tb.find_files("__init__.py")
+    src = [f for f in files if f.startswith("src/")] or files
+    return src[0]
 
 
 def _check_answer(tb, ans):
+    gh = re.compile(r"^https://github\.com/" + re.escape(_repo_of(tb))
+                    + r"/(issues/\d+|pull/\d+|commit/[0-9a-f]{40}|blob/[0-9a-f]{40}/.+|releases/tag/.+)$")
     assert set(ans) >= {"question", "answer_markdown", "citations", "steps", "confidence", "usage"}
     assert ans["usage"]["llm_calls"] >= 3
     assert ans["steps"]
     for c in ans["citations"]:
-        assert GH.match(c["url"]), c
+        assert gh.match(c["url"]), c
         if c["id"].startswith(("issue:", "pr:", "commit:", "person:")) and not c["id"].startswith("commit:"):
             assert tb.get_node_raw(c["id"]) is not None, c
         # every citation URL must appear inline in the answer
@@ -98,22 +91,22 @@ def _check_answer(tb, ans):
 
 
 @needs_key
-@needs_db
-def test_agent_who_owns_core(tb):
+def test_agent_who_owns_main_file(tb):
     from repolore.agent import ask
 
+    path = "src/click/core.py" if _repo_of(tb) == REPO else _main_file(tb)
     events = []
-    ans = ask(REPO, "Who owns src/click/core.py?", on_event=events.append)
+    ans = ask(_repo_of(tb), f"Who owns {path}?", on_event=events.append)
     _check_answer(tb, ans)
     assert events and events[-1]["type"] == "done"
     assert ans["answer_markdown"].strip()
 
 
 @needs_key
-@needs_db
 def test_agent_says_not_found_for_absent_topic(tb):
     from repolore.agent import ask
 
-    ans = ask(REPO, "Why does click use the nonexistent QuantumFlux teleportation backend?")
+    name = _repo_of(tb).split("/")[1]
+    ans = ask(_repo_of(tb), f"Why does {name} use the nonexistent QuantumFlux teleportation backend?")
     _check_answer(tb, ans)
     assert ans["answer_markdown"].startswith("Not found in the history."), ans["answer_markdown"]

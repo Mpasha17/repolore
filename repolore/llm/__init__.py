@@ -95,15 +95,25 @@ def _is_network_error(e: Exception) -> bool:
     return type(e).__name__ in {"ConnectError", "ReadTimeout", "RemoteProtocolError", "ServerError"}
 
 
-def _retry_after(headers) -> float | None:
-    if not headers:
-        return None
-    val = headers.get("retry-after")
-    if val:
-        try:
-            return min(90.0, float(val))
-        except ValueError:
-            return None
+def _retry_after(headers, body: str = "") -> float | None:
+    """Seconds to wait before retrying: Retry-After header, Groq x-ratelimit-reset-tokens, or
+    the provider's 'Please try again in 12.3s' message."""
+    if headers:
+        val = headers.get("retry-after")
+        if val:
+            try:
+                return min(90.0, float(val))
+            except ValueError:
+                pass
+    m = re.search(r"try again in\s+(?:(\d+)m)?([\d.]+)s", body or "")
+    if m:
+        return min(90.0, float(m.group(1) or 0) * 60 + float(m.group(2)) + 0.5)
+    if headers:
+        val = headers.get("x-ratelimit-reset-tokens")
+        if val:
+            m2 = re.fullmatch(r"(?:(\d+)m)?([\d.]+)s", val.strip())
+            if m2:
+                return min(90.0, float(m2.group(1) or 0) * 60 + float(m2.group(2)) + 0.5)
     return None
 
 
@@ -323,7 +333,7 @@ class _OpenAICompatLLM(LLM):
                     body.pop("response_format", None)
                     r = client.post(f"{self.base_url}/chat/completions", headers=self._headers(), json=body)
         if r.status_code == 429 or r.status_code >= 500:
-            raise _Retryable(r.status_code, r.text, _retry_after(r.headers))
+            raise _Retryable(r.status_code, r.text, _retry_after(r.headers, r.text))
         if r.status_code == 402:
             raise LLMError(f"{self.provider} ({self.model}) HTTP 402: insufficient credit. {r.text[:200]}")
         if r.status_code >= 400:
@@ -341,6 +351,7 @@ class GroqLLM(_OpenAICompatLLM):
     base_url = "https://api.groq.com/openai/v1"
 
     def __init__(self, model: str | None = None, api_key: str | None = None, **kw):
+        kw.setdefault("max_retries", int(os.environ.get("REPOLORE_GROQ_MAX_RETRIES", "8")))
         super().__init__(model or os.environ.get("REPOLORE_GROQ_MODEL") or "qwen/qwen3.8-27b",
                          api_key or os.environ.get("GROQ_API_KEY", ""), **kw)
 

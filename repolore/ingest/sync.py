@@ -609,6 +609,41 @@ class _Sync:
                          "author": (rel.get("author") or {}).get("login")})
             n += 1
         self.fetched["releases"] = n
+        self.sync_tag_releases()
+        self.conn.commit()
+
+    def sync_tag_releases(self) -> None:
+        """Create release nodes for git tags that have no GitHub Release object.
+
+        Older releases were often published only as git tags (for example click 7.0 or httpx 0.10.0).
+        Moving series tags such as ``7.x`` are not releases and are skipped.
+        """
+        have = {r["key"] for r in self.conn.execute("SELECT key FROM nodes WHERE type='release'")}
+        out = gitlocal.git(
+            self.clone_path, "for-each-ref", "refs/tags",
+            "--format=%(refname:short)%1f%(creatordate:iso-strict)%1f%(contents:subject)%1f%(*objectname)%1f%(objectname)")
+        added = 0
+        for line in out.split("\n"):
+            if not line.strip():
+                continue
+            tag, date, subject, peeled, obj = (line.split("\x1f") + [""] * 5)[:5]
+            if tag in have or tag.endswith(".x") or not re.search(r"\d", tag):
+                continue
+            sha = peeled or obj
+            try:
+                created = datetime.fromisoformat(date.replace("Z", "+00:00")).astimezone(timezone.utc).strftime(
+                    "%Y-%m-%dT%H:%M:%SZ")
+            except ValueError:
+                created = None
+            body = (f"Release {tag} of {self.repo}, published as the git tag {tag} (no GitHub Release object). "
+                    f"Tagged commit {sha}.")
+            if subject and not subject.startswith("commit "):
+                body += f"\n\nTag message: {subject}"
+            upsert_node(self.conn, f"release:{tag}", "release", tag, tag, body,
+                        f"{self.base_url}/releases/tag/{tag}", created,
+                        {"source": "git_tag", "tagged_commit": sha})
+            added += 1
+        self.fetched["tag_only_releases"] = added
         self.conn.commit()
 
     def sync_codeowners(self) -> None:
@@ -719,6 +754,8 @@ class _Sync:
                 rels.append((row["created_at"] or "", row["id"], row["key"], sha))
         rels.sort()
         known = {r["key"] for r in self.conn.execute("SELECT key FROM nodes WHERE type='commit'")}
+        # Rebuild: adding tag-only releases changes which release a commit belongs to.
+        self.conn.execute("DELETE FROM edges WHERE type='part_of_release'")
         prev_sha = None
         for _, rid, tag, sha in rels:
             if sha in known:
@@ -786,6 +823,8 @@ class _Sync:
         self._phase("codeowners", self.sync_codeowners)
         self._phase("placeholders", self.fill_placeholders)
         self._phase("links", self._link_all)
+        from .ownership import build_ownership
+        self._phase("ownership", lambda: self.fetched.__setitem__("ownership_files", build_ownership(self.db_path, log=self.log)))
         if self.build_index:
             from ..retrieval.retriever import build_index
             self.fetched["chunks"] = build_index(self.conn, self.db_path, log=self.log)
