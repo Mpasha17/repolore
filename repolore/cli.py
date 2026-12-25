@@ -27,9 +27,12 @@ def _sync(args) -> int:
     repo = normalize_repo(args.repo)
     try:
         from repolore.ingest import sync
-    except ImportError as e:
-        print(f"error: the ingest module is not available: {e}", file=sys.stderr)
-        return 2
+    except ImportError:
+        try:
+            from repolore.ingest.sync import sync
+        except ImportError as e:
+            print(f"error: the ingest module is not available: {e}", file=sys.stderr)
+            return 2
     stats = sync(repo, _github_token(), since=args.since, limit=args.limit)
     if hasattr(stats, "__dict__") and not isinstance(stats, dict):
         stats = {k: v for k, v in vars(stats).items() if not k.startswith("_")}

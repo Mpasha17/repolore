@@ -245,11 +245,12 @@ class Toolbox:
 
     def file_history(self, path: str) -> dict:
         path = path.strip().lstrip("/")
-        try:
-            rows = _jsonable(list(self.store.file_history(path)))
-        except Exception as e:
-            rows = [{"error": f"graph file_history failed: {e}"}]
-        return {"path": path, "graph_history": rows[:80], "git_log": self.git_log(path, limit=40)}
+        hist = _jsonable(self.store.file_history(path))
+        if isinstance(hist, dict):
+            rows = hist
+        else:
+            rows = {"commits": list(hist or [])}
+        return {"path": path, "graph_history": rows, "git_log": self.git_log(path, limit=40)}
 
     def git_log(self, path: str | None = None, limit: int = 30, grep: str | None = None, ref: str | None = None) -> list[dict]:
         limit = max(1, min(int(limit or 30), 100))

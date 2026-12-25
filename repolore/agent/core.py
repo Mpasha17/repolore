@@ -115,6 +115,10 @@ class Notebook:
             parts.append("meta: " + _dump(meta, 1500))
         if n.get("files_changed"):
             parts.append("files_changed: " + ", ".join(n["files_changed"]))
+        for c in (n.get("comments") or [])[:40]:
+            if isinstance(c, dict):
+                who = c.get("author") or c.get("user") or (c.get("meta") or {}).get("author") if isinstance(c.get("meta"), dict) else c.get("author")
+                parts.append(f"comment by {who} at {c.get('created_at')}: {_trunc(str(c.get('body') or ''), 1500)}")
         return _trunc("\n".join(str(p) for p in parts), 8000)
 
     def _add_node_like(self, d: Any, tool: str, full: bool = False) -> None:
@@ -192,12 +196,34 @@ class Notebook:
             path = result.get("path")
             if path:
                 self.add(f"file:{path}", "file", path, self.url_for(f"file:{path}"), f"file path: {path}", tool)
-            for r in result.get("graph_history") or []:
-                if isinstance(r, dict):
-                    self._add_node_like(r, tool)
-                    for key in ("node", "commit", "pr"):
-                        self._add_node_like(r.get(key), tool)
-                    self._ids_in(r, tool, f"file:{path}")
+            gh = result.get("graph_history") or []
+            if isinstance(gh, dict):
+                lines = []
+                for c in (gh.get("commits") or [])[:60]:
+                    prs = ", ".join(f"{p.get('id')} {p.get('title')!r}" + (
+                        " closes " + ", ".join(i.get("id", "") for i in p.get("closes") or []) if p.get("closes") else "")
+                        for p in c.get("prs") or [])
+                    lines.append(f"{c.get('id')} {c.get('date')} by {c.get('author')}: {c.get('title')}"
+                                 + (f" | PR: {prs}" if prs else ""))
+                    self._add_node_like({"id": c.get("id"), "type": "commit", "title": c.get("title"), "url": c.get("url"),
+                                         "created_at": c.get("date")}, tool)
+                    for p in c.get("prs") or []:
+                        self._add_node_like(dict(p, type="pr"), tool)
+                        for i in p.get("closes") or []:
+                            self._add_node_like(dict(i, type="issue"), tool)
+                for key in ("prs", "issues", "prs_touching"):
+                    for p in gh.get(key) or []:
+                        self._add_node_like(p, tool)
+                if path:
+                    self.add(f"file:{path}", "file", path, self.url_for(f"file:{path}"),
+                             f"history of {path} (commits that modified it, newest first):\n" + "\n".join(lines)
+                             + "\nPRs touching it: " + ", ".join(f"{p.get('id')} {p.get('title')!r}" for p in (gh.get("prs_touching") or [])[:40]),
+                             tool, full=True)
+            else:
+                for r in gh:
+                    if isinstance(r, dict):
+                        self._add_node_like(r, tool)
+                        self._ids_in(r, tool, f"file:{path}")
             for r in result.get("git_log") or []:
                 self._add_commit_row(r, tool, f" (touched {path})")
             return
