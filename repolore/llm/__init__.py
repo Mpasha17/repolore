@@ -104,7 +104,7 @@ class LLM:
 
     provider = "base"
 
-    def __init__(self, model: str, api_key: str, timeout: float = 120.0, max_retries: int = 6):
+    def __init__(self, model: str, api_key: str, timeout: float = 60.0, max_retries: int = 4):
         if not api_key:
             raise LLMConfigError(f"No API key for provider {self.provider}.")
         self.model = model
@@ -160,7 +160,7 @@ class LLM:
                         f"{self.provider} ({self.model}) failed after {attempt} attempts: "
                         f"HTTP {e.status}: {e.detail[:300]}"
                     ) from None
-                delay = e.retry_after if e.retry_after is not None else min(60.0, 2.0 ** attempt)
+                delay = e.retry_after if e.retry_after is not None else min(25.0, 2.0 ** attempt)
                 with self._lock:
                     self.retries += 1
                 time.sleep(delay + random.uniform(0, 0.5))
@@ -174,7 +174,7 @@ class LLM:
                     attempt += 1
                     with self._lock:
                         self.retries += 1
-                    time.sleep(min(60.0, 2.0 ** attempt) + random.uniform(0, 0.5))
+                    time.sleep(min(25.0, 2.0 ** attempt) + random.uniform(0, 0.5))
                     continue
                 raise LLMError(f"{self.provider} ({self.model}) call failed: {type(e).__name__}: {e}") from e
             if json_schema is None:
@@ -193,13 +193,21 @@ class LLM:
 
 class GeminiLLM(LLM):
     provider = "gemini"
+    _FALLBACK_MODELS = ("gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-lite")
 
     def __init__(self, model: str | None = None, api_key: str | None = None, **kw):
         from google import genai
+        from google.genai import types
 
-        super().__init__(model or os.environ.get("REPOLORE_LLM_MODEL") or "gemini-3.1-flash-lite",
+        pinned = model or os.environ.get("REPOLORE_LLM_MODEL")
+        super().__init__(pinned or self._FALLBACK_MODELS[0],
                          api_key or os.environ.get("GEMINI_API_KEY", ""), **kw)
-        self._client = genai.Client(api_key=self._api_key)
+        self._pinned_model = bool(pinned)
+        self._exhausted_models: set[str] = set()
+        self._client = genai.Client(
+            api_key=self._api_key,
+            http_options=types.HttpOptions(timeout=int(self.timeout * 1000)),
+        )
         self._thinking = True
 
     def _call(self, messages, json_schema, temperature):
@@ -231,6 +239,12 @@ class GeminiLLM(LLM):
         except errors.APIError as e:
             code = int(getattr(e, "code", 0) or 0)
             msg = str(getattr(e, "message", e))
+            if code == 429 and not self._pinned_model:
+                self._exhausted_models.add(self.model)
+                for cand in self._FALLBACK_MODELS:
+                    if cand not in self._exhausted_models:
+                        self.model = cand
+                        raise _Retryable(code, msg, retry_after=1.0) from None
             if code == 429 or code >= 500:
                 raise _Retryable(code, msg) from None
             if code == 400 and "thinking" in msg.lower() and "thinking_config" in cfg:
@@ -268,15 +282,21 @@ class _OpenAICompatLLM(LLM):
         with httpx.Client(timeout=self.timeout) as client:
             r = client.post(f"{self.base_url}/chat/completions", headers=self._headers(), json=body)
             if r.status_code == 400 and json_schema is not None and (
-                "schema" in r.text.lower() or "response_format" in r.text.lower()
+                "schema" in r.text.lower()
+                or "response_format" in r.text.lower()
+                or "json_validate_failed" in r.text.lower()
+                or "tool_use_failed" in r.text.lower()
             ):
-                # Model without json_schema support: JSON mode plus the schema in the prompt.
+                # Model without json_schema support or strict validation failure: fall back to JSON mode, then plain prompt.
                 body["response_format"] = {"type": "json_object"}
                 body["messages"] = msgs + [{
                     "role": "system",
                     "content": "Respond with a single JSON object matching this schema: " + json.dumps(json_schema),
                 }]
                 r = client.post(f"{self.base_url}/chat/completions", headers=self._headers(), json=body)
+                if r.status_code == 400 and ("json_validate_failed" in r.text.lower() or "tool_use_failed" in r.text.lower()):
+                    body.pop("response_format", None)
+                    r = client.post(f"{self.base_url}/chat/completions", headers=self._headers(), json=body)
         if r.status_code == 429 or r.status_code >= 500:
             raise _Retryable(r.status_code, r.text, _retry_after(r.headers))
         if r.status_code == 402:

@@ -20,7 +20,18 @@ NOT_FOUND = "Not found in the history."
 # Citation ids the writer may use:
 #   issue:N, pr:N, commit:<sha>, file:<path>, person:<login>, label:<name>, release:<tag>
 #   file:<path>@<sha>#L<start>-L<end>   (a line range of a file at a commit)
-CITE_RE = re.compile(r"\[\[([^\[\]\n]+?)\]\]")
+CITE_RE = re.compile(r"\[\[([^\n]+?)\]\]")
+
+
+def _extract_cites(text: str) -> list[str]:
+    """Extract individual citation ids from [[id]], [[a, b]], or [[a], [b]]."""
+    out: list[str] = []
+    for raw in CITE_RE.findall(text):
+        for part in re.split(r"[,;]+", raw):
+            cid = part.strip().strip("[]").strip()
+            if cid:
+                out.append(cid)
+    return out
 FILE_RANGE_RE = re.compile(r"^file:(?P<path>.+?)@(?P<sha>[0-9a-fA-F]{6,40})(?:#L(?P<s>\d+)(?:-L?(?P<e>\d+))?)?$")
 
 EventFn = Callable[[dict], None]
@@ -340,7 +351,24 @@ ACTION_SCHEMA = {
         "thought": {"type": "string"},
         "actions": {"type": "array", "items": {"type": "object", "properties": {
             "tool": {"type": "string", "enum": list(TOOL_SPECS)},
-            "args": {"type": "object"},
+            "args": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string"},
+                    "k": {"type": "integer"},
+                    "types": {"type": "array", "items": {"type": "string"}},
+                    "id": {"type": "string"},
+                    "edge_types": {"type": "array", "items": {"type": "string"}},
+                    "direction": {"type": "string"},
+                    "path": {"type": "string"},
+                    "start": {"type": "integer"},
+                    "end": {"type": "integer"},
+                    "ref": {"type": "string"},
+                    "limit": {"type": "integer"},
+                    "grep": {"type": "string"},
+                    "pattern": {"type": "string"},
+                },
+            },
         }, "required": ["tool", "args"]}},
         "done": {"type": "boolean"},
     },
@@ -409,12 +437,13 @@ Tool calls so far:
 {trace_txt}
 
 Evidence collected so far (citable ids in brackets):
-{nb.render(40000) or "(none)"}
+{nb.render(14000 if llm.provider == "groq" else 40000) or "(none)"}
 
 You are at step {step} of at most {max_steps}.
 Decide the next tool calls (1-3 per step) to fill the gaps, or set done=true when the evidence is sufficient to answer precisely, or when further calls would not help.
 Guidance:
 - Prefer opening the actual PR/issue (get_node) that explains a change over relying on search snippets.
+- If search hits or neighbors show a PR that implemented a change (not only an issue or commit), open that PR with get_node so you can cite both the implementing PR and the motivating issue.
 - For code questions, locate the lines (find_files, read_file) and blame them to find the commit, then find the PR that introduced that commit (get_node on the commit shows linked PRs).
 - For "was it reverted" questions, look for reverts edges, and use search/git_log with "revert".
 - Do not repeat a call with the same arguments.
@@ -429,7 +458,9 @@ Return JSON: {{"thought": "...", "actions": [{{"tool": "...", "args": {{...}}}}]
 
 WRITER_RULES = """Writing rules:
 - Answer ONLY from the evidence below. Do not use prior knowledge about the project.
-- Every sentence that states a fact (a reason, a person, a date, a PR/issue/commit, a behaviour) must end with one or more citation markers of the form [[id]], using ids exactly as they appear in brackets in the evidence, e.g. [[pr:1234]], [[issue:99]], [[commit:<full sha>]], [[file:src/pkg/mod.py@<sha>#L10-L20]].
+- Every sentence and every bullet point that states a fact (a reason, a person, a date, a PR/issue/commit, a behaviour) must end with one or more citation markers of the form [[id]], using ids exactly as they appear in brackets in the evidence, e.g. [[pr:1234]] [[issue:99]], [[commit:<full sha>]], [[file:src/pkg/mod.py@<sha>#L10-L20]].
+- Put each citation in its own [[id]] separated by a space (e.g. [[pr:3858]] [[issue:3822]]), never comma-separated or nested inside one bracket.
+- Do not write uncited intro, transition, or summary sentences (such as "Recent changes include:" or "Based on the history..."); every sentence and every list item must carry its own [[id]] citation(s). Use a short markdown heading (## ...) if you want a section title.
 - Only cite ids that appear in the evidence. Never invent ids, numbers or quotes.
 - Be precise: name PR/issue/commit numbers, authors and dates as given in the evidence. Distinguish who opened a PR from who committed.
 - Ownership questions: if the repo has no CODEOWNERS entry for the file, answer from the ownership data that was retrieved: who wrote most of the lines that survive at HEAD (git blame share) and who made most commits to the file, with the ranking numbers, citing the file node and the top commits. Say plainly that there is no CODEOWNERS file/rule if that is what the data shows. Do not say not found when ownership data is present.
@@ -446,7 +477,7 @@ Question: {question}
 Question type: {plan.get("question_type")}
 
 Evidence (citable ids in brackets):
-{nb.render()}
+{nb.render(16000 if llm.provider == "groq" else 60000)}
 
 {WRITER_RULES}"""
     if feedback:
@@ -613,7 +644,7 @@ def ask(repo: str, question: str, max_steps: int = 8, on_event: EventFn | None =
     # open the best seed hits so the loop starts from full PR/issue/commit content, not snippets
     opened = 0
     for h in _top_seed_ids(nb):
-        if opened >= 3:
+        if opened >= 4:
             break
         before = len(trace)
         _exec(tb, nb, "get_node", {"id": h}, trace, step_rec, on_event, seen,
@@ -708,8 +739,16 @@ def ask(repo: str, question: str, max_steps: int = 8, on_event: EventFn | None =
 
 
 def _top_seed_ids(nb: Notebook) -> list[str]:
-    ids = [k for k, it in nb.items.items() if "search" in it["tools"] and k.split(":")[0] in ("pr", "issue", "commit")]
-    return ids[:6]
+    prs = [k for k, it in nb.items.items() if "search" in it["tools"] and k.startswith("pr:")]
+    others = [k for k, it in nb.items.items() if "search" in it["tools"] and k.split(":")[0] in ("issue", "commit")]
+    ordered: list[str] = []
+    # Interleave top PRs and top issues/commits so implementing PRs get opened alongside motivating issues.
+    for i in range(max(len(prs), len(others))):
+        if i < len(prs):
+            ordered.append(prs[i])
+        if i < len(others):
+            ordered.append(others[i])
+    return ordered[:6]
 
 
 def _summarize(tool: str, result: Any) -> str:
@@ -791,7 +830,7 @@ def _verify(llm: LLM, v: Verifier, nb: Notebook, question: str, draft: dict) -> 
         if not u:
             kept_plain[i] = u
             continue
-        cids = [c.strip() for c in CITE_RE.findall(u)]
+        cids = _extract_cites(u)
         if not cids:
             if u.lstrip().startswith("#") or len(re.findall(r"\w+", u)) <= 4:
                 kept_plain[i] = u
@@ -854,9 +893,9 @@ Return JSON: {{"claims": [{{"index": <claim number>, "supported": true/false, "r
         n_ok += 1
         text = u
         links = []
+        good_map = {c: cn for c, cn in good}
         for c, cn in good:
             links.append(_link(nb, cn))
-            text = text.replace(f"[[{c}]]", "")
             if cn in seen_c:
                 continue
             seen_c.add(cn)
@@ -874,14 +913,34 @@ Return JSON: {{"claims": [{{"index": <claim number>, "supported": true/false, "r
                 quote = _trunc(src.splitlines()[0] if src else "", 240)
             citations.append({"id": cn, "type": "file" if cn.startswith("file:") else cn.split(":")[0],
                               "title": title, "url": nb.url_for(cn), "quote": quote})
-        text = CITE_RE.sub("", text)
+        # Replace mid-sentence [[...]] inline; collect end-of-sentence citations into trailing (...)
+        inline_used: set[str] = set()
+        def _repl(match: re.Match) -> str:
+            after = CITE_RE.sub("", text[match.end():]).strip()
+            # If only punctuation remains after this marker, move it to the trailing (...) block.
+            if not after or re.fullmatch(r"[.,;:!?)]+", after):
+                return ""
+            cids_here = [good_map[x] for x in _extract_cites(match.group(0)) if x in good_map]
+            if not cids_here:
+                return ""
+            inline_used.update(cids_here)
+            return " ".join(_link(nb, cn) for cn in dict.fromkeys(cids_here))
+
+        text = CITE_RE.sub(_repl, text)
+        # Clean up duplicated "PR [PR #123]" -> "[PR #123]" when replaced inline
+        text = re.sub(r"\bPR\s+\[PR #", "[PR #", text)
+        text = re.sub(r"\s{2,}", " ", text)
         text = re.sub(r"\s+([.,;:!?])", r"\1", text).rstrip()
-        m = re.search(r"([.!?])$", text)
-        link_txt = " ".join(dict.fromkeys(links))
-        if m:
-            text = text[: m.start()] + f" ({link_txt})" + m.group(1)
-        else:
-            text = f"{text} ({link_txt})"
+        trailing = [_link(nb, cn) for _, cn in good if cn not in inline_used]
+        if trailing:
+            link_txt = " ".join(dict.fromkeys(trailing))
+            m = re.search(r"([.!?])$", text)
+            if m:
+                body = text[: m.start()].rstrip().rstrip(",").rstrip()
+                text = body + f" ({link_txt})" + m.group(1)
+            else:
+                body = text.rstrip(",").rstrip()
+                text = f"{body} ({link_txt})"
         out_units[i] = text
 
     if n_ok == 0:
