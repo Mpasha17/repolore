@@ -27,7 +27,7 @@ GH = re.compile(r"^https://github\.com/pallets/click/(issues/\d+|pull/\d+|commit
 
 
 def test_no_key_is_a_clear_error():
-    env = {k: v for k, v in os.environ.items() if k not in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY")}
+    env = {k: v for k, v in os.environ.items() if k not in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "XAI_API_KEY")}
     code = "from repolore.llm import get_llm, LLMConfigError\ntry:\n    get_llm()\nexcept LLMConfigError as e:\n    print('ERR', e)\n"
     p = subprocess.run([os.sys.executable, "-c", code], env=env, capture_output=True, text=True)
     assert "ERR" in p.stdout and "API key" in p.stdout

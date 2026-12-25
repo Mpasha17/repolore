@@ -1,7 +1,15 @@
-"""Real LLM providers for RepoLore: Gemini, Groq and OpenRouter.
+"""Real LLM providers for RepoLore: Gemini, Groq, OpenRouter and xAI (Grok).
 
-get_llm() picks a provider from the environment (GEMINI_API_KEY, then
-GROQ_API_KEY, then OPENROUTER_API_KEY, unless REPOLORE_LLM_PROVIDER forces one).
+get_llm() uses the providers whose API key is set (GEMINI_API_KEY, GROQ_API_KEY,
+OPENROUTER_API_KEY, XAI_API_KEY), in the order given by REPOLORE_LLM_ORDER
+(default: gemini,groq,openrouter,xai), unless REPOLORE_LLM_PROVIDER forces one.
+When the first provider fails, the next configured provider is tried.
+
+Each provider uses its own model: an explicit model argument or the shared
+REPOLORE_LLM_MODEL applies only to the first provider, and each provider can be
+pinned separately with REPOLORE_GEMINI_MODEL, REPOLORE_GROQ_MODEL,
+REPOLORE_OPENROUTER_MODEL or REPOLORE_XAI_MODEL. A fallback provider therefore
+never receives another provider's model name.
 With no key it raises LLMConfigError; it never returns a canned answer.
 """
 from __future__ import annotations
@@ -201,7 +209,7 @@ class GeminiLLM(LLM):
         from google import genai
         from google.genai import types
 
-        pinned = model or os.environ.get("REPOLORE_LLM_MODEL")
+        pinned = model or os.environ.get("REPOLORE_GEMINI_MODEL")
         super().__init__(pinned or self._FALLBACK_MODELS[0],
                          api_key or os.environ.get("GEMINI_API_KEY", ""), **kw)
         self._pinned_model = bool(pinned)
@@ -333,7 +341,7 @@ class GroqLLM(_OpenAICompatLLM):
     base_url = "https://api.groq.com/openai/v1"
 
     def __init__(self, model: str | None = None, api_key: str | None = None, **kw):
-        super().__init__(model or os.environ.get("REPOLORE_LLM_MODEL") or "qwen/qwen3.8-27b",
+        super().__init__(model or os.environ.get("REPOLORE_GROQ_MODEL") or "qwen/qwen3.8-27b",
                          api_key or os.environ.get("GROQ_API_KEY", ""), **kw)
 
 
@@ -342,89 +350,131 @@ class OpenRouterLLM(_OpenAICompatLLM):
     base_url = "https://openrouter.ai/api/v1"
 
     def __init__(self, model: str | None = None, api_key: str | None = None, **kw):
-        super().__init__(model or os.environ.get("REPOLORE_LLM_MODEL") or "openai/gpt-oss-20b",
+        super().__init__(model or os.environ.get("REPOLORE_OPENROUTER_MODEL") or "openai/gpt-oss-20b",
                          api_key or os.environ.get("OPENROUTER_API_KEY", ""), **kw)
 
 
 
+class XAILLM(_OpenAICompatLLM):
+    """xAI Grok through its OpenAI-compatible chat completions API."""
+
+    provider = "xai"
+    base_url = "https://api.x.ai/v1"
+
+    def __init__(self, model: str | None = None, api_key: str | None = None, **kw):
+        super().__init__(model or os.environ.get("REPOLORE_XAI_MODEL") or DEFAULT_XAI_MODEL,
+                         api_key or os.environ.get("XAI_API_KEY", ""), **kw)
+
+
 class FallbackLLM(LLM):
-    """Try the primary real provider, then the next configured real provider.
+    """Try the first real provider, then the next configured real providers in order.
 
     Used only when the caller did not force a provider. It never returns a canned answer.
     """
 
-    def __init__(self, primary: LLM, secondary: LLM):
-        self.primary = primary
-        self.secondary = secondary
-        self.provider = primary.provider
-        self.model = primary.model
-        self._active = primary
-        self.tight_context = secondary.provider == "groq"
+    def __init__(self, providers: list[LLM]):
+        if len(providers) < 2:
+            raise ValueError("FallbackLLM needs at least two providers")
+        self.providers = list(providers)
+        self.primary = self.providers[0]
+        self.secondary = self.providers[1]
+        self.provider = self.primary.provider
+        self.model = self.primary.model
+        self._active = self.primary
+        self.tight_context = any(p.provider == "groq" for p in self.providers[1:])
 
     @property
     def calls(self) -> int:
-        return self.primary.calls + self.secondary.calls
+        return sum(p.calls for p in self.providers)
 
     def usage(self) -> dict[str, Any]:
-        a = self.primary.usage()
-        b = self.secondary.usage()
+        us = [p.usage() for p in self.providers]
         return {
             "provider": self._active.provider,
             "model": self._active.model,
-            "llm_calls": a["llm_calls"] + b["llm_calls"],
-            "prompt_tokens": a["prompt_tokens"] + b["prompt_tokens"],
-            "completion_tokens": a["completion_tokens"] + b["completion_tokens"],
-            "tokens": a["tokens"] + b["tokens"],
-            "latency_s": round(a["latency_s"] + b["latency_s"], 3),
-            "retries": a["retries"] + b["retries"],
+            "llm_calls": sum(u["llm_calls"] for u in us),
+            "prompt_tokens": sum(u["prompt_tokens"] for u in us),
+            "completion_tokens": sum(u["completion_tokens"] for u in us),
+            "tokens": sum(u["tokens"] for u in us),
+            "latency_s": round(sum(u["latency_s"] for u in us), 3),
+            "retries": sum(u["retries"] for u in us),
         }
 
     def complete(self, messages, json_schema=None, temperature: float = 0):
-        if self._active is self.secondary:
-            return self.secondary.complete(messages, json_schema, temperature)
-        try:
-            out = self.primary.complete(messages, json_schema, temperature)
-            self._active = self.primary
-            self.provider = self.primary.provider
-            self.model = self.primary.model
+        errors: list[str] = []
+        start = self.providers.index(self._active)
+        # Stay on the provider that last worked, then continue with the ones after it.
+        order = self.providers[start:] + self.providers[:start]
+        last: LLMError | None = None
+        for p in order:
+            try:
+                out = p.complete(messages, json_schema, temperature)
+            except LLMError as e:
+                errors.append(f"{p.provider} ({p.model}): {str(e)[:200]}")
+                last = e
+                continue
+            self._active = p
+            self.provider = p.provider
+            self.model = p.model
             return out
-        except LLMError:
-            out = self.secondary.complete(messages, json_schema, temperature)
-            self._active = self.secondary
-            self.provider = self.secondary.provider
-            self.model = self.secondary.model
-            return out
+        raise type(last)("all LLM providers failed: " + " | ".join(errors)) from None
 
 
-_PROVIDERS = {"gemini": GeminiLLM, "groq": GroqLLM, "openrouter": OpenRouterLLM}
-_KEYS = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
+DEFAULT_XAI_MODEL = "grok-4-fast-non-reasoning"
+DEFAULT_ORDER = ("gemini", "groq", "openrouter", "xai")
+_PROVIDERS = {"gemini": GeminiLLM, "groq": GroqLLM, "openrouter": OpenRouterLLM, "xai": XAILLM}
+_KEYS = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY", "xai": "XAI_API_KEY"}
+
+
+def provider_order() -> list[str]:
+    """Provider preference order from REPOLORE_LLM_ORDER (comma-separated), default gemini,groq,openrouter,xai."""
+    raw = os.environ.get("REPOLORE_LLM_ORDER", "")
+    if not raw.strip():
+        return list(DEFAULT_ORDER)
+    order: list[str] = []
+    for name in raw.split(","):
+        name = name.strip().lower()
+        if not name:
+            continue
+        if name not in _PROVIDERS:
+            raise LLMConfigError(
+                f"Unknown LLM provider {name!r} in REPOLORE_LLM_ORDER; choose from {', '.join(DEFAULT_ORDER)}.")
+        if name not in order:
+            order.append(name)
+    return order
 
 
 def available_providers() -> list[str]:
-    return [p for p in ("gemini", "groq", "openrouter") if os.environ.get(_KEYS[p])]
+    return [p for p in provider_order() if os.environ.get(_KEYS[p])]
 
 
 def get_llm(provider: str | None = None, model: str | None = None) -> LLM:
-    """Pick a real provider from env. Raises LLMConfigError when no key is set."""
+    """Pick a real provider from env. Raises LLMConfigError when no key is set.
+
+    ``model`` (or REPOLORE_LLM_MODEL) selects the model of the first provider only; later
+    providers in the fallback chain use their own REPOLORE_<PROVIDER>_MODEL or default.
+    """
     forced = provider or os.environ.get("REPOLORE_LLM_PROVIDER")
     if forced:
         forced = forced.lower()
         if forced not in _PROVIDERS:
-            raise LLMConfigError(f"Unknown LLM provider {forced!r}; choose gemini, groq or openrouter.")
+            raise LLMConfigError(f"Unknown LLM provider {forced!r}; choose {', '.join(DEFAULT_ORDER)}.")
         if not os.environ.get(_KEYS[forced]):
             raise LLMConfigError(f"LLM provider {forced} selected but {_KEYS[forced]} is not set.")
-        return _PROVIDERS[forced](model=model)
+        return _PROVIDERS[forced](model=model or os.environ.get("REPOLORE_LLM_MODEL") or None)
     avail = available_providers()
     if not avail:
         raise LLMConfigError(
-            "No LLM API key found. Set GEMINI_API_KEY, GROQ_API_KEY or OPENROUTER_API_KEY. "
+            "No LLM API key found. Set GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY or XAI_API_KEY. "
             "RepoLore does not produce answers without a real model."
         )
-    primary = _PROVIDERS[avail[0]](model=model)
-    if len(avail) == 1:
-        return primary
-    # If Gemini is out of quota, continue on the next real provider (Groq).
-    if isinstance(primary, GeminiLLM):
-        primary.max_retries = min(primary.max_retries, 4)
-    secondary = _PROVIDERS[avail[1]](model=None if avail[1] != avail[0] else model)
-    return FallbackLLM(primary, secondary)
+    first_model = model or os.environ.get("REPOLORE_LLM_MODEL") or None
+    chain = [_PROVIDERS[avail[0]](model=first_model)]
+    for name in avail[1:]:
+        chain.append(_PROVIDERS[name](model=None))
+    if len(chain) == 1:
+        return chain[0]
+    # If the first provider is out of quota, continue on the next real provider.
+    if isinstance(chain[0], GeminiLLM):
+        chain[0].max_retries = min(chain[0].max_retries, 4)
+    return FallbackLLM(chain)
