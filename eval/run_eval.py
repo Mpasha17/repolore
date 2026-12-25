@@ -108,6 +108,7 @@ def main() -> None:
         items = items[: a.limit]
     path = raw_path(a.variant, a.repo)
     done = done_ids(path, not a.no_judge)
+    previous = read_rows(path)
     tb = Toolbox(a.repo)
     for n, item in enumerate(items, 1):
         if item["id"] in done:
@@ -115,15 +116,29 @@ def main() -> None:
         t0 = time.perf_counter()
         row = {"id": item["id"], "repo": item["repo"], "category": item["category"], "variant": a.variant,
                "question": item["question"], "gold_ids": item["gold_ids"], "gold_answer": item["gold_answer"]}
-        try:
-            res = run_variant(item["repo"], item["question"], a.variant)
+        prev = previous.get(item["id"])
+        if prev and prev.get("answer_markdown") is not None and (prev.get("judge_error") or prev.get("error")) and not a.no_judge:
+            # The answer was produced earlier but judging failed (e.g. provider rate limit):
+            # keep the real answer and only rerun scoring/judging.
+            res = {k: prev.get(k) for k in ("answer_markdown", "citations", "retrieved_ids", "context_ids",
+                                           "usage", "latency_s", "confidence", "steps") if k in prev}
+        else:
+            try:
+                res = run_variant(item["repo"], item["question"], a.variant)
+            except Exception as e:  # noqa: BLE001 - recorded, retried on the next run
+                row["error"] = f"{type(e).__name__}: {e}"
+                row["traceback"] = traceback.format_exc()[-2000:]
+                row["latency_s"] = round(time.perf_counter() - t0, 3)
+                res = None
+        if res is not None:
             row.update({k: res.get(k) for k in ("answer_markdown", "citations", "retrieved_ids", "context_ids",
                                                 "usage", "latency_s", "confidence", "steps") if k in res})
-            row.update(score(tb, item, res, not a.no_judge))
-        except Exception as e:  # noqa: BLE001 - recorded/reported to the caller
-            row["error"] = f"{type(e).__name__}: {e}"
-            row["traceback"] = traceback.format_exc()[-2000:]
-            row["latency_s"] = round(time.perf_counter() - t0, 3)
+            try:
+                row.update(score(tb, item, res, not a.no_judge))
+            except Exception as e:  # noqa: BLE001 - recorded, judging retried on the next run
+                row["judge_error"] = f"{type(e).__name__}: {e}"
+                row["error"] = row["judge_error"]
+                row["traceback"] = traceback.format_exc()[-2000:]
         with path.open("a") as f:
             f.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
         flag = row.get("error") or ("correct" if row.get("correct") else "wrong")
