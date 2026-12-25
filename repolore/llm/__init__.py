@@ -151,6 +151,8 @@ class LLM:
             try:
                 text, p_tok, c_tok = self._call(messages, json_schema, temperature)
                 self._record(p_tok, c_tok, time.perf_counter() - t0)
+                if hasattr(self, "_model_failures"):
+                    self._model_failures[self.model] = 0
             except _Retryable as e:
                 self._record(0, 0, time.perf_counter() - t0)
                 attempt += 1
@@ -193,7 +195,7 @@ class LLM:
 
 class GeminiLLM(LLM):
     provider = "gemini"
-    _FALLBACK_MODELS = ("gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-lite")
+    _FALLBACK_MODELS = ("gemini-3.5-flash-lite", "gemini-3.6-flash")
 
     def __init__(self, model: str | None = None, api_key: str | None = None, **kw):
         from google import genai
@@ -204,6 +206,10 @@ class GeminiLLM(LLM):
                          api_key or os.environ.get("GEMINI_API_KEY", ""), **kw)
         self._pinned_model = bool(pinned)
         self._exhausted_models: set[str] = set()
+        self._model_failures: dict[str, int] = {}
+        # Free-tier 429/503 bursts need more attempts than a single model switch.
+        if "max_retries" not in kw:
+            self.max_retries = 8
         self._client = genai.Client(
             api_key=self._api_key,
             http_options=types.HttpOptions(timeout=int(self.timeout * 1000)),
@@ -239,12 +245,23 @@ class GeminiLLM(LLM):
         except errors.APIError as e:
             code = int(getattr(e, "code", 0) or 0)
             msg = str(getattr(e, "message", e))
-            if code == 429 and not self._pinned_model:
+            if code in (429, 503, 504) and not self._pinned_model:
+                self._model_failures[self.model] = self._model_failures.get(self.model, 0) + 1
+                preferred = self._FALLBACK_MODELS[0]
+                # A single failure on the preferred model is often transient. Retry it
+                # before moving to the fallback, which may itself be out of quota.
+                if self.model == preferred and self._model_failures[self.model] < 2:
+                    raise _Retryable(code, msg, retry_after=3.0) from None
                 self._exhausted_models.add(self.model)
                 for cand in self._FALLBACK_MODELS:
                     if cand not in self._exhausted_models:
                         self.model = cand
                         raise _Retryable(code, msg, retry_after=1.0) from None
+                # Both flash models failed this round. Return to gemini-3.5-flash-lite
+                # after a pause; a later attempt can succeed once a burst clears.
+                self._exhausted_models.clear()
+                self.model = preferred
+                raise _Retryable(code, msg, retry_after=6.0) from None
             if code == 429 or code >= 500:
                 raise _Retryable(code, msg) from None
             if code == 400 and "thinking" in msg.lower() and "thinking_config" in cfg:
@@ -316,7 +333,7 @@ class GroqLLM(_OpenAICompatLLM):
     base_url = "https://api.groq.com/openai/v1"
 
     def __init__(self, model: str | None = None, api_key: str | None = None, **kw):
-        super().__init__(model or os.environ.get("REPOLORE_LLM_MODEL") or "openai/gpt-oss-20b",
+        super().__init__(model or os.environ.get("REPOLORE_LLM_MODEL") or "qwen/qwen3.8-27b",
                          api_key or os.environ.get("GROQ_API_KEY", ""), **kw)
 
 
@@ -327,6 +344,56 @@ class OpenRouterLLM(_OpenAICompatLLM):
     def __init__(self, model: str | None = None, api_key: str | None = None, **kw):
         super().__init__(model or os.environ.get("REPOLORE_LLM_MODEL") or "openai/gpt-oss-20b",
                          api_key or os.environ.get("OPENROUTER_API_KEY", ""), **kw)
+
+
+
+class FallbackLLM(LLM):
+    """Try the primary real provider, then the next configured real provider.
+
+    Used only when the caller did not force a provider. It never returns a canned answer.
+    """
+
+    def __init__(self, primary: LLM, secondary: LLM):
+        self.primary = primary
+        self.secondary = secondary
+        self.provider = primary.provider
+        self.model = primary.model
+        self._active = primary
+        self.tight_context = secondary.provider == "groq"
+
+    @property
+    def calls(self) -> int:
+        return self.primary.calls + self.secondary.calls
+
+    def usage(self) -> dict[str, Any]:
+        a = self.primary.usage()
+        b = self.secondary.usage()
+        return {
+            "provider": self._active.provider,
+            "model": self._active.model,
+            "llm_calls": a["llm_calls"] + b["llm_calls"],
+            "prompt_tokens": a["prompt_tokens"] + b["prompt_tokens"],
+            "completion_tokens": a["completion_tokens"] + b["completion_tokens"],
+            "tokens": a["tokens"] + b["tokens"],
+            "latency_s": round(a["latency_s"] + b["latency_s"], 3),
+            "retries": a["retries"] + b["retries"],
+        }
+
+    def complete(self, messages, json_schema=None, temperature: float = 0):
+        if self._active is self.secondary:
+            return self.secondary.complete(messages, json_schema, temperature)
+        try:
+            out = self.primary.complete(messages, json_schema, temperature)
+            self._active = self.primary
+            self.provider = self.primary.provider
+            self.model = self.primary.model
+            return out
+        except LLMError:
+            out = self.secondary.complete(messages, json_schema, temperature)
+            self._active = self.secondary
+            self.provider = self.secondary.provider
+            self.model = self.secondary.model
+            return out
 
 
 _PROVIDERS = {"gemini": GeminiLLM, "groq": GroqLLM, "openrouter": OpenRouterLLM}
@@ -347,9 +414,17 @@ def get_llm(provider: str | None = None, model: str | None = None) -> LLM:
         if not os.environ.get(_KEYS[forced]):
             raise LLMConfigError(f"LLM provider {forced} selected but {_KEYS[forced]} is not set.")
         return _PROVIDERS[forced](model=model)
-    for p in available_providers():
-        return _PROVIDERS[p](model=model)
-    raise LLMConfigError(
-        "No LLM API key found. Set GEMINI_API_KEY, GROQ_API_KEY or OPENROUTER_API_KEY. "
-        "RepoLore does not produce answers without a real model."
-    )
+    avail = available_providers()
+    if not avail:
+        raise LLMConfigError(
+            "No LLM API key found. Set GEMINI_API_KEY, GROQ_API_KEY or OPENROUTER_API_KEY. "
+            "RepoLore does not produce answers without a real model."
+        )
+    primary = _PROVIDERS[avail[0]](model=model)
+    if len(avail) == 1:
+        return primary
+    # If Gemini is out of quota, continue on the next real provider (Groq).
+    if isinstance(primary, GeminiLLM):
+        primary.max_retries = min(primary.max_retries, 4)
+    secondary = _PROVIDERS[avail[1]](model=None if avail[1] != avail[0] else model)
+    return FallbackLLM(primary, secondary)

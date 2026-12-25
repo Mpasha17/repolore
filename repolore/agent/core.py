@@ -437,7 +437,7 @@ Tool calls so far:
 {trace_txt}
 
 Evidence collected so far (citable ids in brackets):
-{nb.render(14000 if llm.provider == "groq" else 40000) or "(none)"}
+{nb.render(8000 if (llm.provider == "groq" or getattr(llm, "tight_context", False)) else 40000) or "(none)"}
 
 You are at step {step} of at most {max_steps}.
 Decide the next tool calls (1-3 per step) to fill the gaps, or set done=true when the evidence is sufficient to answer precisely, or when further calls would not help.
@@ -462,9 +462,11 @@ WRITER_RULES = """Writing rules:
 - Put each citation in its own [[id]] separated by a space (e.g. [[pr:3858]] [[issue:3822]]), never comma-separated or nested inside one bracket.
 - Do not write uncited intro, transition, or summary sentences (such as "Recent changes include:" or "Based on the history..."); every sentence and every list item must carry its own [[id]] citation(s). Use a short markdown heading (## ...) if you want a section title.
 - Only cite ids that appear in the evidence. Never invent ids, numbers or quotes.
-- Be precise: name PR/issue/commit numbers, authors and dates as given in the evidence. Distinguish who opened a PR from who committed.
+- Be precise: name PR/issue/commit numbers, authors and dates as given in the evidence. A date called "merged" must be the merged_at value, not created_at. If merged_at is not in the evidence, do not state a merge date. Distinguish who opened a PR from who committed.
 - Ownership questions: if the repo has no CODEOWNERS entry for the file, answer from the ownership data that was retrieved: who wrote most of the lines that survive at HEAD (git blame share) and who made most commits to the file, with the ranking numbers, citing the file node and the top commits. Say plainly that there is no CODEOWNERS file/rule if that is what the data shows. Do not say not found when ownership data is present.
 - Prefer primary sources (the PR/issue that made a change, with its discussion) over release notes when both are in the evidence, and say which PR introduced the change.
+- If the question asks why something was rewritten or changed, name the pull request that made that change when it is in the evidence, as well as the reason.
+- If the question asks what changed or what was removed, list the concrete changes or removed APIs from the evidence. Do not stop at naming the commit or pull request.
 - If the evidence does not answer the question, set not_found=true and answer_markdown="Not found in the history."
 - Keep the answer concise (usually 1-3 short paragraphs or a short list).
 - quotes: for each cited id, copy a short verbatim quote from that evidence item that supports your claim.
@@ -477,7 +479,7 @@ Question: {question}
 Question type: {plan.get("question_type")}
 
 Evidence (citable ids in brackets):
-{nb.render(16000 if llm.provider == "groq" else 60000)}
+{nb.render(10000 if (llm.provider == "groq" or getattr(llm, "tight_context", False)) else 60000)}
 
 {WRITER_RULES}"""
     if feedback:
@@ -651,6 +653,22 @@ def ask(repo: str, question: str, max_steps: int = 8, on_event: EventFn | None =
               "Open the full content of a top search hit.")
         if len(trace) > before and not trace[-1]["result_summary"].startswith(("error", "duplicate")):
             opened += 1
+    # Open PRs that showed up as graph neighbors of those hits but were not opened in full.
+    related = [cid for cid, it in nb.items.items() if cid.startswith("pr:") and not it.get("full")]
+    opened_rel = 0
+    for h in related:
+        if opened_rel >= 2:
+            break
+        before = len(trace)
+        _exec(tb, nb, "get_node", {"id": h}, trace, step_rec, on_event, seen,
+              "Open a pull request linked from a top search hit.")
+        if len(trace) > before and not trace[-1]["result_summary"].startswith(("error", "duplicate")):
+            opened_rel += 1
+    if re.search(r"\b(removed|deprecat\w*|changelog|release notes)\b", question, re.I) and tb.clone:
+        changes = [p for p in tb.find_files("CHANGES.md") if p == "CHANGES.md" or p.endswith("/CHANGES.md")]
+        if changes:
+            _exec(tb, nb, "read_file", {"path": changes[0], "start": 1, "end": 90}, trace, step_rec, on_event, seen,
+                  "Read the changelog for removals and deprecations.")
     for f in ((plan.get("entities") or {}).get("files") or [])[:2]:
         if isinstance(f, str) and f.strip():
             _exec(tb, nb, "find_files", {"pattern": f.strip().split("/")[-1]}, trace, step_rec, on_event, seen,
@@ -862,13 +880,13 @@ def _verify(llm: LLM, v: Verifier, nb: Notebook, question: str, draft: dict) -> 
         for i, u, good in candidates:
             ev = "\n\n".join(f"[{cn}] {nb.items.get(cn, {}).get('title', '')}\n{v.evidence_text(c, cn)}" for c, cn in good)
             claim = CITE_RE.sub("", u).strip()
-            blocks.append(f"CLAIM {i}: {claim}\nCITED EVIDENCE:\n{_trunc(ev, 12000)}\n")
+            blocks.append(f"CLAIM {i}: {claim}\nCITED EVIDENCE:\n{_trunc(ev, 3500 if (llm.provider == "groq" or getattr(llm, "tight_context", False)) else 12000)}\n")
         prompt = f"""Question asked: {question}
 
 For each claim below, decide whether its cited evidence supports it. Mark supported=false if the evidence does not state or directly imply the claim, if the claim attributes a change to the wrong PR/issue/commit/person, if numbers or dates disagree, or if the claim goes beyond the evidence. Paraphrase is fine. Be strict.
 
 Evidence index (context only; a claim must be supported by its own cited evidence):
-{_trunc(nb.index(), 4000)}
+{_trunc(nb.index(), 1500 if (llm.provider == "groq" or getattr(llm, "tight_context", False)) else 4000)}
 
 {chr(10).join(blocks)}
 
@@ -949,6 +967,9 @@ Return JSON: {{"claims": [{{"index": <claim number>, "supported": true/false, "r
                 "report": report, "feedback": _dump(report["dropped"], 3000)}
 
     answer_md = "\n".join(out_units[i] for i in sorted(out_units)).strip()
+    # Writers sometimes echo raw ids such as pr:3902 in prose. Turn those into numbers.
+    answer_md = re.sub(r"(?<![\w/])pr:(\d+)\b", r"#\1", answer_md)
+    answer_md = re.sub(r"(?<![\w/])issue:(\d+)\b", r"#\1", answer_md)
     answer_md = re.sub(r"\n{3,}", "\n\n", answer_md)
     dropped = len(report["dropped"])
     ratio = n_ok / max(1, n_ok + dropped)

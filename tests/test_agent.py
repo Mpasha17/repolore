@@ -54,7 +54,7 @@ def test_llm_structured_output_real():
                        json_schema=schema)
     assert isinstance(out, dict) and out["n"] == 7
     u = llm.usage()
-    assert u["llm_calls"] == 1 and u["tokens"] > 0 and u["latency_s"] > 0
+    assert u["llm_calls"] >= 1 and u["tokens"] > 0 and u["latency_s"] > 0
 
 
 @pytest.fixture(scope="module")
