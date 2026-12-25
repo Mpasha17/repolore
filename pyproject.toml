@@ -3,7 +3,10 @@ name = "repolore"
 version = "0.1.0"
 description = "Agentic GraphRAG over a GitHub repo's history: answers why code is the way it is, who owns it, and what changed, with links to the exact issues, PRs, commits and lines."
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "google-genai>=1.0",
+    "httpx>=0.27",
+]
 
 [project.scripts]
 repolore = "repolore.cli:main"
