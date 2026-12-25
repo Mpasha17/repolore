@@ -41,7 +41,22 @@ def prefetch_blobs(dest: Path, log=print) -> int:
         input="\n".join(missing) + "\n", capture_output=True, text=True, timeout=7200,
     )
     if proc.returncode != 0:
-        raise GitError(f"blob prefetch failed: {proc.stderr.strip()[:500]}")
+        # GitHub refuses to serve some blobs when they are requested by bare object id
+        # ("bad revision ... did not send all necessary objects"), e.g. encode/httpx and
+        # pallets/markupsafe. Fall back to refetching every ref without the blob filter.
+        log(f"batch blob prefetch failed ({proc.stderr.strip().splitlines()[0][:200]}); "
+            "refetching all refs without the blob filter")
+        proc = subprocess.run(
+            ["git", "-C", str(dest), "fetch", "--no-filter", "--refetch", "--tags", "origin",
+             "+refs/heads/*:refs/remotes/origin/*"],
+            capture_output=True, text=True, timeout=7200,
+        )
+        if proc.returncode != 0:
+            raise GitError(f"blob prefetch failed: {proc.stderr.strip()[:500]}")
+        still = [l for l in git(dest, "rev-list", "--objects", "--no-object-names", "--missing=print", "--all").splitlines()
+                 if l.startswith("?")]
+        if still:
+            raise GitError(f"blob prefetch incomplete: {len(still)} objects still missing after refetch")
     return len(missing)
 
 
