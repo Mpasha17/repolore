@@ -27,7 +27,7 @@ jobs:
           pip install -e .
           pip install pytest ruff
       - name: Lint (errors that break the code, whole repo)
-        run: ruff check --select E9,F63,F7,F82 repolore eval tests
+        run: ruff check --target-version py313 --select E9,F63,F7,F82 repolore eval tests
       - name: Lint (full rule set for the API, eval runner and their tests)
         run: ruff check eval/metrics.py eval/variants.py eval/run_eval.py eval/report.py repolore/api tests/test_api_eval.py
       - name: Tests (real GitHub sync; LLM tests skip without an LLM secret)
