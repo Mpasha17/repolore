@@ -176,35 +176,51 @@
      "complete": true
     },
     "agent": {
-     "n_questions": 24,
-     "n_answered": 23,
-     "n_errors": 1,
+     "n_questions": 42,
+     "n_answered": 37,
+     "n_errors": 5,
      "errors": [
       {
-       "id": "click-why-016",
-       "error": "LLMRateLimitError: gemini (gemini-3.1-flash-lite) failed after 5 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+       "id": "click-owner-032",
+       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      },
+      {
+       "id": "click-revert-028",
+       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      },
+      {
+       "id": "click-revert-030",
+       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      },
+      {
+       "id": "click-why-010",
+       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      },
+      {
+       "id": "click-why-025",
+       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
       }
      ],
-     "gold_citation_hit_rate": 87.0,
-     "gold_citation_recall": 68.1,
+     "gold_citation_hit_rate": 81.1,
+     "gold_citation_recall": 59.9,
      "retrieval_hit_rate": 100.0,
-     "retrieval_recall": 89.1,
+     "retrieval_recall": 91.9,
      "context_hit_rate": 100.0,
-     "context_recall": 89.1,
-     "exact_id_match": 91.3,
-     "judge_correct": 87.0,
-     "n_judged": 23,
-     "correct_either": 91.3,
-     "citations_total": 49,
+     "context_recall": 91.9,
+     "exact_id_match": 78.4,
+     "judge_correct": 78.4,
+     "n_judged": 37,
+     "correct_either": 83.8,
+     "citations_total": 74,
      "citations_nonexistent": 0,
-     "citations_unsupported": 1,
+     "citations_unsupported": 4,
      "nonexistent_citation_rate": 0.0,
-     "hallucinated_citation_rate": 2.0,
-     "answers_without_citations": 2,
-     "latency_p50_s": 22.52,
-     "latency_p95_s": 100.7,
-     "llm_calls_per_question": 8.13,
-     "tokens_per_question": 71286.87,
+     "hallucinated_citation_rate": 5.4,
+     "answers_without_citations": 5,
+     "latency_p50_s": 28.43,
+     "latency_p95_s": 108.66,
+     "llm_calls_per_question": 8.32,
+     "tokens_per_question": 55367.16,
      "models": [
       "gemini/gemini-3.1-flash-lite",
       "gemini/gemini-3.5-flash-lite"
@@ -229,14 +245,13 @@
        "gold_citation_hit_rate": 100.0
       },
       "why": {
-       "n": 10,
-       "judge_correct": 100.0,
-       "exact_id_match": 100.0,
-       "gold_citation_hit_rate": 100.0
+       "n": 24,
+       "judge_correct": 79.2,
+       "exact_id_match": 75.0,
+       "gold_citation_hit_rate": 83.3
       }
      },
      "missing_ids": [
-      "click-owner-032",
       "click-owner-034",
       "click-owner-036",
       "click-owner-038",
@@ -248,24 +263,7 @@
       "click-release-049",
       "click-release-051",
       "click-release-053",
-      "click-release-054",
-      "click-revert-028",
-      "click-revert-030",
-      "click-why-001",
-      "click-why-003",
-      "click-why-005",
-      "click-why-006",
-      "click-why-008",
-      "click-why-010",
-      "click-why-012",
-      "click-why-013",
-      "click-why-015",
-      "click-why-017",
-      "click-why-019",
-      "click-why-020",
-      "click-why-022",
-      "click-why-024",
-      "click-why-025"
+      "click-release-054"
      ],
      "complete": false
     }
@@ -452,17 +450,25 @@
      "complete": true
     },
     "agent": {
-     "n_questions": 22,
-     "n_answered": 18,
-     "n_errors": 4,
+     "n_questions": 41,
+     "n_answered": 34,
+     "n_errors": 7,
      "errors": [
       {
        "id": "httpx-owner-082",
-       "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
       },
       {
-       "id": "httpx-owner-088",
-       "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+       "id": "httpx-owner-085",
+       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      },
+      {
+       "id": "httpx-owner-087",
+       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      },
+      {
+       "id": "httpx-owner-089",
+       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
       },
       {
        "id": "httpx-release-097",
@@ -471,34 +477,39 @@
       {
        "id": "httpx-release-101",
        "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+      },
+      {
+       "id": "httpx-why-072",
+       "error": "LLMRateLimitError: groq (qwen/qwen3.8-27b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199261, Requested 4697. Please try again in 28m29.855999999s. Need more tokens? Upgrade to Dev Tier today at http"
       }
      ],
-     "gold_citation_hit_rate": 94.4,
-     "gold_citation_recall": 75.0,
-     "retrieval_hit_rate": 100.0,
-     "retrieval_recall": 92.6,
-     "context_hit_rate": 100.0,
-     "context_recall": 92.6,
-     "exact_id_match": 94.4,
-     "judge_correct": 94.4,
-     "n_judged": 18,
-     "correct_either": 94.4,
-     "citations_total": 35,
+     "gold_citation_hit_rate": 82.4,
+     "gold_citation_recall": 62.7,
+     "retrieval_hit_rate": 97.1,
+     "retrieval_recall": 90.2,
+     "context_hit_rate": 97.1,
+     "context_recall": 90.2,
+     "exact_id_match": 82.4,
+     "judge_correct": 79.4,
+     "n_judged": 34,
+     "correct_either": 82.4,
+     "citations_total": 60,
      "citations_nonexistent": 0,
-     "citations_unsupported": 0,
+     "citations_unsupported": 2,
      "nonexistent_citation_rate": 0.0,
-     "hallucinated_citation_rate": 0.0,
-     "answers_without_citations": 1,
-     "latency_p50_s": 19.0,
-     "latency_p95_s": 54.64,
-     "llm_calls_per_question": 9.61,
-     "tokens_per_question": 77885.33,
+     "hallucinated_citation_rate": 3.3,
+     "answers_without_citations": 3,
+     "latency_p50_s": 18.26,
+     "latency_p95_s": 67.17,
+     "llm_calls_per_question": 8.68,
+     "tokens_per_question": 56659.24,
      "models": [
+      "gemini/gemini-3.1-flash-lite",
       "gemini/gemini-3.5-flash-lite"
      ],
      "by_category": {
       "owner": {
-       "n": 2,
+       "n": 4,
        "judge_correct": 100.0,
        "exact_id_match": 100.0,
        "gold_citation_hit_rate": 100.0
@@ -510,23 +521,19 @@
        "gold_citation_hit_rate": 75.0
       },
       "revert": {
-       "n": 2,
-       "judge_correct": 100.0,
+       "n": 3,
+       "judge_correct": 66.7,
        "exact_id_match": 100.0,
        "gold_citation_hit_rate": 100.0
       },
       "why": {
-       "n": 10,
-       "judge_correct": 100.0,
-       "exact_id_match": 100.0,
-       "gold_citation_hit_rate": 100.0
+       "n": 23,
+       "judge_correct": 78.3,
+       "exact_id_match": 78.3,
+       "gold_citation_hit_rate": 78.3
       }
      },
      "missing_ids": [
-      "httpx-owner-083",
-      "httpx-owner-085",
-      "httpx-owner-087",
-      "httpx-owner-089",
       "httpx-release-091",
       "httpx-release-093",
       "httpx-release-095",
@@ -534,22 +541,7 @@
       "httpx-release-098",
       "httpx-release-100",
       "httpx-release-102",
-      "httpx-release-103",
-      "httpx-revert-081",
-      "httpx-why-056",
-      "httpx-why-058",
-      "httpx-why-060",
-      "httpx-why-061",
-      "httpx-why-063",
-      "httpx-why-065",
-      "httpx-why-066",
-      "httpx-why-068",
-      "httpx-why-070",
-      "httpx-why-072",
-      "httpx-why-073",
-      "httpx-why-075",
-      "httpx-why-077",
-      "httpx-why-078"
+      "httpx-release-103"
      ],
      "complete": false
     }
@@ -729,21 +721,45 @@
    }
   },
   "agent": {
-   "n_questions": 46,
-   "n_answered": 41,
-   "n_errors": 5,
+   "n_questions": 83,
+   "n_answered": 71,
+   "n_errors": 12,
    "errors": [
     {
-     "id": "click-why-016",
-     "error": "LLMRateLimitError: gemini (gemini-3.1-flash-lite) failed after 5 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+     "id": "click-owner-032",
+     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    },
+    {
+     "id": "click-revert-028",
+     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    },
+    {
+     "id": "click-revert-030",
+     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    },
+    {
+     "id": "click-why-010",
+     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    },
+    {
+     "id": "click-why-025",
+     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
      "id": "httpx-owner-082",
-     "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
-     "id": "httpx-owner-088",
-     "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+     "id": "httpx-owner-085",
+     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    },
+    {
+     "id": "httpx-owner-087",
+     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    },
+    {
+     "id": "httpx-owner-089",
+     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
     },
     {
      "id": "httpx-release-097",
@@ -752,35 +768,39 @@
     {
      "id": "httpx-release-101",
      "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+    },
+    {
+     "id": "httpx-why-072",
+     "error": "LLMRateLimitError: groq (qwen/qwen3.8-27b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199261, Requested 4697. Please try again in 28m29.855999999s. Need more tokens? Upgrade to Dev Tier today at http"
     }
    ],
-   "gold_citation_hit_rate": 90.2,
-   "gold_citation_recall": 71.1,
-   "retrieval_hit_rate": 100.0,
-   "retrieval_recall": 90.7,
-   "context_hit_rate": 100.0,
-   "context_recall": 90.7,
-   "exact_id_match": 92.7,
-   "judge_correct": 90.2,
-   "n_judged": 41,
-   "correct_either": 92.7,
-   "citations_total": 84,
+   "gold_citation_hit_rate": 81.7,
+   "gold_citation_recall": 61.3,
+   "retrieval_hit_rate": 98.6,
+   "retrieval_recall": 91.1,
+   "context_hit_rate": 98.6,
+   "context_recall": 91.1,
+   "exact_id_match": 80.3,
+   "judge_correct": 78.9,
+   "n_judged": 71,
+   "correct_either": 83.1,
+   "citations_total": 134,
    "citations_nonexistent": 0,
-   "citations_unsupported": 1,
+   "citations_unsupported": 6,
    "nonexistent_citation_rate": 0.0,
-   "hallucinated_citation_rate": 1.2,
-   "answers_without_citations": 3,
-   "latency_p50_s": 19.14,
-   "latency_p95_s": 93.71,
-   "llm_calls_per_question": 8.78,
-   "tokens_per_question": 74183.76,
+   "hallucinated_citation_rate": 4.5,
+   "answers_without_citations": 8,
+   "latency_p50_s": 20.86,
+   "latency_p95_s": 97.59,
+   "llm_calls_per_question": 8.49,
+   "tokens_per_question": 55985.9,
    "models": [
     "gemini/gemini-3.1-flash-lite",
     "gemini/gemini-3.5-flash-lite"
    ],
    "by_category": {
     "owner": {
-     "n": 6,
+     "n": 8,
      "judge_correct": 100.0,
      "exact_id_match": 100.0,
      "gold_citation_hit_rate": 100.0
@@ -792,16 +812,16 @@
      "gold_citation_hit_rate": 60.0
     },
     "revert": {
-     "n": 5,
-     "judge_correct": 80.0,
+     "n": 6,
+     "judge_correct": 66.7,
      "exact_id_match": 100.0,
      "gold_citation_hit_rate": 100.0
     },
     "why": {
-     "n": 20,
-     "judge_correct": 100.0,
-     "exact_id_match": 100.0,
-     "gold_citation_hit_rate": 100.0
+     "n": 47,
+     "judge_correct": 78.7,
+     "exact_id_match": 76.6,
+     "gold_citation_hit_rate": 80.9
     }
    }
   }
