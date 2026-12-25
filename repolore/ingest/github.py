@@ -102,7 +102,7 @@ class GitHubClient:
                 return resp
             if self._wait_for_rate_limit(resp):
                 continue
-            if resp.status_code >= 500:
+            if resp.status_code >= 500 or resp.status_code in (408, 425):
                 self.log(f"server error {resp.status_code}; retry in {delay:.0f}s")
                 time.sleep(delay)
                 delay *= 2
@@ -136,19 +136,32 @@ class GitHubClient:
 
     # -- GraphQL -------------------------------------------------------------------
     def graphql(self, query: str, variables: dict[str, Any] | None = None) -> dict[str, Any]:
+        delay = 2.0
         for attempt in range(self.max_retries + 1):
             resp = self.request("POST", "/graphql", json={"query": query, "variables": variables or {}})
-            data = resp.json()
+            try:
+                data = resp.json()
+            except ValueError:
+                # e.g. an HTML error page from a gateway timeout
+                data = {"errors": [{"message": f"non-JSON GraphQL response (HTTP {resp.status_code})"}]}
             errors = data.get("errors") or []
-            if errors:
-                types = {e.get("type") for e in errors}
+            if errors or data.get("data") is None:
+                types = {e.get("type") for e in errors if isinstance(e, dict)}
+                msgs = " ".join(str(e.get("message", "")) for e in errors if isinstance(e, dict)).lower()
                 if "RATE_LIMITED" in types:
                     reset = float(resp.headers.get("X-RateLimit-Reset", time.time() + 60))
                     wait = max(1.0, reset - time.time() + 2)
                     self.log(f"GraphQL rate limited; sleeping {wait:.0f}s")
                     time.sleep(min(wait, 3600))
                     continue
-                raise GitHubError(f"GraphQL errors: {errors}")
+                transient = (not errors) or any(w in msgs for w in (
+                    "timeout", "timed out", "something went wrong", "try again", "non-json", "secondary"))
+                if transient and attempt < self.max_retries:
+                    self.log(f"transient GraphQL error {errors or data.get('message')}; retry in {delay:.0f}s")
+                    time.sleep(delay)
+                    delay *= 2
+                    continue
+                raise GitHubError(f"GraphQL errors: {errors or data}")
             return data["data"]
         raise GitHubError("GraphQL failed after retries")
 

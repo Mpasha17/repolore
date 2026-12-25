@@ -197,6 +197,31 @@ def _iso_git_ts(since: str | None) -> str | None:
     return s_
 
 
+# Words right before a closing keyword that negate or weaken it ("won't fix #1", "trying to fix #1",
+# "possibly fixes #1", "test if this PR resolves #1").
+RE_NEGATED = re.compile(
+    r"\b(?:not|never|no|cannot|can't|won't|wont|wouldn't|don't|doesn't|didn't|isn't|wasn't|"
+    r"trying\s+to|try\s+to|tries\s+to|tried\s+to|attempt(?:s|ed)?\s+to|possibly|probably|maybe|might|"
+    r"perhaps|if|whether)(?:\W+\w+){0,3}\W*$",
+    re.I)
+
+
+def closing_numbers(text: str, own_repo: str) -> set[int]:
+    """Issue numbers a text says it closes/fixes/resolves, ignoring negated or speculative mentions."""
+    out: set[int] = set()
+    for rx in (RE_CLOSES, RE_CLOSES_URL):
+        for m in rx.finditer(text or ""):
+            if m.group("repo") and m.group("repo").lower() != own_repo:
+                continue
+            before = text[max(0, m.start() - 60):m.start()]
+            # only the current clause counts: "... trying to fix #1. Fixes #2" still closes #2
+            before = re.split(r"[.!?;\n]|,?\s+but\s+", before)[-1]
+            if RE_NEGATED.search(before):
+                continue
+            out.add(int(m.group("num")))
+    return out
+
+
 class _Sync:
     def __init__(self, repo: str, token: str | None, since: str | None, limit: int | None, verbose: bool,
                  build_index: bool):
@@ -212,7 +237,36 @@ class _Sync:
         self.clone_path = self.dir / "repo"
         self.conn = connect(self.db_path)
         self.fetched: dict[str, int] = {}
+        self.progress: dict[str, Any] = {}
         self.base_url = f"https://github.com/{self.repo}"
+
+
+    # -- resumability --------------------------------------------------------------
+    def _load_progress(self) -> None:
+        """Resume an interrupted sync with the same parameters from its saved phase/cursor checkpoint."""
+        raw = get_meta(self.conn, "sync_progress")
+        saved = json.loads(raw) if raw else None
+        if saved and saved.get("since") == self.since and saved.get("limit") == self.limit:
+            self.progress = saved
+            done = saved.get("done", [])
+            self.fetched.update(saved.get("fetched", {}))
+            self.log(f"resuming interrupted sync of {self.repo} (finished phases: {', '.join(done) or 'none'})")
+        else:
+            self.progress = {"since": self.since, "limit": self.limit, "done": [], "fetched": {}}
+            self._save_progress()
+
+    def _save_progress(self) -> None:
+        self.progress["fetched"] = dict(self.fetched)
+        set_meta(self.conn, "sync_progress", json.dumps(self.progress))
+        self.conn.commit()
+
+    def _phase(self, name: str, fn: Callable[[], Any]) -> None:
+        if name in self.progress.get("done", []):
+            self.log(f"{name}: already done by the interrupted sync, skipping")
+            return
+        fn()
+        self.progress.setdefault("done", []).append(name)
+        self._save_progress()
 
     def person(self, login: str | None) -> str | None:
         if not login:
@@ -278,20 +332,38 @@ class _Sync:
         return len(nodes)
 
     def sync_issues(self) -> list[dict]:
-        cursor = None
+        prog = self.progress.setdefault("issues", {})
+        cursor = prog.get("cursor")
         issues: list[dict] = []
-        ncomments = 0
+        ncomments = int(prog.get("comments", 0))
+        nseen = int(prog.get("seen", 0))
+        if cursor:
+            self.log(f"issues: resuming interrupted sync after {nseen} issues")
         while True:
             d = self.gh.graphql(Q_ISSUES, {"owner": self.owner, "name": self.name, "cursor": cursor,
                                            "since": _iso_git_ts(self.since)})
             conn_ = d["repository"]["issues"]
+            page: list[dict] = []
             for it in conn_["nodes"]:
-                issues.append(it)
-                if self.limit and len(issues) >= self.limit:
+                page.append(it)
+                if self.limit and nseen + len(page) >= self.limit:
                     break
-            if (self.limit and len(issues) >= self.limit) or not conn_["pageInfo"]["hasNextPage"]:
-                break
+            last = (self.limit and nseen + len(page) >= self.limit) or not conn_["pageInfo"]["hasNextPage"]
+            page_comments = self._store_issues(page)
+            issues += page
+            nseen += len(page)
+            ncomments += page_comments
             cursor = conn_["pageInfo"]["endCursor"]
+            # checkpoint: the page is committed together with the cursor to continue from
+            self.progress["issues"] = {"cursor": None if last else cursor, "seen": nseen, "comments": ncomments}
+            self._save_progress()
+            if last:
+                break
+        self._finish_issues(issues, nseen, ncomments)
+        return issues
+
+    def _store_issues(self, issues: list[dict]) -> int:
+        ncomments = 0
         for it in issues:
             nid = f"issue:{it['number']}"
             login = _login(it.get("author"))
@@ -306,31 +378,55 @@ class _Sync:
             for l in labels:
                 upsert_edge(self.conn, nid, self.label(l), "labeled")
             ncomments += self._store_conversation_comments(nid, it["number"], it["comments"])
-        self.fetched["issues"] = len(issues)
+        return ncomments
+
+    def _finish_issues(self, issues: list[dict], nseen: int, ncomments: int) -> None:
+        self.fetched["issues"] = nseen
         self.fetched["issue_comments"] = ncomments
         self.conn.commit()
-        self.log(f"issues: {len(issues)} ({ncomments} comments)")
-        return issues
+        self.log(f"issues: {nseen} ({ncomments} comments)")
 
     def sync_pulls(self) -> list[dict]:
-        cursor = None
+        prog = self.progress.setdefault("pulls", {})
+        cursor = prog.get("cursor")
         prs: list[dict] = []
         since_dt = _iso_git_ts(self.since)
         stop = False
+        nseen = int(prog.get("seen", 0))
+        totals = {"comments": int(prog.get("comments", 0)), "reviews": int(prog.get("reviews", 0)),
+                  "inline": int(prog.get("inline", 0))}
+        if cursor:
+            self.log(f"pull requests: resuming interrupted sync after {nseen} pull requests")
         while not stop:
             d = self.gh.graphql(Q_PRS, {"owner": self.owner, "name": self.name, "cursor": cursor})
             conn_ = d["repository"]["pullRequests"]
+            page: list[dict] = []
             for pr in conn_["nodes"]:
                 if since_dt and pr["updatedAt"] < since_dt:
                     stop = True
                     break
-                prs.append(pr)
-                if self.limit and len(prs) >= self.limit:
+                page.append(pr)
+                if self.limit and nseen + len(page) >= self.limit:
                     stop = True
                     break
             if not conn_["pageInfo"]["hasNextPage"]:
-                break
+                stop = True
+            c1, c2, c3 = self._store_pulls(page)
+            totals["comments"] += c1
+            totals["reviews"] += c2
+            totals["inline"] += c3
+            prs += page
+            nseen += len(page)
             cursor = conn_["pageInfo"]["endCursor"]
+            self.progress["pulls"] = {"cursor": None if stop else cursor, "seen": nseen,
+                                     "comments": totals["comments"], "reviews": totals["reviews"],
+                                     "inline": totals["inline"]}
+            self._save_progress()
+        ncomments, nreviews, ninline = totals["comments"], totals["reviews"], totals["inline"]
+        self._finish_pulls(nseen, ncomments, nreviews, ninline)
+        return prs
+
+    def _store_pulls(self, prs: list[dict]) -> tuple[int, int, int]:
         ncomments = nreviews = ninline = 0
         for pr in prs:
             nid = f"pr:{pr['number']}"
@@ -423,13 +519,15 @@ class _Sync:
                         fid = f"file:{path}"
                         ensure_node(self.conn, fid, "file", path, path, f"{self.base_url}/blob/HEAD/{path}")
                     ninline += 1
-        self.fetched["pull_requests"] = len(prs)
+        return ncomments, nreviews, ninline
+
+    def _finish_pulls(self, nseen: int, ncomments: int, nreviews: int, ninline: int) -> None:
+        self.fetched["pull_requests"] = nseen
         self.fetched["pr_conversation_comments"] = ncomments
         self.fetched["pr_reviews"] = nreviews
         self.fetched["pr_review_comments"] = ninline
         self.conn.commit()
-        self.log(f"pull requests: {len(prs)} ({ncomments} comments, {nreviews} reviews, {ninline} review comments)")
-        return prs
+        self.log(f"pull requests: {nseen} ({ncomments} comments, {nreviews} reviews, {ninline} review comments)")
 
     def sync_commits(self) -> None:
         gitlocal.ensure_clone(f"https://github.com/{self.repo}.git", self.clone_path, log=self.log)
@@ -532,6 +630,14 @@ class _Sync:
 
     def link_references(self) -> None:
         """references / closes edges from #N mentions in bodies, comments and commit messages."""
+        # Rebuild closes edges so links produced by earlier rules (or removed keywords) do not linger.
+        self.conn.execute("DELETE FROM edges WHERE type='closes'")
+        for row in self.conn.execute("SELECT id, meta_json FROM nodes WHERE type='pr'").fetchall():
+            for ci in json.loads(row["meta_json"] or "{}").get("closing_issues") or []:
+                if ci["repo"].lower() == self.repo.lower():
+                    iid = f"issue:{ci['number']}"
+                    ensure_node(self.conn, iid, "issue", str(ci["number"]), None, f"{self.base_url}/issues/{ci['number']}")
+                    upsert_edge(self.conn, row["id"], iid, "closes", {"sources": ["graphql:closingIssuesReferences"]})
         texts: list[tuple[str, str]] = []
         for row in self.conn.execute("SELECT id, type, title, body FROM nodes WHERE type IN ('issue','pr','commit','release')"):
             texts.append((row["id"], f"{row['title'] or ''}\n{row['body'] or ''}"))
@@ -541,12 +647,7 @@ class _Sync:
         for src, text in texts:
             if not text or ("#" not in text and "github.com" not in text):
                 continue
-            closing: set[int] = set()
-            for rx in (RE_CLOSES, RE_CLOSES_URL):
-                for m in rx.finditer(text):
-                    if m.group("repo") and m.group("repo").lower() != own:
-                        continue
-                    closing.add(int(m.group("num")))
+            closing = closing_numbers(text, own)
             refs: set[int] = set()
             for m in RE_REF.finditer(text):
                 refs.add(int(m.group("num")))
@@ -661,23 +762,27 @@ class _Sync:
         self.fetched["placeholders_filled"] = len(rows)
         self.conn.commit()
 
+    def _link_all(self) -> None:
+        self.link_references()
+        self.link_commits_to_prs()
+        self.link_reverts()
+        self.link_releases()
+
     def run(self) -> SyncStats:
         t0 = time.time()
         started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         info = self.repo_info()
         set_meta(self.conn, "repo", self.repo)
         set_meta(self.conn, "default_branch", info.get("default_branch") or "main")
-        self.sync_labels()
-        self.sync_issues()
-        self.sync_pulls()
-        self.sync_commits()
-        self.sync_releases()
-        self.sync_codeowners()
-        self.fill_placeholders()
-        self.link_references()
-        self.link_commits_to_prs()
-        self.link_reverts()
-        self.link_releases()
+        self._load_progress()
+        self._phase("labels", self.sync_labels)
+        self._phase("issues", self.sync_issues)
+        self._phase("pulls", self.sync_pulls)
+        self._phase("commits", self.sync_commits)
+        self._phase("releases", self.sync_releases)
+        self._phase("codeowners", self.sync_codeowners)
+        self._phase("placeholders", self.fill_placeholders)
+        self._phase("links", self._link_all)
         if self.build_index:
             from ..retrieval.retriever import build_index
             self.fetched["chunks"] = build_index(self.conn, self.db_path, log=self.log)
@@ -692,6 +797,7 @@ class _Sync:
         stats.synced_at = started
         set_meta(self.conn, "last_sync_started", started)
         set_meta(self.conn, "last_sync_stats", json.dumps(stats.to_dict()))
+        self.conn.execute("DELETE FROM meta WHERE key='sync_progress'")  # finished: next sync starts fresh
         self.conn.commit()
         self.conn.close()
         self.gh.close()

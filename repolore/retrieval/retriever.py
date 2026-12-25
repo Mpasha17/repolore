@@ -177,22 +177,37 @@ def _vectors_path(db_path: Path) -> Path:
     return db_path.parent / "vectors.npz"
 
 
+def _partial_vectors_path(db_path: Path) -> Path:
+    return db_path.parent / "vectors.partial.npz"
+
+
+def _save_vectors(path: Path, ids: list[str], hashes: list[str], mat: np.ndarray) -> None:
+    tmp = path.with_name(path.name + ".tmp.npz")
+    np.savez(tmp, chunk_ids=np.array(ids), hashes=np.array(hashes), vectors=mat, model=np.array(EMBED_MODEL))
+    tmp.replace(path)
+
+
 def _update_vectors(conn: sqlite3.Connection, db_path: Path, log=print) -> None:
     vp = _vectors_path(db_path)
     old_ids: list[str] = []
     old_hashes: list[str] = []
     old_vecs = None
     model_used = None
-    if vp.exists():
-        z = np.load(vp, allow_pickle=False)
-        old_ids = [str(x) for x in z["chunk_ids"]]
-        old_hashes = [str(x) for x in z["hashes"]]
-        old_vecs = z["vectors"]
+    reuse: dict[str, tuple[str, np.ndarray]] = {}
+    # vectors.npz is the finished index; vectors.partial.npz holds checkpoints of an interrupted run.
+    for src in (vp, _partial_vectors_path(db_path)):
+        if not src.exists():
+            continue
+        try:
+            z = np.load(src, allow_pickle=False)
+        except Exception as exc:  # truncated checkpoint: ignore it, recompute
+            log(f"ignoring unreadable {src.name}: {exc}")
+            continue
         model_used = str(z["model"]) if "model" in z else None
-    reuse = {}
-    if old_vecs is not None and model_used == EMBED_MODEL:
-        for i, cid in enumerate(old_ids):
-            reuse[cid] = (old_hashes[i], old_vecs[i])
+        if model_used != EMBED_MODEL:
+            continue
+        for i, cid in enumerate(z["chunk_ids"]):
+            reuse.setdefault(str(cid), (str(z["hashes"][i]), z["vectors"][i]))
     rows = conn.execute("SELECT chunk_id, content_hash, text FROM chunks ORDER BY rowid").fetchall()
     ids, hashes, vecs, todo_idx, todo_txt = [], [], [], [], []
     for r in rows:
@@ -207,14 +222,24 @@ def _update_vectors(conn: sqlite3.Connection, db_path: Path, log=print) -> None:
             todo_txt.append(r["text"])
     if todo_txt:
         log(f"embedding {len(todo_txt)} chunks with {EMBED_MODEL} (local CPU)")
-        new = embed(todo_txt)
-        for j, idx in enumerate(todo_idx):
-            vecs[idx] = new[j]
+        # Embed in slices and checkpoint after each slice so an interrupted run resumes
+        # from the last checkpoint instead of re-embedding everything.
+        step = int(os.environ.get("REPOLORE_EMBED_CHECKPOINT", "512"))
+        partial = _partial_vectors_path(db_path)
+        for start in range(0, len(todo_txt), step):
+            part = embed(todo_txt[start:start + step])
+            for j, v in enumerate(part):
+                vecs[todo_idx[start + j]] = v
+            done = min(start + step, len(todo_txt))
+            if done < len(todo_txt):
+                have = [i for i, v in enumerate(vecs) if v is not None]
+                _save_vectors(partial, [ids[i] for i in have], [hashes[i] for i in have],
+                              np.vstack([np.asarray(vecs[i], dtype=np.float32) for i in have]))
+                log(f"embedded {done}/{len(todo_txt)} chunks (checkpoint saved)")
     dim = len(vecs[0]) if vecs else 384
     mat = np.vstack([np.asarray(v, dtype=np.float32) for v in vecs]) if vecs else np.zeros((0, dim), dtype=np.float32)
-    tmp = vp.with_suffix(".tmp.npz")
-    np.savez(tmp, chunk_ids=np.array(ids), hashes=np.array(hashes), vectors=mat, model=np.array(EMBED_MODEL))
-    tmp.replace(vp)
+    _save_vectors(vp, ids, hashes, mat)
+    _partial_vectors_path(db_path).unlink(missing_ok=True)
     set_meta(conn, "embed_model", EMBED_MODEL)
     conn.commit()
 
@@ -274,7 +299,15 @@ class Retriever:
 
     def _ensure_index(self) -> None:
         n_chunks = self.conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
-        if n_chunks == 0 or not _vectors_path(self.db_path).exists():
+        vp = _vectors_path(self.db_path)
+        stale = False
+        if vp.exists():
+            # an interrupted sync can leave chunks committed but vectors.npz from an older, smaller index
+            try:
+                stale = len(np.load(vp, allow_pickle=False)["chunk_ids"]) != n_chunks
+            except Exception:
+                stale = True
+        if n_chunks == 0 or not vp.exists() or stale:
             build_index(self.conn, self.db_path, log=lambda m: None)
         self._load_vectors()
 
