@@ -1,0 +1,13 @@
+[project]
+name = "repolore"
+version = "0.1.0"
+description = "Agentic GraphRAG over a GitHub repo's history: answers why code is the way it is, who owns it, and what changed, with links to the exact issues, PRs, commits and lines."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+repolore = "repolore.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
