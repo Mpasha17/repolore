@@ -5,3 +5,4 @@ __pycache__/
 data/
 !eval/data/
 .pytest_cache/
+eval/.cache/
