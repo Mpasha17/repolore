@@ -2,66 +2,74 @@
  "variant": "agent",
  "repo": "encode/httpx",
  "summary": {
-  "n_questions": 41,
-  "n_answered": 34,
-  "n_errors": 7,
+  "n_questions": 44,
+  "n_answered": 35,
+  "n_errors": 9,
   "errors": [
    {
     "id": "httpx-owner-082",
-    "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
-   },
-   {
-    "id": "httpx-owner-085",
-    "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
    },
    {
     "id": "httpx-owner-087",
-    "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
    },
    {
     "id": "httpx-owner-089",
-    "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+   },
+   {
+    "id": "httpx-release-091",
+    "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+   },
+   {
+    "id": "httpx-release-093",
+    "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+   },
+   {
+    "id": "httpx-release-095",
+    "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
    },
    {
     "id": "httpx-release-097",
-    "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+    "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goo"
    },
    {
     "id": "httpx-release-101",
-    "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+    "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goo"
    },
    {
     "id": "httpx-why-072",
-    "error": "LLMRateLimitError: groq (qwen/qwen3.8-27b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199261, Requested 4697. Please try again in 28m29.855999999s. Need more tokens? Upgrade to Dev Tier today at http"
+    "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
    }
   ],
-  "gold_citation_hit_rate": 82.4,
-  "gold_citation_recall": 62.7,
+  "gold_citation_hit_rate": 82.9,
+  "gold_citation_recall": 62.4,
   "retrieval_hit_rate": 97.1,
-  "retrieval_recall": 90.2,
+  "retrieval_recall": 89.0,
   "context_hit_rate": 97.1,
-  "context_recall": 90.2,
-  "exact_id_match": 82.4,
-  "judge_correct": 79.4,
-  "n_judged": 34,
-  "correct_either": 82.4,
-  "citations_total": 60,
+  "context_recall": 89.0,
+  "exact_id_match": 82.9,
+  "judge_correct": 80.0,
+  "n_judged": 35,
+  "correct_either": 82.9,
+  "citations_total": 61,
   "citations_nonexistent": 0,
   "citations_unsupported": 2,
   "nonexistent_citation_rate": 0.0,
   "hallucinated_citation_rate": 3.3,
   "answers_without_citations": 3,
-  "latency_p50_s": 18.26,
-  "latency_p95_s": 67.17,
-  "llm_calls_per_question": 8.68,
-  "tokens_per_question": 56659.24,
+  "latency_p50_s": 18.7,
+  "latency_p95_s": 75.94,
+  "llm_calls_per_question": 8.71,
+  "tokens_per_question": 55762.23,
   "models": [
    "gemini/gemini-3.1-flash-lite",
    "gemini/gemini-3.5-flash-lite"
   ],
   "by_category": {
    "owner": {
-    "n": 4,
+    "n": 5,
     "judge_correct": 100.0,
     "exact_id_match": 100.0,
     "gold_citation_hit_rate": 100.0
@@ -86,9 +94,6 @@
    }
   },
   "missing_ids": [
-   "httpx-release-091",
-   "httpx-release-093",
-   "httpx-release-095",
    "httpx-release-096",
    "httpx-release-098",
    "httpx-release-100",
@@ -109,9 +114,9 @@
     "file:httpx/_client.py"
    ],
    "gold_answer": "lovelydinosaur (1375 of 2019 lines, 68%).",
-   "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n",
-   "traceback": "rom None\nrepolore.llm.LLMRateLimitError: gemini (gemini-3.1-flash-lite) failed after 5 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 636, in ask\n    plan = _plan(llm, repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 418, in _plan\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=PLAN_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 392, in complete\n    out = self.secondary.complete(messages, json_schema, temperature)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 152, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 322, in _call\n    raise LLMError(f\"{self.provider} ({self.model}) HTTP {r.status_code}: {r.text[:300]}\")\nrepolore.llm.LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n\n",
-   "latency_s": 31.57
+   "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+   "traceback": "Traceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 636, in ask\n    plan = _plan(llm, repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 418, in _plan\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=PLAN_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 160, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 282, in _call\n    raise LLMError(f\"gemini ({self.model}) HTTP {code}: {msg}\") from None\nrepolore.llm.LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n",
+   "latency_s": 0.131
   },
   {
    "id": "httpx-owner-083",
@@ -807,9 +812,32 @@
      "result_summary": "{\"checked\": [{\"index\": 0, \"supported\": true, \"reason\": \"The evidence explicitly states that the repository has no CODEOWNERS file and no one is formally designated as owner.\"}, {\"index\": 1, \"supported\": true, \"reason\": \"The evidence explicitly lists 'lovelydinosaur' as having 247 lines (62.8%) of the 393 total lines in the file.\"}, {\"index\": 2, \"supported\": true, \"reason\": \"The evidence explicitly lists 'lovelydinosaur' as having 26 commits to the file.\"}], \"dropped\": [], \"invalid_citations\": [], \"result\": \"verified\"}"
     }
    ],
-   "judge_error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n",
-   "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n",
-   "traceback": "\", line 161, in complete\n    raise cls(\n    ...<2 lines>...\n    ) from None\nrepolore.llm.LLMRateLimitError: gemini (gemini-3.1-flash-lite) failed after 5 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 137, in main\n    row.update(score(tb, item, res, not a.no_judge))\n               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 77, in score\n    j = judge(tb, item, res.get(\"answer_markdown\", \"\"), cited_raw, existing)\n  File \"/workspace/repolore-app/eval/metrics.py\", line 143, in judge\n    res = llm.complete([{\"role\": \"system\", \"content\": \"You are a strict grader of answers about repository history.\"},\n                        {\"role\": \"user\", \"content\": prompt}], json_schema=JUDGE_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 392, in complete\n    out = self.secondary.complete(messages, json_schema, temperature)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 152, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 322, in _call\n    raise LLMError(f\"{self.provider} ({self.model}) HTTP {r.status_code}: {r.text[:300]}\")\nrepolore.llm.LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n\n"
+   "cited_ids": [
+    "file:httpx/_decoders.py"
+   ],
+   "cited_existing": {
+    "file:httpx/_decoders.py": "file:httpx/_decoders.py"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies 'lovelydinosaur' as the user who wrote the largest share of lines in `httpx/_decoders.py`, citing 247 lines, which matches the gold answer and evidence.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1304,
+    "model": "gemma-4-31b-it",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
   },
   {
    "id": "httpx-owner-086",
@@ -1059,9 +1087,9 @@
     "file:httpx/_exceptions.py"
    ],
    "gold_answer": "lovelydinosaur (212 of 377 lines, 56%).",
-   "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n",
-   "traceback": "rom None\nrepolore.llm.LLMRateLimitError: gemini (gemini-3.1-flash-lite) failed after 5 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 636, in ask\n    plan = _plan(llm, repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 418, in _plan\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=PLAN_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 392, in complete\n    out = self.secondary.complete(messages, json_schema, temperature)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 152, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 322, in _call\n    raise LLMError(f\"{self.provider} ({self.model}) HTTP {r.status_code}: {r.text[:300]}\")\nrepolore.llm.LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n\n",
-   "latency_s": 31.665
+   "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+   "traceback": "Traceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 636, in ask\n    plan = _plan(llm, repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 418, in _plan\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=PLAN_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 160, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 282, in _call\n    raise LLMError(f\"gemini ({self.model}) HTTP {code}: {msg}\") from None\nrepolore.llm.LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n",
+   "latency_s": 0.132
   },
   {
    "id": "httpx-owner-088",
@@ -1316,9 +1344,9 @@
     "file:httpx/_transports/asgi.py"
    ],
    "gold_answer": "lovelydinosaur (121 of 187 lines, 65%).",
-   "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n",
-   "traceback": "i-3.1-flash-lite) failed after 5 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 704, in ask\n    decision = _decide(llm, repo, question, plan, trace, nb, tool_steps + 1, max_steps)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 453, in _decide\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=ACTION_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 392, in complete\n    out = self.secondary.complete(messages, json_schema, temperature)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 152, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 322, in _call\n    raise LLMError(f\"{self.provider} ({self.model}) HTTP {r.status_code}: {r.text[:300]}\")\nrepolore.llm.LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n\n",
-   "latency_s": 50.163
+   "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+   "traceback": "Traceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 636, in ask\n    plan = _plan(llm, repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 418, in _plan\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=PLAN_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 160, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 282, in _call\n    raise LLMError(f\"gemini ({self.model}) HTTP {code}: {msg}\") from None\nrepolore.llm.LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n",
+   "latency_s": 0.12
   },
   {
    "id": "httpx-release-090",
@@ -1535,6 +1563,21 @@
    "n_citations": 2,
    "n_bad_citations": 0,
    "correct": true
+  },
+  {
+   "id": "httpx-release-091",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "agent",
+   "question": "In encode/httpx, which released version first included this change: \"Raise `ValueError` on `Response.encoding` being set after `Response.text` has been accessed.\"?",
+   "gold_ids": [
+    "release:0.25.1",
+    "pr:2852"
+   ],
+   "gold_answer": "0.25.1",
+   "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+   "traceback": "Traceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 636, in ask\n    plan = _plan(llm, repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 418, in _plan\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=PLAN_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 160, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 282, in _call\n    raise LLMError(f\"gemini ({self.model}) HTTP {code}: {msg}\") from None\nrepolore.llm.LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n",
+   "latency_s": 0.145
   },
   {
    "id": "httpx-release-092",
@@ -1877,6 +1920,21 @@
    "correct": false
   },
   {
+   "id": "httpx-release-093",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "agent",
+   "question": "In encode/httpx, which released version first included this change: \"Support for custom headers in multipart/form-data requests.\"?",
+   "gold_ids": [
+    "release:0.22.0",
+    "pr:1936"
+   ],
+   "gold_answer": "0.22.0",
+   "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+   "traceback": "Traceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 636, in ask\n    plan = _plan(llm, repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 418, in _plan\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=PLAN_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 160, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 282, in _call\n    raise LLMError(f\"gemini ({self.model}) HTTP {code}: {msg}\") from None\nrepolore.llm.LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n",
+   "latency_s": 0.121
+  },
+  {
    "id": "httpx-release-094",
    "repo": "encode/httpx",
    "category": "release",
@@ -2104,6 +2162,22 @@
    "n_citations": 2,
    "n_bad_citations": 0,
    "correct": true
+  },
+  {
+   "id": "httpx-release-095",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "agent",
+   "question": "In encode/httpx, which released version first included this change: \"Add `httpx.MockTransport()`, allowing to mock out a transport using pre-determined responses.\"?",
+   "gold_ids": [
+    "release:0.17.0",
+    "pr:1401",
+    "pr:1449"
+   ],
+   "gold_answer": "0.17.0",
+   "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+   "traceback": "Traceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 636, in ask\n    plan = _plan(llm, repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 418, in _plan\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=PLAN_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 160, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 282, in _call\n    raise LLMError(f\"gemini ({self.model}) HTTP {code}: {msg}\") from None\nrepolore.llm.LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n",
+   "latency_s": 0.122
   },
   {
    "id": "httpx-release-097",
@@ -7240,9 +7314,9 @@
     "issue:620"
    ],
    "gold_answer": "PR #633 \"Explicit Content-Type headers should take precedence over encoding Content-Type headers.\" resolved issue #620 \"Any explicit `Content-Type` header should take precedence over the encoding default.\".",
-   "error": "LLMRateLimitError: groq (qwen/qwen3.8-27b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199261, Requested 4697. Please try again in 28m29.855999999s. Need more tokens? Upgrade to Dev Tier today at http",
-   "traceback": "Traceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 704, in ask\n    decision = _decide(llm, repo, question, plan, trace, nb, tool_steps + 1, max_steps)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 453, in _decide\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=ACTION_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 384, in complete\n    return self.secondary.complete(messages, json_schema, temperature)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 161, in complete\n    raise cls(\n    ...<2 lines>...\n    ) from None\nrepolore.llm.LLMRateLimitError: groq (qwen/qwen3.8-27b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199261, Requested 4697. Please try again in 28m29.855999999s. Need more tokens? Upgrade to Dev Tier today at http\n",
-   "latency_s": 227.684
+   "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+   "traceback": "Traceback (most recent call last):\n  File \"/workspace/repolore-app/eval/run_eval.py\", line 127, in main\n    res = run_variant(item[\"repo\"], item[\"question\"], a.variant)\n  File \"/workspace/repolore-app/eval/variants.py\", line 146, in run_variant\n    return run_agent(repo, question)\n  File \"/workspace/repolore-app/eval/variants.py\", line 124, in run_agent\n    a = ask(repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 636, in ask\n    plan = _plan(llm, repo, question)\n  File \"/workspace/repolore-app/repolore/agent/core.py\", line 418, in _plan\n    res = llm.complete([{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": prompt}], json_schema=PLAN_SCHEMA)\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 160, in complete\n    text, p_tok, c_tok = self._call(messages, json_schema, temperature)\n                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/repolore-app/repolore/llm/__init__.py\", line 282, in _call\n    raise LLMError(f\"gemini ({self.model}) HTTP {code}: {msg}\") from None\nrepolore.llm.LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\n",
+   "latency_s": 0.453
   },
   {
    "id": "httpx-why-073",

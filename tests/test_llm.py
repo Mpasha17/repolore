@@ -67,6 +67,7 @@ def _have(*keys):
     return all(os.environ.get(k) for k in keys)
 
 
+@pytest.mark.skipif(os.environ.get("GITHUB_ACTIONS") == "true", reason="CI runs only the short real LLM calls")
 def test_pinned_gemini_model_is_not_sent_to_groq_fallback(monkeypatch):
     """Regression: pinning a Gemini model used to be passed on to the Groq fallback (HTTP 404)."""
     if not _have("GEMINI_API_KEY", "GROQ_API_KEY"):
@@ -87,6 +88,7 @@ def test_pinned_gemini_model_is_not_sent_to_groq_fallback(monkeypatch):
     assert not llm.usage()["model"].startswith("gemini")
 
 
+@pytest.mark.skipif(os.environ.get("GITHUB_ACTIONS") == "true", reason="CI runs only the short real LLM calls")
 def test_provider_order_from_env(monkeypatch):
     if not _have("GEMINI_API_KEY", "GROQ_API_KEY"):
         pytest.skip("needs GEMINI_API_KEY and GROQ_API_KEY")

@@ -46,6 +46,7 @@ def test_unsynced_repo_is_a_clear_error(tmp_path, monkeypatch=None):
 
 
 @needs_key
+@pytest.mark.skipif(os.environ.get("GITHUB_ACTIONS") == "true", reason="CI runs only the short real LLM calls")
 def test_llm_structured_output_real():
     llm = get_llm()
     schema = {"type": "object", "properties": {"n": {"type": "integer"}}, "required": ["n"]}
@@ -91,6 +92,7 @@ def _check_answer(tb, ans):
 
 
 @needs_key
+@pytest.mark.skipif(os.environ.get("GITHUB_ACTIONS") == "true", reason="CI runs only the short real LLM calls")
 def test_agent_who_owns_main_file(tb):
     from repolore.agent import ask
 
@@ -103,6 +105,7 @@ def test_agent_who_owns_main_file(tb):
 
 
 @needs_key
+@pytest.mark.skipif(os.environ.get("GITHUB_ACTIONS") == "true", reason="CI runs only the short real LLM calls")
 def test_agent_says_not_found_for_absent_topic(tb):
     from repolore.agent import ask
 

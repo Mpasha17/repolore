@@ -117,6 +117,11 @@ def _retry_after(headers, body: str = "") -> float | None:
     return None
 
 
+def _daily_quota(msg: str) -> bool:
+    m = (msg or "").lower()
+    return "per day" in m or "perday" in m or "requests per day" in m
+
+
 class LLM:
     """Base class. Subclasses implement _call."""
 
@@ -129,6 +134,11 @@ class LLM:
         self._api_key = api_key
         self.timeout = timeout
         self.max_retries = max_retries
+        cap = os.environ.get("REPOLORE_LLM_MAX_RETRIES")
+        if cap is not None and cap.strip().isdigit():
+            self._retry_cap = int(cap)
+        else:
+            self._retry_cap = None
         self._lock = threading.Lock()
         self.calls = 0
         self.prompt_tokens = 0
@@ -174,13 +184,16 @@ class LLM:
             except _Retryable as e:
                 self._record(0, 0, time.perf_counter() - t0)
                 attempt += 1
-                if attempt > self.max_retries:
+                limit = self.max_retries if self._retry_cap is None else min(self.max_retries, self._retry_cap)
+                if attempt > limit:
                     cls = LLMRateLimitError if e.status == 429 else LLMError
                     raise cls(
                         f"{self.provider} ({self.model}) failed after {attempt} attempts: "
                         f"HTTP {e.status}: {e.detail[:300]}"
                     ) from None
                 delay = e.retry_after if e.retry_after is not None else min(25.0, 2.0 ** attempt)
+                if self._retry_cap is not None:
+                    delay = min(delay, 10.0)
                 with self._lock:
                     self.retries += 1
                 time.sleep(delay + random.uniform(0, 0.5))
@@ -263,6 +276,10 @@ class GeminiLLM(LLM):
         except errors.APIError as e:
             code = int(getattr(e, "code", 0) or 0)
             msg = str(getattr(e, "message", e))
+            if code == 429 and _daily_quota(msg):
+                # A daily free-tier quota does not clear within a retry window: fail fast so the
+                # next provider in the fallback chain (Groq) is tried right away.
+                raise LLMRateLimitError(f"gemini ({self.model}) HTTP 429: {msg}") from None
             if code in (429, 503, 504) and not self._pinned_model:
                 self._model_failures[self.model] = self._model_failures.get(self.model, 0) + 1
                 preferred = self._FALLBACK_MODELS[0]

@@ -6,37 +6,38 @@
   "n_answered": 49,
   "n_errors": 0,
   "errors": [],
-  "gold_citation_hit_rate": 49.0,
-  "gold_citation_recall": 29.6,
-  "retrieval_hit_rate": 77.6,
-  "retrieval_recall": 49.3,
-  "context_hit_rate": 77.6,
-  "context_recall": 49.3,
-  "exact_id_match": 42.9,
-  "judge_correct": 42.9,
+  "gold_citation_hit_rate": 65.3,
+  "gold_citation_recall": 37.8,
+  "retrieval_hit_rate": 87.8,
+  "retrieval_recall": 54.4,
+  "context_hit_rate": 87.8,
+  "context_recall": 54.4,
+  "exact_id_match": 59.2,
+  "judge_correct": 59.2,
   "n_judged": 49,
-  "correct_either": 51.0,
-  "citations_total": 45,
+  "correct_either": 67.3,
+  "citations_total": 53,
   "citations_nonexistent": 0,
   "citations_unsupported": 7,
   "nonexistent_citation_rate": 0.0,
-  "hallucinated_citation_rate": 15.6,
-  "answers_without_citations": 19,
-  "latency_p50_s": 4.04,
-  "latency_p95_s": 13.15,
+  "hallucinated_citation_rate": 13.2,
+  "answers_without_citations": 11,
+  "latency_p50_s": 4.19,
+  "latency_p95_s": 29.96,
   "llm_calls_per_question": 2.06,
-  "tokens_per_question": 4802.35,
+  "tokens_per_question": 4626.94,
   "models": [
    "gemini/gemini-3.1-flash-lite",
    "gemini/gemini-3.5-flash-lite",
-   "gemini/gemini-3.6-flash"
+   "gemini/gemini-3.6-flash",
+   "groq/openai/gpt-oss-120b"
   ],
   "by_category": {
    "owner": {
     "n": 8,
-    "judge_correct": 0.0,
-    "exact_id_match": 0.0,
-    "gold_citation_hit_rate": 0.0
+    "judge_correct": 100.0,
+    "exact_id_match": 100.0,
+    "gold_citation_hit_rate": 100.0
    },
    "release": {
     "n": 14,
@@ -72,63 +73,72 @@
     "file:httpx/_client.py"
    ],
    "gold_answer": "lovelydinosaur (1375 of 2019 lines, 68%).",
-   "answer_markdown": "The provided evidence does not contain information about the authorship statistics or line counts for `httpx/_client.py` at commit e347fb5e93. Therefore, it is not possible to determine which GitHub user wrote the largest share of lines in that file.",
-   "citations": [],
+   "answer_markdown": "The GitHub user who wrote the largest share of the lines currently in `httpx/_client.py` is `lovelydinosaur` (1375 of 2019 lines, 68%) [[file:httpx/_client.py]].",
+   "citations": [
+    {
+     "id": "file:httpx/_client.py",
+     "quote": "The GitHub user who wrote the largest share of the lines currently in httpx/_client.py is lovelydinosaur (1375 of 2019 lines, 68%)."
+    }
+   ],
    "retrieved_ids": [
-    "pr:963",
+    "file:httpx/_client.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:1197",
-    "pr:3693",
-    "pr:153",
-    "pr:3390",
-    "pr:1199",
-    "issue:1174",
-    "pr:1560",
-    "issue:1567"
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/_content.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_api.py",
+    "file:httpx/_transports/default.py",
+    "file:httpx/_auth.py",
+    "file:httpx/_utils.py"
    ],
    "context_ids": [
-    "pr:963",
+    "file:httpx/_client.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:1197",
-    "pr:3693",
-    "pr:153",
-    "pr:3390",
-    "pr:1199",
-    "issue:1174",
-    "pr:1560",
-    "issue:1567"
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/_content.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_api.py",
+    "file:httpx/_transports/default.py",
+    "file:httpx/_auth.py",
+    "file:httpx/_utils.py"
    ],
    "usage": {
-    "llm_calls": 3,
-    "tokens": 4859,
-    "prompt_tokens": 4690,
-    "completion_tokens": 169,
+    "llm_calls": 1,
+    "tokens": 3279,
+    "prompt_tokens": 3135,
+    "completion_tokens": 144,
     "provider": "gemini",
-    "model": "gemini-3.1-flash-lite"
+    "model": "gemini-3.5-flash-lite"
    },
-   "latency_s": 3.72,
-   "cited_ids": [],
-   "cited_existing": {},
-   "citation_hit": false,
-   "citation_recall": 0.0,
-   "retrieval_recall": 0.0,
-   "retrieval_hit": false,
-   "context_recall": 0.0,
-   "context_hit": false,
-   "exact_match": false,
-   "judge_correct": false,
-   "judge_reason": "The answer incorrectly claims that the information cannot be determined, whereas the gold answer provides the specific author (lovelydinosaur) and the corresponding statistics.",
+   "latency_s": 2.617,
+   "cited_ids": [
+    "file:httpx/_client.py"
+   ],
+   "cited_existing": {
+    "file:httpx/_client.py": "file:httpx/_client.py"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies 'lovelydinosaur' as the user with the largest share of lines in the specified file, matching the gold answer and evidence.",
    "judge_usage": {
-    "llm_calls": 4,
-    "tokens": 513,
-    "model": "gemini-3.1-flash-lite",
-    "provider": "gemini"
+    "llm_calls": 6,
+    "tokens": 1038,
+    "model": "qwen/qwen3.8-27b",
+    "provider": "groq"
    },
    "citations_unsupported": [],
    "citations_nonexistent": [],
-   "n_citations": 0,
+   "n_citations": 1,
    "n_bad_citations": 0,
-   "correct": false
+   "correct": true
   },
   {
    "id": "httpx-owner-083",
@@ -141,63 +151,72 @@
     "file:httpx/_urls.py"
    ],
    "gold_answer": "lovelydinosaur (603 of 641 lines, 94%).",
-   "answer_markdown": "The provided evidence does not contain information regarding which GitHub user wrote the largest share of lines in `httpx/_urls.py`.",
-   "citations": [],
+   "answer_markdown": "The GitHub user who wrote the largest share of the lines in `httpx/_urls.py` is **lovelydinosaur**.",
+   "citations": [
+    {
+     "id": "file:httpx/_urls.py",
+     "quote": "lovelydinosaur (person:lovelydinosaur) 603 of 641 lines, 94%"
+    }
+   ],
    "retrieved_ids": [
-    "pr:963",
+    "file:httpx/_urls.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3693",
-    "issue:2184",
-    "pr:2510",
-    "pr:3390",
-    "pr:153",
-    "pr:1943",
-    "pr:1560",
-    "pr:1289"
+    "file:httpx/_main.py",
+    "file:httpx/_content.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_urlparse.py",
+    "file:httpx/_auth.py",
+    "file:httpx/_client.py",
+    "file:httpx/_api.py"
    ],
    "context_ids": [
-    "pr:963",
+    "file:httpx/_urls.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3693",
-    "issue:2184",
-    "pr:2510",
-    "pr:3390",
-    "pr:153",
-    "pr:1943",
-    "pr:1560",
-    "pr:1289"
+    "file:httpx/_main.py",
+    "file:httpx/_content.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_urlparse.py",
+    "file:httpx/_auth.py",
+    "file:httpx/_client.py",
+    "file:httpx/_api.py"
    ],
    "usage": {
-    "llm_calls": 4,
-    "tokens": 4679,
-    "prompt_tokens": 4033,
-    "completion_tokens": 646,
-    "provider": "gemini",
-    "model": "gemini-3.1-flash-lite"
+    "llm_calls": 6,
+    "tokens": 3171,
+    "prompt_tokens": 2900,
+    "completion_tokens": 271,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
    },
-   "latency_s": 13.498,
-   "cited_ids": [],
-   "cited_existing": {},
-   "citation_hit": false,
-   "citation_recall": 0.0,
-   "retrieval_recall": 0.0,
-   "retrieval_hit": false,
-   "context_recall": 0.0,
-   "context_hit": false,
-   "exact_match": false,
-   "judge_correct": false,
-   "judge_reason": "The answer claims that the provided evidence does not contain the information, but the gold evidence explicitly points to lovelydinosaur and httpx/_urls.py.",
+   "latency_s": 33.563,
+   "cited_ids": [
+    "file:httpx/_urls.py"
+   ],
+   "cited_existing": {
+    "file:httpx/_urls.py": "file:httpx/_urls.py"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies lovelydinosaur as the user who wrote the largest share of lines in httpx/_urls.py, matching the gold evidence.",
    "judge_usage": {
-    "llm_calls": 1,
-    "tokens": 339,
-    "model": "gemini-3.5-flash-lite",
-    "provider": "gemini"
+    "llm_calls": 6,
+    "tokens": 1334,
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
    },
    "citations_unsupported": [],
    "citations_nonexistent": [],
-   "n_citations": 0,
+   "n_citations": 1,
    "n_bad_citations": 0,
-   "correct": false
+   "correct": true
   },
   {
    "id": "httpx-owner-084",
@@ -210,63 +229,72 @@
     "file:httpx/_main.py"
    ],
    "gold_answer": "lovelydinosaur (444 of 506 lines, 88%).",
-   "answer_markdown": "The provided evidence does not contain information about the git blame or line counts for `httpx/_main.py`, so it is not possible to determine which GitHub user wrote the largest share of the lines in that file.",
-   "citations": [],
+   "answer_markdown": "The user **lovelydinosaur** wrote the largest share of the lines in `httpx/_main.py` (444 of 506 lines, 88%).[[file:httpx/_main.py]]",
+   "citations": [
+    {
+     "id": "file:httpx/_main.py",
+     "quote": "The GitHub user who wrote the largest share of the lines currently in httpx/_main.py is lovelydinosaur (444 of 506 lines, 88%)."
+    }
+   ],
    "retrieved_ids": [
-    "pr:963",
+    "file:httpx/_main.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3693",
-    "file:httpx/__main__.py",
-    "pr:153",
-    "file:python/httpx/_main.py",
-    "pr:2510",
-    "pr:3390",
-    "pr:277",
-    "pr:1199"
+    "file:httpx/_urls.py",
+    "file:httpx/_content.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_client.py",
+    "file:httpx/_transports/default.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_api.py",
+    "file:httpx/_auth.py"
    ],
    "context_ids": [
-    "pr:963",
+    "file:httpx/_main.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3693",
-    "file:httpx/__main__.py",
-    "pr:153",
-    "file:python/httpx/_main.py",
-    "pr:2510",
-    "pr:3390",
-    "pr:277",
-    "pr:1199"
+    "file:httpx/_urls.py",
+    "file:httpx/_content.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_client.py",
+    "file:httpx/_transports/default.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_api.py",
+    "file:httpx/_auth.py"
    ],
    "usage": {
-    "llm_calls": 1,
-    "tokens": 3933,
-    "prompt_tokens": 3872,
-    "completion_tokens": 61,
-    "provider": "gemini",
-    "model": "gemini-3.5-flash-lite"
+    "llm_calls": 3,
+    "tokens": 3291,
+    "prompt_tokens": 2935,
+    "completion_tokens": 356,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
    },
-   "latency_s": 1.239,
-   "cited_ids": [],
-   "cited_existing": {},
-   "citation_hit": false,
-   "citation_recall": 0.0,
-   "retrieval_recall": 0.0,
-   "retrieval_hit": false,
-   "context_recall": 0.0,
-   "context_hit": false,
-   "exact_match": false,
-   "judge_correct": false,
-   "judge_reason": "The answer claims that the provided evidence does not contain information to determine the author, but the gold answer identifies lovelydinosaur based on the repository history.",
+   "latency_s": 28.892,
+   "cited_ids": [
+    "file:httpx/_main.py"
+   ],
+   "cited_existing": {
+    "file:httpx/_main.py": "file:httpx/_main.py"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly states that lovelydinosaur wrote the largest share of lines (444 of 506, 88%) and cites the file evidence supporting this.",
    "judge_usage": {
-    "llm_calls": 1,
-    "tokens": 356,
-    "model": "gemini-3.5-flash-lite",
-    "provider": "gemini"
+    "llm_calls": 2,
+    "tokens": 1569,
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
    },
    "citations_unsupported": [],
    "citations_nonexistent": [],
-   "n_citations": 0,
+   "n_citations": 1,
    "n_bad_citations": 0,
-   "correct": false
+   "correct": true
   },
   {
    "id": "httpx-owner-085",
@@ -279,63 +307,72 @@
     "file:httpx/_decoders.py"
    ],
    "gold_answer": "lovelydinosaur (247 of 393 lines, 63%).",
-   "answer_markdown": "The provided evidence does not contain information regarding the authorship or line counts for the file `httpx/_decoders.py` at commit `e347fb5e93`.",
-   "citations": [],
+   "answer_markdown": "The GitHub user who wrote the largest share of the lines in `httpx/_decoders.py` is **lovelydinosaur**.",
+   "citations": [
+    {
+     "id": "file:httpx/_decoders.py",
+     "quote": "The GitHub user who wrote the largest share of the lines currently in httpx/_decoders.py is lovelydinosaur (247 of 393 lines, 63%)."
+    }
+   ],
    "retrieved_ids": [
-    "pr:963",
-    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3693",
     "file:httpx/_decoders.py",
-    "file:httpx/decoders.py",
-    "pr:2510",
-    "pr:3390",
-    "pr:153",
-    "pr:1943",
-    "file:python/httpx/_decoders.py"
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/_content.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_client.py",
+    "file:httpx/_urlparse.py",
+    "file:httpx/_api.py"
    ],
    "context_ids": [
-    "pr:963",
-    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3693",
     "file:httpx/_decoders.py",
-    "file:httpx/decoders.py",
-    "pr:2510",
-    "pr:3390",
-    "pr:153",
-    "pr:1943",
-    "file:python/httpx/_decoders.py"
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/_content.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_client.py",
+    "file:httpx/_urlparse.py",
+    "file:httpx/_api.py"
    ],
    "usage": {
-    "llm_calls": 3,
-    "tokens": 3089,
-    "prompt_tokens": 2933,
-    "completion_tokens": 156,
-    "provider": "gemini",
-    "model": "gemini-3.1-flash-lite"
+    "llm_calls": 2,
+    "tokens": 3165,
+    "prompt_tokens": 2899,
+    "completion_tokens": 266,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
    },
-   "latency_s": 3.758,
-   "cited_ids": [],
-   "cited_existing": {},
-   "citation_hit": false,
-   "citation_recall": 0.0,
+   "latency_s": 26.063,
+   "cited_ids": [
+    "file:httpx/_decoders.py"
+   ],
+   "cited_existing": {
+    "file:httpx/_decoders.py": "file:httpx/_decoders.py"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
    "retrieval_recall": 0.5,
    "retrieval_hit": true,
    "context_recall": 0.5,
    "context_hit": true,
-   "exact_match": false,
-   "judge_correct": false,
-   "judge_reason": "The answer incorrectly claims that the provided evidence does not contain the necessary information, whereas the gold evidence explicitly identifies the author (lovelydinosaur) and the file (httpx/_decoders.py) required to answer the question.",
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies lovelydinosaur as the GitHub user with the largest share of lines in httpx/_decoders.py, matching the gold evidence, and the cited evidence directly supports this claim.",
    "judge_usage": {
-    "llm_calls": 3,
-    "tokens": 524,
-    "model": "gemini-3.1-flash-lite",
-    "provider": "gemini"
+    "llm_calls": 2,
+    "tokens": 1376,
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
    },
    "citations_unsupported": [],
    "citations_nonexistent": [],
-   "n_citations": 0,
+   "n_citations": 1,
    "n_bad_citations": 0,
-   "correct": false
+   "correct": true
   },
   {
    "id": "httpx-owner-086",
@@ -348,63 +385,72 @@
     "file:httpx/_multipart.py"
    ],
    "gold_answer": "lovelydinosaur (191 of 300 lines, 64%).",
-   "answer_markdown": "The provided evidence does not contain information about the authorship or line counts for `httpx/_multipart.py`, so it is not possible to determine which GitHub user wrote the largest share of its lines.",
-   "citations": [],
+   "answer_markdown": "The GitHub user who wrote the largest share of the lines in `httpx/_multipart.py` is **lovelydinosaur**.",
+   "citations": [
+    {
+     "id": "file:httpx/_multipart.py",
+     "quote": "The GitHub user who wrote the largest share of the lines currently in httpx/_multipart.py is lovelydinosaur (191 of 300 lines, 64%)."
+    }
+   ],
    "retrieved_ids": [
-    "pr:963",
-    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:153",
-    "pr:3390",
-    "pr:3693",
-    "file:python/httpx/_multipart.py",
     "file:httpx/_multipart.py",
-    "pr:2510",
-    "file:httpx/multipart.py",
-    "pr:277"
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "file:httpx/_main.py",
+    "file:httpx/_content.py",
+    "file:httpx/_urls.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_urlparse.py",
+    "file:httpx/_client.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_transports/__init__.py"
    ],
    "context_ids": [
-    "pr:963",
-    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:153",
-    "pr:3390",
-    "pr:3693",
-    "file:python/httpx/_multipart.py",
     "file:httpx/_multipart.py",
-    "pr:2510",
-    "file:httpx/multipart.py",
-    "pr:277"
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "file:httpx/_main.py",
+    "file:httpx/_content.py",
+    "file:httpx/_urls.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_urlparse.py",
+    "file:httpx/_client.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_transports/__init__.py"
    ],
    "usage": {
-    "llm_calls": 1,
-    "tokens": 3456,
-    "prompt_tokens": 3136,
-    "completion_tokens": 320,
-    "provider": "gemini",
-    "model": "gemini-3.5-flash-lite"
+    "llm_calls": 2,
+    "tokens": 3132,
+    "prompt_tokens": 2837,
+    "completion_tokens": 295,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
    },
-   "latency_s": 1.556,
-   "cited_ids": [],
-   "cited_existing": {},
-   "citation_hit": false,
-   "citation_recall": 0.0,
+   "latency_s": 23.042,
+   "cited_ids": [
+    "file:httpx/_multipart.py"
+   ],
+   "cited_existing": {
+    "file:httpx/_multipart.py": "file:httpx/_multipart.py"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
    "retrieval_recall": 0.5,
    "retrieval_hit": true,
    "context_recall": 0.5,
    "context_hit": true,
-   "exact_match": false,
-   "judge_correct": false,
-   "judge_reason": "The answer incorrectly states that the provided evidence does not contain the necessary information, whereas the gold evidence explicitly identifies 'lovelydinosaur' as the author of the largest share of lines in 'httpx/_multipart.py'.",
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies lovelydinosaur as the GitHub user who wrote the largest share of lines in httpx/_multipart.py, which matches the gold evidence.",
    "judge_usage": {
     "llm_calls": 3,
-    "tokens": 508,
-    "model": "gemini-3.1-flash-lite",
-    "provider": "gemini"
+    "tokens": 1372,
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
    },
    "citations_unsupported": [],
    "citations_nonexistent": [],
-   "n_citations": 0,
+   "n_citations": 1,
    "n_bad_citations": 0,
-   "correct": false
+   "correct": true
   },
   {
    "id": "httpx-owner-087",
@@ -417,63 +463,72 @@
     "file:httpx/_exceptions.py"
    ],
    "gold_answer": "lovelydinosaur (212 of 377 lines, 56%).",
-   "answer_markdown": "The provided evidence does not contain information about the authorship or line counts for the file `httpx/_exceptions.py` at commit `e347fb5e93`.",
-   "citations": [],
+   "answer_markdown": "The user **lovelydinosaur** wrote the largest share of the lines in `httpx/_exceptions.py`.",
+   "citations": [
+    {
+     "id": "file:httpx/_exceptions.py",
+     "quote": "The GitHub user who wrote the largest share of the lines currently in httpx/_exceptions.py is lovelydinosaur (212 of 377 lines, 56%)."
+    }
+   ],
    "retrieved_ids": [
-    "pr:1199",
+    "file:httpx/_exceptions.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3390",
-    "pr:963",
-    "issue:1251",
-    "issue:3002",
-    "issue:1852",
-    "pr:3693",
-    "pr:1197",
-    "pr:277"
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/_content.py",
+    "file:httpx/_client.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_auth.py",
+    "file:httpx/_api.py",
+    "file:httpx/_utils.py"
    ],
    "context_ids": [
-    "pr:1199",
+    "file:httpx/_exceptions.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3390",
-    "pr:963",
-    "issue:1251",
-    "issue:3002",
-    "issue:1852",
-    "pr:3693",
-    "pr:1197",
-    "pr:277"
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/_content.py",
+    "file:httpx/_client.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_auth.py",
+    "file:httpx/_api.py",
+    "file:httpx/_utils.py"
    ],
    "usage": {
-    "llm_calls": 3,
-    "tokens": 6092,
-    "prompt_tokens": 5928,
-    "completion_tokens": 164,
-    "provider": "gemini",
-    "model": "gemini-3.1-flash-lite"
-   },
-   "latency_s": 3.874,
-   "cited_ids": [],
-   "cited_existing": {},
-   "citation_hit": false,
-   "citation_recall": 0.0,
-   "retrieval_recall": 0.0,
-   "retrieval_hit": false,
-   "context_recall": 0.0,
-   "context_hit": false,
-   "exact_match": false,
-   "judge_correct": false,
-   "judge_reason": "The answer incorrectly states that the information is unavailable, whereas the gold answer provides the specific author and line count statistics.",
-   "judge_usage": {
     "llm_calls": 4,
-    "tokens": 487,
-    "model": "gemini-3.1-flash-lite",
-    "provider": "gemini"
+    "tokens": 3287,
+    "prompt_tokens": 2931,
+    "completion_tokens": 356,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+   },
+   "latency_s": 38.358,
+   "cited_ids": [
+    "file:httpx/_exceptions.py"
+   ],
+   "cited_existing": {
+    "file:httpx/_exceptions.py": "file:httpx/_exceptions.py"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies lovelydinosaur as the GitHub user who wrote the largest share of lines in httpx/_exceptions.py, matching the gold evidence.",
+   "judge_usage": {
+    "llm_calls": 2,
+    "tokens": 1232,
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
    },
    "citations_unsupported": [],
    "citations_nonexistent": [],
-   "n_citations": 0,
+   "n_citations": 1,
    "n_bad_citations": 0,
-   "correct": false
+   "correct": true
   },
   {
    "id": "httpx-owner-088",
@@ -486,63 +541,72 @@
     "file:httpx/_content.py"
    ],
    "gold_answer": "lovelydinosaur (188 of 240 lines, 78%).",
-   "answer_markdown": "The provided evidence does not contain information regarding the authorship or line-by-line contribution history for the file `httpx/_content.py`.",
-   "citations": [],
+   "answer_markdown": "The GitHub user who wrote the largest share of the lines currently in `httpx/_content.py` is **lovelydinosaur**. [[file:httpx/_content.py]]",
+   "citations": [
+    {
+     "id": "file:httpx/_content.py",
+     "quote": "The GitHub user who wrote the largest share of the lines currently in httpx/_content.py is lovelydinosaur (188 of 240 lines, 78%)."
+    }
+   ],
    "retrieved_ids": [
-    "pr:963",
+    "file:httpx/_content.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3693",
-    "pr:153",
-    "pr:2510",
-    "pr:3390",
-    "file:httpx/content.py",
-    "pr:277",
-    "file:python/httpx/_content.py",
-    "pr:1943"
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_client.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_api.py",
+    "file:httpx/_auth.py",
+    "file:httpx/_transports/default.py"
    ],
    "context_ids": [
-    "pr:963",
+    "file:httpx/_content.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:3693",
-    "pr:153",
-    "pr:2510",
-    "pr:3390",
-    "file:httpx/content.py",
-    "pr:277",
-    "file:python/httpx/_content.py",
-    "pr:1943"
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_client.py",
+    "file:httpx/_utils.py",
+    "file:httpx/_api.py",
+    "file:httpx/_auth.py",
+    "file:httpx/_transports/default.py"
    ],
    "usage": {
-    "llm_calls": 3,
-    "tokens": 3485,
-    "prompt_tokens": 3347,
-    "completion_tokens": 138,
-    "provider": "gemini",
-    "model": "gemini-3.1-flash-lite"
+    "llm_calls": 2,
+    "tokens": 3261,
+    "prompt_tokens": 2935,
+    "completion_tokens": 326,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
    },
-   "latency_s": 5.041,
-   "cited_ids": [],
-   "cited_existing": {},
-   "citation_hit": false,
-   "citation_recall": 0.0,
-   "retrieval_recall": 0.0,
-   "retrieval_hit": false,
-   "context_recall": 0.0,
-   "context_hit": false,
-   "exact_match": false,
-   "judge_correct": false,
-   "judge_reason": "The answer claims that the provided evidence does not contain the information, whereas the gold answer and evidence clearly point to lovelydinosaur as the author of the largest share of lines in httpx/_content.py.",
+   "latency_s": 22.085,
+   "cited_ids": [
+    "file:httpx/_content.py"
+   ],
+   "cited_existing": {
+    "file:httpx/_content.py": "file:httpx/_content.py"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies lovelydinosaur as the user with the largest share of lines, matching the gold evidence.",
    "judge_usage": {
-    "llm_calls": 1,
-    "tokens": 353,
-    "model": "gemini-3.5-flash-lite",
-    "provider": "gemini"
+    "llm_calls": 2,
+    "tokens": 1423,
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
    },
    "citations_unsupported": [],
    "citations_nonexistent": [],
-   "n_citations": 0,
+   "n_citations": 1,
    "n_bad_citations": 0,
-   "correct": false
+   "correct": true
   },
   {
    "id": "httpx-owner-089",
@@ -555,63 +619,72 @@
     "file:httpx/_transports/asgi.py"
    ],
    "gold_answer": "lovelydinosaur (121 of 187 lines, 65%).",
-   "answer_markdown": "The provided evidence does not contain information regarding the authorship or line distribution for the file `httpx/_transports/asgi.py`.",
-   "citations": [],
+   "answer_markdown": "The GitHub user who wrote the largest share of the lines in `httpx/_transports/asgi.py` is **lovelydinosaur**.",
+   "citations": [
+    {
+     "id": "file:httpx/_transports/asgi.py",
+     "quote": "The GitHub user who wrote the largest share of the lines currently in httpx/_transports/asgi.py is lovelydinosaur (121 of 187 lines, 65%)."
+    }
+   ],
    "retrieved_ids": [
     "file:httpx/_transports/asgi.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:963",
-    "issue:947",
-    "file:python/httpx/_transports/asgi.py",
-    "pr:2510",
-    "pr:2990",
-    "pr:3390",
-    "issue:247",
-    "pr:1197"
+    "file:httpx/_transports/__init__.py",
+    "file:httpx/_transports/default.py",
+    "file:httpx/_transports/base.py",
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_urlparse.py",
+    "file:httpx/_content.py"
    ],
    "context_ids": [
     "file:httpx/_transports/asgi.py",
     "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-    "pr:963",
-    "issue:947",
-    "file:python/httpx/_transports/asgi.py",
-    "pr:2510",
-    "pr:2990",
-    "pr:3390",
-    "issue:247",
-    "pr:1197"
+    "file:httpx/_transports/__init__.py",
+    "file:httpx/_transports/default.py",
+    "file:httpx/_transports/base.py",
+    "file:httpx/_main.py",
+    "file:httpx/_urls.py",
+    "file:httpx/__version__.py",
+    "file:httpx/_urlparse.py",
+    "file:httpx/_content.py"
    ],
    "usage": {
-    "llm_calls": 4,
-    "tokens": 4761,
-    "prompt_tokens": 4434,
-    "completion_tokens": 327,
-    "provider": "gemini",
-    "model": "gemini-3.1-flash-lite"
+    "llm_calls": 2,
+    "tokens": 3173,
+    "prompt_tokens": 2849,
+    "completion_tokens": 324,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
    },
-   "latency_s": 12.64,
-   "cited_ids": [],
-   "cited_existing": {},
-   "citation_hit": false,
-   "citation_recall": 0.0,
+   "latency_s": 22.126,
+   "cited_ids": [
+    "file:httpx/_transports/asgi.py"
+   ],
+   "cited_existing": {
+    "file:httpx/_transports/asgi.py": "file:httpx/_transports/asgi.py"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
    "retrieval_recall": 0.5,
    "retrieval_hit": true,
    "context_recall": 0.5,
    "context_hit": true,
-   "exact_match": false,
-   "judge_correct": false,
-   "judge_reason": "The answer claims that the evidence does not contain information regarding authorship, but the gold evidence clearly points to lovelydinosaur and the file httpx/_transports/asgi.py, making the answer incorrect.",
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly states that lovelydinosaur wrote the largest share of lines in httpx/_transports/asgi.py, which matches the gold evidence.",
    "judge_usage": {
-    "llm_calls": 1,
-    "tokens": 420,
-    "model": "gemini-3.5-flash-lite",
-    "provider": "gemini"
+    "llm_calls": 2,
+    "tokens": 1357,
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq"
    },
    "citations_unsupported": [],
    "citations_nonexistent": [],
-   "n_citations": 0,
+   "n_citations": 1,
    "n_bad_citations": 0,
-   "correct": false
+   "correct": true
   },
   {
    "id": "httpx-release-090",

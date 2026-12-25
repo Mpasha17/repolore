@@ -9,15 +9,17 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     env:
       # Real GitHub API access for the small real sync tests.
       GITHUB_TOKEN: ${{ github.token }}
       # LLM tests call the real providers when the key secrets are configured; otherwise they skip.
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      # Pin Gemini to a model with its own free-tier quota; Groq stays the fallback with its own model.
-      REPOLORE_GEMINI_MODEL: gemini-3.1-flash-lite
+      # Gemini first, Groq fallback (default order). Retries and waits are capped so a
+      # provider out of quota cannot stall the job; a daily Gemini quota fails fast.
+      REPOLORE_LLM_ORDER: gemini,groq
+      REPOLORE_LLM_MAX_RETRIES: "2"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +35,7 @@ jobs:
       - name: Lint (full rule set for the API, eval runner and their tests)
         run: ruff check eval/metrics.py eval/variants.py eval/run_eval.py eval/report.py repolore/api tests/test_api_eval.py
       - name: Tests (real GitHub sync of pallets/markupsafe; real LLM calls when a key secret is configured)
-        run: pytest -q -rs tests
+        run: pytest -q -rs --durations=10 tests
 
   docker:
     runs-on: ubuntu-latest

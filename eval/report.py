@@ -54,7 +54,7 @@ def summarize(rows: list[dict]) -> dict:
         "n_questions": len(rows),
         "n_answered": len(ok),
         "n_errors": len(rows) - len(ok),
-        "errors": [{"id": r["id"], "error": r.get("error")} for r in rows if r.get("error")],
+        "errors": [{"id": r["id"], "error": " ".join(str(r.get("error") or "").split())} for r in rows if r.get("error")],
         "gold_citation_hit_rate": pct(bool(r.get("citation_hit")) for r in ok),
         "gold_citation_recall": pct(r.get("citation_recall", 0) for r in ok),
         "retrieval_hit_rate": pct(bool(r.get("retrieval_hit")) for r in ok),

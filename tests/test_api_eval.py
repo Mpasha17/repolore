@@ -128,6 +128,7 @@ def test_graph_view_returns_real_neighbours(client, synced):
 
 @needs_github
 @needs_key
+@pytest.mark.skipif(os.environ.get("GITHUB_ACTIONS") == "true", reason="CI runs only the short real LLM calls")
 def test_ask_returns_cited_answer(client, synced):
     r = client.post("/api/ask", json={"repo": SMALL_REPO, "question": "Who are the main contributors to src/markupsafe/__init__.py?"})
     assert r.status_code == 200, r.text
@@ -140,6 +141,7 @@ def test_ask_returns_cited_answer(client, synced):
 
 @needs_github
 @needs_key
+@pytest.mark.skipif(os.environ.get("GITHUB_ACTIONS") == "true", reason="CI runs only the short real LLM calls")
 def test_ask_stream_sends_steps_then_result(client, synced):
     events = []
     with client.stream("GET", "/api/ask/stream", params={"repo": SMALL_REPO, "question": "What changed in the most recent commits?"}) as resp:

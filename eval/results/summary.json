@@ -8,35 +8,36 @@
      "n_answered": 54,
      "n_errors": 0,
      "errors": [],
-     "gold_citation_hit_rate": 35.2,
-     "gold_citation_recall": 21.0,
-     "retrieval_hit_rate": 66.7,
-     "retrieval_recall": 43.2,
-     "context_hit_rate": 66.7,
-     "context_recall": 43.2,
-     "exact_id_match": 27.8,
-     "judge_correct": 37.0,
+     "gold_citation_hit_rate": 51.9,
+     "gold_citation_recall": 29.3,
+     "retrieval_hit_rate": 75.9,
+     "retrieval_recall": 47.8,
+     "context_hit_rate": 75.9,
+     "context_recall": 47.8,
+     "exact_id_match": 44.4,
+     "judge_correct": 53.7,
      "n_judged": 54,
-     "correct_either": 40.7,
-     "citations_total": 45,
+     "correct_either": 57.4,
+     "citations_total": 54,
      "citations_nonexistent": 2,
      "citations_unsupported": 4,
-     "nonexistent_citation_rate": 4.4,
-     "hallucinated_citation_rate": 13.3,
-     "answers_without_citations": 29,
-     "latency_p50_s": 2.7,
-     "latency_p95_s": 21.68,
-     "llm_calls_per_question": 1.26,
-     "tokens_per_question": 3647.17,
+     "nonexistent_citation_rate": 3.7,
+     "hallucinated_citation_rate": 11.1,
+     "answers_without_citations": 20,
+     "latency_p50_s": 2.74,
+     "latency_p95_s": 27.28,
+     "llm_calls_per_question": 1.41,
+     "tokens_per_question": 3598.2,
      "models": [
-      "gemini/gemini-3.5-flash-lite"
+      "gemini/gemini-3.5-flash-lite",
+      "groq/openai/gpt-oss-120b"
      ],
      "by_category": {
       "owner": {
        "n": 9,
-       "judge_correct": 0.0,
-       "exact_id_match": 0.0,
-       "gold_citation_hit_rate": 0.0
+       "judge_correct": 100.0,
+       "exact_id_match": 100.0,
+       "gold_citation_hit_rate": 100.0
       },
       "release": {
        "n": 14,
@@ -65,35 +66,36 @@
      "n_answered": 54,
      "n_errors": 0,
      "errors": [],
-     "gold_citation_hit_rate": 46.3,
-     "gold_citation_recall": 35.8,
-     "retrieval_hit_rate": 92.6,
-     "retrieval_recall": 69.8,
-     "context_hit_rate": 92.6,
-     "context_recall": 69.8,
-     "exact_id_match": 44.4,
-     "judge_correct": 46.3,
+     "gold_citation_hit_rate": 63.0,
+     "gold_citation_recall": 44.1,
+     "retrieval_hit_rate": 94.4,
+     "retrieval_recall": 70.7,
+     "context_hit_rate": 94.4,
+     "context_recall": 70.7,
+     "exact_id_match": 61.1,
+     "judge_correct": 63.0,
      "n_judged": 54,
-     "correct_either": 46.3,
-     "citations_total": 59,
+     "correct_either": 63.0,
+     "citations_total": 68,
      "citations_nonexistent": 1,
      "citations_unsupported": 4,
-     "nonexistent_citation_rate": 1.7,
-     "hallucinated_citation_rate": 8.5,
-     "answers_without_citations": 26,
-     "latency_p50_s": 1.98,
-     "latency_p95_s": 29.71,
-     "llm_calls_per_question": 1.06,
-     "tokens_per_question": 4343.76,
+     "nonexistent_citation_rate": 1.5,
+     "hallucinated_citation_rate": 7.4,
+     "answers_without_citations": 17,
+     "latency_p50_s": 2.14,
+     "latency_p95_s": 30.18,
+     "llm_calls_per_question": 1.39,
+     "tokens_per_question": 4099.26,
      "models": [
-      "gemini/gemini-3.5-flash-lite"
+      "gemini/gemini-3.5-flash-lite",
+      "groq/openai/gpt-oss-120b"
      ],
      "by_category": {
       "owner": {
        "n": 9,
-       "judge_correct": 0.0,
-       "exact_id_match": 0.0,
-       "gold_citation_hit_rate": 0.0
+       "judge_correct": 100.0,
+       "exact_id_match": 100.0,
+       "gold_citation_hit_rate": 100.0
       },
       "release": {
        "n": 14,
@@ -122,36 +124,38 @@
      "n_answered": 54,
      "n_errors": 0,
      "errors": [],
-     "gold_citation_hit_rate": 70.4,
-     "gold_citation_recall": 54.9,
-     "retrieval_hit_rate": 92.6,
-     "retrieval_recall": 69.8,
-     "context_hit_rate": 94.4,
-     "context_recall": 80.2,
-     "exact_id_match": 63.0,
-     "judge_correct": 70.4,
+     "gold_citation_hit_rate": 87.0,
+     "gold_citation_recall": 64.2,
+     "retrieval_hit_rate": 94.4,
+     "retrieval_recall": 70.7,
+     "context_hit_rate": 96.3,
+     "context_recall": 81.2,
+     "exact_id_match": 79.6,
+     "judge_correct": 87.0,
      "n_judged": 54,
-     "correct_either": 70.4,
-     "citations_total": 109,
+     "correct_either": 87.0,
+     "citations_total": 116,
      "citations_nonexistent": 3,
-     "citations_unsupported": 7,
-     "nonexistent_citation_rate": 2.8,
-     "hallucinated_citation_rate": 9.2,
-     "answers_without_citations": 12,
-     "latency_p50_s": 2.41,
-     "latency_p95_s": 12.94,
-     "llm_calls_per_question": 1.5,
-     "tokens_per_question": 11497.24,
+     "citations_unsupported": 4,
+     "nonexistent_citation_rate": 2.6,
+     "hallucinated_citation_rate": 6.0,
+     "answers_without_citations": 4,
+     "latency_p50_s": 2.95,
+     "latency_p95_s": 56.85,
+     "llm_calls_per_question": 1.48,
+     "tokens_per_question": 10817.44,
      "models": [
       "gemini/gemini-3.1-flash-lite",
-      "gemini/gemini-3.5-flash-lite"
+      "gemini/gemini-3.5-flash-lite",
+      "gemini/gemini-4-helium",
+      "groq/openai/gpt-oss-20b"
      ],
      "by_category": {
       "owner": {
        "n": 9,
-       "judge_correct": 0.0,
-       "exact_id_match": 0.0,
-       "gold_citation_hit_rate": 0.0
+       "judge_correct": 100.0,
+       "exact_id_match": 100.0,
+       "gold_citation_hit_rate": 100.0
       },
       "release": {
        "n": 14,
@@ -176,54 +180,99 @@
      "complete": true
     },
     "agent": {
-     "n_questions": 42,
-     "n_answered": 37,
-     "n_errors": 5,
+     "n_questions": 54,
+     "n_answered": 38,
+     "n_errors": 16,
      "errors": [
       {
        "id": "click-owner-032",
-       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-owner-034",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-owner-036",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-owner-038",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-owner-039",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-release-041",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-release-043",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-release-045",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-release-046",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-release-049",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-release-051",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-release-053",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "click-release-054",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
       },
       {
        "id": "click-revert-028",
-       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+       "error": "LLMRateLimitError: groq (openai/gpt-oss-120b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6283, Requested 5894. Please try again in 31.327499999s. Need more tokens? Upgrade to Dev Tier today at https"
       },
       {
        "id": "click-revert-030",
-       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
-      },
-      {
-       "id": "click-why-010",
-       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+       "error": "LLMRateLimitError: groq (openai/gpt-oss-120b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7075, Requested 6300. Please try again in 40.3125s. Need more tokens? Upgrade to Dev Tier today at https://co"
       },
       {
        "id": "click-why-025",
-       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+       "error": "LLMError: gemini (gemma-4-26b-a4b-it) failed after 9 attempts: HTTP 504: Deadline expired before operation could complete."
       }
      ],
-     "gold_citation_hit_rate": 81.1,
-     "gold_citation_recall": 59.9,
+     "gold_citation_hit_rate": 81.6,
+     "gold_citation_recall": 61.0,
      "retrieval_hit_rate": 100.0,
-     "retrieval_recall": 91.9,
+     "retrieval_recall": 92.1,
      "context_hit_rate": 100.0,
-     "context_recall": 91.9,
-     "exact_id_match": 78.4,
-     "judge_correct": 78.4,
-     "n_judged": 37,
-     "correct_either": 83.8,
-     "citations_total": 74,
+     "context_recall": 92.1,
+     "exact_id_match": 78.9,
+     "judge_correct": 78.9,
+     "n_judged": 38,
+     "correct_either": 84.2,
+     "citations_total": 76,
      "citations_nonexistent": 0,
      "citations_unsupported": 4,
      "nonexistent_citation_rate": 0.0,
-     "hallucinated_citation_rate": 5.4,
+     "hallucinated_citation_rate": 5.3,
      "answers_without_citations": 5,
-     "latency_p50_s": 28.43,
-     "latency_p95_s": 108.66,
-     "llm_calls_per_question": 8.32,
-     "tokens_per_question": 55367.16,
+     "latency_p50_s": 27.92,
+     "latency_p95_s": 106.86,
+     "llm_calls_per_question": 8.34,
+     "tokens_per_question": 56629.08,
      "models": [
       "gemini/gemini-3.1-flash-lite",
-      "gemini/gemini-3.5-flash-lite"
+      "gemini/gemini-3.5-flash-lite",
+      "gemini/gemini-4-hydrogen"
      ],
      "by_category": {
       "owner": {
@@ -245,26 +294,13 @@
        "gold_citation_hit_rate": 100.0
       },
       "why": {
-       "n": 24,
-       "judge_correct": 79.2,
-       "exact_id_match": 75.0,
-       "gold_citation_hit_rate": 83.3
+       "n": 25,
+       "judge_correct": 80.0,
+       "exact_id_match": 76.0,
+       "gold_citation_hit_rate": 84.0
       }
      },
-     "missing_ids": [
-      "click-owner-034",
-      "click-owner-036",
-      "click-owner-038",
-      "click-owner-039",
-      "click-release-041",
-      "click-release-043",
-      "click-release-045",
-      "click-release-046",
-      "click-release-049",
-      "click-release-051",
-      "click-release-053",
-      "click-release-054"
-     ],
+     "missing_ids": [],
      "complete": false
     }
    }
@@ -277,37 +313,38 @@
      "n_answered": 49,
      "n_errors": 0,
      "errors": [],
-     "gold_citation_hit_rate": 49.0,
-     "gold_citation_recall": 29.6,
-     "retrieval_hit_rate": 77.6,
-     "retrieval_recall": 49.3,
-     "context_hit_rate": 77.6,
-     "context_recall": 49.3,
-     "exact_id_match": 42.9,
-     "judge_correct": 42.9,
+     "gold_citation_hit_rate": 65.3,
+     "gold_citation_recall": 37.8,
+     "retrieval_hit_rate": 87.8,
+     "retrieval_recall": 54.4,
+     "context_hit_rate": 87.8,
+     "context_recall": 54.4,
+     "exact_id_match": 59.2,
+     "judge_correct": 59.2,
      "n_judged": 49,
-     "correct_either": 51.0,
-     "citations_total": 45,
+     "correct_either": 67.3,
+     "citations_total": 53,
      "citations_nonexistent": 0,
      "citations_unsupported": 7,
      "nonexistent_citation_rate": 0.0,
-     "hallucinated_citation_rate": 15.6,
-     "answers_without_citations": 19,
-     "latency_p50_s": 4.04,
-     "latency_p95_s": 13.15,
+     "hallucinated_citation_rate": 13.2,
+     "answers_without_citations": 11,
+     "latency_p50_s": 4.19,
+     "latency_p95_s": 29.96,
      "llm_calls_per_question": 2.06,
-     "tokens_per_question": 4802.35,
+     "tokens_per_question": 4626.94,
      "models": [
       "gemini/gemini-3.1-flash-lite",
       "gemini/gemini-3.5-flash-lite",
-      "gemini/gemini-3.6-flash"
+      "gemini/gemini-3.6-flash",
+      "groq/openai/gpt-oss-120b"
      ],
      "by_category": {
       "owner": {
        "n": 8,
-       "judge_correct": 0.0,
-       "exact_id_match": 0.0,
-       "gold_citation_hit_rate": 0.0
+       "judge_correct": 100.0,
+       "exact_id_match": 100.0,
+       "gold_citation_hit_rate": 100.0
       },
       "release": {
        "n": 14,
@@ -336,37 +373,39 @@
      "n_answered": 49,
      "n_errors": 0,
      "errors": [],
-     "gold_citation_hit_rate": 63.3,
-     "gold_citation_recall": 47.3,
-     "retrieval_hit_rate": 81.6,
-     "retrieval_recall": 64.6,
-     "context_hit_rate": 81.6,
-     "context_recall": 64.6,
-     "exact_id_match": 61.2,
-     "judge_correct": 57.1,
+     "gold_citation_hit_rate": 79.6,
+     "gold_citation_recall": 55.4,
+     "retrieval_hit_rate": 93.9,
+     "retrieval_recall": 70.7,
+     "context_hit_rate": 93.9,
+     "context_recall": 70.7,
+     "exact_id_match": 77.6,
+     "judge_correct": 73.5,
      "n_judged": 49,
-     "correct_either": 65.3,
-     "citations_total": 67,
+     "correct_either": 81.6,
+     "citations_total": 75,
      "citations_nonexistent": 2,
      "citations_unsupported": 7,
-     "nonexistent_citation_rate": 3.0,
-     "hallucinated_citation_rate": 13.4,
-     "answers_without_citations": 14,
-     "latency_p50_s": 4.81,
-     "latency_p95_s": 29.35,
-     "llm_calls_per_question": 2.37,
-     "tokens_per_question": 5871.14,
+     "nonexistent_citation_rate": 2.7,
+     "hallucinated_citation_rate": 12.0,
+     "answers_without_citations": 6,
+     "latency_p50_s": 5.29,
+     "latency_p95_s": 32.26,
+     "llm_calls_per_question": 2.41,
+     "tokens_per_question": 5245.84,
      "models": [
       "gemini/gemini-3.1-flash-lite",
       "gemini/gemini-3.5-flash-lite",
-      "gemini/gemini-3.6-flash"
+      "gemini/gemini-3.6-flash",
+      "groq/openai/gpt-oss-120b",
+      "groq/openai/gpt-oss-20b"
      ],
      "by_category": {
       "owner": {
        "n": 8,
-       "judge_correct": 0.0,
-       "exact_id_match": 0.0,
-       "gold_citation_hit_rate": 0.0
+       "judge_correct": 100.0,
+       "exact_id_match": 100.0,
+       "gold_citation_hit_rate": 100.0
       },
       "release": {
        "n": 14,
@@ -395,37 +434,40 @@
      "n_answered": 49,
      "n_errors": 0,
      "errors": [],
-     "gold_citation_hit_rate": 69.4,
-     "gold_citation_recall": 57.1,
-     "retrieval_hit_rate": 81.6,
-     "retrieval_recall": 64.6,
-     "context_hit_rate": 83.7,
-     "context_recall": 77.2,
-     "exact_id_match": 73.5,
-     "judge_correct": 69.4,
+     "gold_citation_hit_rate": 85.7,
+     "gold_citation_recall": 65.3,
+     "retrieval_hit_rate": 93.9,
+     "retrieval_recall": 70.7,
+     "context_hit_rate": 95.9,
+     "context_recall": 83.3,
+     "exact_id_match": 89.8,
+     "judge_correct": 85.7,
      "n_judged": 49,
-     "correct_either": 73.5,
-     "citations_total": 78,
+     "correct_either": 89.8,
+     "citations_total": 86,
      "citations_nonexistent": 0,
      "citations_unsupported": 4,
      "nonexistent_citation_rate": 0.0,
-     "hallucinated_citation_rate": 5.1,
-     "answers_without_citations": 10,
-     "latency_p50_s": 3.9,
-     "latency_p95_s": 27.69,
-     "llm_calls_per_question": 1.96,
-     "tokens_per_question": 13080.69,
+     "hallucinated_citation_rate": 4.7,
+     "answers_without_citations": 2,
+     "latency_p50_s": 4.29,
+     "latency_p95_s": 39.84,
+     "llm_calls_per_question": 1.76,
+     "tokens_per_question": 12050.04,
      "models": [
       "gemini/gemini-3.1-flash-lite",
       "gemini/gemini-3.5-flash-lite",
-      "gemini/gemini-3.6-flash"
+      "gemini/gemini-3.6-flash",
+      "gemini/gemini-4-helium",
+      "gemini/gemini-4-hydrogen",
+      "groq/openai/gpt-oss-20b"
      ],
      "by_category": {
       "owner": {
        "n": 8,
-       "judge_correct": 0.0,
-       "exact_id_match": 0.0,
-       "gold_citation_hit_rate": 0.0
+       "judge_correct": 100.0,
+       "exact_id_match": 100.0,
+       "gold_citation_hit_rate": 100.0
       },
       "release": {
        "n": 14,
@@ -450,66 +492,74 @@
      "complete": true
     },
     "agent": {
-     "n_questions": 41,
-     "n_answered": 34,
-     "n_errors": 7,
+     "n_questions": 44,
+     "n_answered": 35,
+     "n_errors": 9,
      "errors": [
       {
        "id": "httpx-owner-082",
-       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
-      },
-      {
-       "id": "httpx-owner-085",
-       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
       },
       {
        "id": "httpx-owner-087",
-       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
       },
       {
        "id": "httpx-owner-089",
-       "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "httpx-release-091",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "httpx-release-093",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      {
+       "id": "httpx-release-095",
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
       },
       {
        "id": "httpx-release-097",
-       "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+       "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goo"
       },
       {
        "id": "httpx-release-101",
-       "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+       "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goo"
       },
       {
        "id": "httpx-why-072",
-       "error": "LLMRateLimitError: groq (qwen/qwen3.8-27b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199261, Requested 4697. Please try again in 28m29.855999999s. Need more tokens? Upgrade to Dev Tier today at http"
+       "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
       }
      ],
-     "gold_citation_hit_rate": 82.4,
-     "gold_citation_recall": 62.7,
+     "gold_citation_hit_rate": 82.9,
+     "gold_citation_recall": 62.4,
      "retrieval_hit_rate": 97.1,
-     "retrieval_recall": 90.2,
+     "retrieval_recall": 89.0,
      "context_hit_rate": 97.1,
-     "context_recall": 90.2,
-     "exact_id_match": 82.4,
-     "judge_correct": 79.4,
-     "n_judged": 34,
-     "correct_either": 82.4,
-     "citations_total": 60,
+     "context_recall": 89.0,
+     "exact_id_match": 82.9,
+     "judge_correct": 80.0,
+     "n_judged": 35,
+     "correct_either": 82.9,
+     "citations_total": 61,
      "citations_nonexistent": 0,
      "citations_unsupported": 2,
      "nonexistent_citation_rate": 0.0,
      "hallucinated_citation_rate": 3.3,
      "answers_without_citations": 3,
-     "latency_p50_s": 18.26,
-     "latency_p95_s": 67.17,
-     "llm_calls_per_question": 8.68,
-     "tokens_per_question": 56659.24,
+     "latency_p50_s": 18.7,
+     "latency_p95_s": 75.94,
+     "llm_calls_per_question": 8.71,
+     "tokens_per_question": 55762.23,
      "models": [
       "gemini/gemini-3.1-flash-lite",
       "gemini/gemini-3.5-flash-lite"
      ],
      "by_category": {
       "owner": {
-       "n": 4,
+       "n": 5,
        "judge_correct": 100.0,
        "exact_id_match": 100.0,
        "gold_citation_hit_rate": 100.0
@@ -534,9 +584,6 @@
       }
      },
      "missing_ids": [
-      "httpx-release-091",
-      "httpx-release-093",
-      "httpx-release-095",
       "httpx-release-096",
       "httpx-release-098",
       "httpx-release-100",
@@ -554,37 +601,38 @@
    "n_answered": 103,
    "n_errors": 0,
    "errors": [],
-   "gold_citation_hit_rate": 41.7,
-   "gold_citation_recall": 25.1,
-   "retrieval_hit_rate": 71.8,
-   "retrieval_recall": 46.1,
-   "context_hit_rate": 71.8,
-   "context_recall": 46.1,
-   "exact_id_match": 35.0,
-   "judge_correct": 39.8,
+   "gold_citation_hit_rate": 58.3,
+   "gold_citation_recall": 33.3,
+   "retrieval_hit_rate": 81.6,
+   "retrieval_recall": 51.0,
+   "context_hit_rate": 81.6,
+   "context_recall": 51.0,
+   "exact_id_match": 51.5,
+   "judge_correct": 56.3,
    "n_judged": 103,
-   "correct_either": 45.6,
-   "citations_total": 90,
+   "correct_either": 62.1,
+   "citations_total": 107,
    "citations_nonexistent": 2,
    "citations_unsupported": 11,
-   "nonexistent_citation_rate": 2.2,
-   "hallucinated_citation_rate": 14.4,
-   "answers_without_citations": 48,
-   "latency_p50_s": 3.45,
-   "latency_p95_s": 17.29,
-   "llm_calls_per_question": 1.64,
-   "tokens_per_question": 4196.72,
+   "nonexistent_citation_rate": 1.9,
+   "hallucinated_citation_rate": 12.1,
+   "answers_without_citations": 31,
+   "latency_p50_s": 4.04,
+   "latency_p95_s": 28.75,
+   "llm_calls_per_question": 1.72,
+   "tokens_per_question": 4087.6,
    "models": [
     "gemini/gemini-3.1-flash-lite",
     "gemini/gemini-3.5-flash-lite",
-    "gemini/gemini-3.6-flash"
+    "gemini/gemini-3.6-flash",
+    "groq/openai/gpt-oss-120b"
    ],
    "by_category": {
     "owner": {
      "n": 17,
-     "judge_correct": 0.0,
-     "exact_id_match": 0.0,
-     "gold_citation_hit_rate": 0.0
+     "judge_correct": 100.0,
+     "exact_id_match": 100.0,
+     "gold_citation_hit_rate": 100.0
     },
     "release": {
      "n": 28,
@@ -611,37 +659,39 @@
    "n_answered": 103,
    "n_errors": 0,
    "errors": [],
-   "gold_citation_hit_rate": 54.4,
-   "gold_citation_recall": 41.3,
-   "retrieval_hit_rate": 87.4,
-   "retrieval_recall": 67.3,
-   "context_hit_rate": 87.4,
-   "context_recall": 67.3,
-   "exact_id_match": 52.4,
-   "judge_correct": 51.5,
+   "gold_citation_hit_rate": 70.9,
+   "gold_citation_recall": 49.5,
+   "retrieval_hit_rate": 94.2,
+   "retrieval_recall": 70.7,
+   "context_hit_rate": 94.2,
+   "context_recall": 70.7,
+   "exact_id_match": 68.9,
+   "judge_correct": 68.0,
    "n_judged": 103,
-   "correct_either": 55.3,
-   "citations_total": 126,
+   "correct_either": 71.8,
+   "citations_total": 143,
    "citations_nonexistent": 3,
    "citations_unsupported": 11,
-   "nonexistent_citation_rate": 2.4,
-   "hallucinated_citation_rate": 11.1,
-   "answers_without_citations": 40,
-   "latency_p50_s": 2.52,
-   "latency_p95_s": 29.67,
-   "llm_calls_per_question": 1.68,
-   "tokens_per_question": 5070.38,
+   "nonexistent_citation_rate": 2.1,
+   "hallucinated_citation_rate": 9.8,
+   "answers_without_citations": 23,
+   "latency_p50_s": 3.69,
+   "latency_p95_s": 30.87,
+   "llm_calls_per_question": 1.87,
+   "tokens_per_question": 4644.72,
    "models": [
     "gemini/gemini-3.1-flash-lite",
     "gemini/gemini-3.5-flash-lite",
-    "gemini/gemini-3.6-flash"
+    "gemini/gemini-3.6-flash",
+    "groq/openai/gpt-oss-120b",
+    "groq/openai/gpt-oss-20b"
    ],
    "by_category": {
     "owner": {
      "n": 17,
-     "judge_correct": 0.0,
-     "exact_id_match": 0.0,
-     "gold_citation_hit_rate": 0.0
+     "judge_correct": 100.0,
+     "exact_id_match": 100.0,
+     "gold_citation_hit_rate": 100.0
     },
     "release": {
      "n": 28,
@@ -668,37 +718,40 @@
    "n_answered": 103,
    "n_errors": 0,
    "errors": [],
-   "gold_citation_hit_rate": 69.9,
-   "gold_citation_recall": 56.0,
-   "retrieval_hit_rate": 87.4,
-   "retrieval_recall": 67.3,
-   "context_hit_rate": 89.3,
-   "context_recall": 78.8,
-   "exact_id_match": 68.0,
-   "judge_correct": 69.9,
+   "gold_citation_hit_rate": 86.4,
+   "gold_citation_recall": 64.7,
+   "retrieval_hit_rate": 94.2,
+   "retrieval_recall": 70.7,
+   "context_hit_rate": 96.1,
+   "context_recall": 82.2,
+   "exact_id_match": 84.5,
+   "judge_correct": 86.4,
    "n_judged": 103,
-   "correct_either": 71.8,
-   "citations_total": 187,
+   "correct_either": 88.3,
+   "citations_total": 202,
    "citations_nonexistent": 3,
-   "citations_unsupported": 11,
-   "nonexistent_citation_rate": 1.6,
-   "hallucinated_citation_rate": 7.5,
-   "answers_without_citations": 22,
-   "latency_p50_s": 2.74,
-   "latency_p95_s": 16.42,
-   "llm_calls_per_question": 1.72,
-   "tokens_per_question": 12250.53,
+   "citations_unsupported": 8,
+   "nonexistent_citation_rate": 1.5,
+   "hallucinated_citation_rate": 5.4,
+   "answers_without_citations": 6,
+   "latency_p50_s": 3.57,
+   "latency_p95_s": 52.74,
+   "llm_calls_per_question": 1.61,
+   "tokens_per_question": 11403.83,
    "models": [
     "gemini/gemini-3.1-flash-lite",
     "gemini/gemini-3.5-flash-lite",
-    "gemini/gemini-3.6-flash"
+    "gemini/gemini-3.6-flash",
+    "gemini/gemini-4-helium",
+    "gemini/gemini-4-hydrogen",
+    "groq/openai/gpt-oss-20b"
    ],
    "by_category": {
     "owner": {
      "n": 17,
-     "judge_correct": 0.0,
-     "exact_id_match": 0.0,
-     "gold_citation_hit_rate": 0.0
+     "judge_correct": 100.0,
+     "exact_id_match": 100.0,
+     "gold_citation_hit_rate": 100.0
     },
     "release": {
      "n": 28,
@@ -721,86 +774,139 @@
    }
   },
   "agent": {
-   "n_questions": 83,
-   "n_answered": 71,
-   "n_errors": 12,
+   "n_questions": 98,
+   "n_answered": 73,
+   "n_errors": 25,
    "errors": [
     {
      "id": "click-owner-032",
-     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-owner-034",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-owner-036",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-owner-038",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-owner-039",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-release-041",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-release-043",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-release-045",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-release-046",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-release-049",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-release-051",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-release-053",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "click-release-054",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
     },
     {
      "id": "click-revert-028",
-     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+     "error": "LLMRateLimitError: groq (openai/gpt-oss-120b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6283, Requested 5894. Please try again in 31.327499999s. Need more tokens? Upgrade to Dev Tier today at https"
     },
     {
      "id": "click-revert-030",
-     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
-    },
-    {
-     "id": "click-why-010",
-     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+     "error": "LLMRateLimitError: groq (openai/gpt-oss-120b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7075, Requested 6300. Please try again in 40.3125s. Need more tokens? Upgrade to Dev Tier today at https://co"
     },
     {
      "id": "click-why-025",
-     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+     "error": "LLMError: gemini (gemma-4-26b-a4b-it) failed after 9 attempts: HTTP 504: Deadline expired before operation could complete."
     },
     {
      "id": "httpx-owner-082",
-     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
-    },
-    {
-     "id": "httpx-owner-085",
-     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
     },
     {
      "id": "httpx-owner-087",
-     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
     },
     {
      "id": "httpx-owner-089",
-     "error": "LLMError: groq (gemini-3.1-flash-lite) HTTP 404: {\"error\":{\"message\":\"The model `gemini-3.1-flash-lite` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "httpx-release-091",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "httpx-release-093",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    },
+    {
+     "id": "httpx-release-095",
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
     },
     {
      "id": "httpx-release-097",
-     "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+     "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goo"
     },
     {
      "id": "httpx-release-101",
-     "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+     "error": "LLMRateLimitError: gemini (gemini-3.5-flash-lite) failed after 9 attempts: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goo"
     },
     {
      "id": "httpx-why-072",
-     "error": "LLMRateLimitError: groq (qwen/qwen3.8-27b) failed after 5 attempts: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m57bxym9ebvvgty5rwpvn5wp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199261, Requested 4697. Please try again in 28m29.855999999s. Need more tokens? Upgrade to Dev Tier today at http"
+     "error": "LLMError: gemini (gemini-3-flash-preview) HTTP 404: models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
     }
    ],
-   "gold_citation_hit_rate": 81.7,
-   "gold_citation_recall": 61.3,
+   "gold_citation_hit_rate": 82.2,
+   "gold_citation_recall": 61.6,
    "retrieval_hit_rate": 98.6,
-   "retrieval_recall": 91.1,
+   "retrieval_recall": 90.6,
    "context_hit_rate": 98.6,
-   "context_recall": 91.1,
-   "exact_id_match": 80.3,
-   "judge_correct": 78.9,
-   "n_judged": 71,
-   "correct_either": 83.1,
-   "citations_total": 134,
+   "context_recall": 90.6,
+   "exact_id_match": 80.8,
+   "judge_correct": 79.5,
+   "n_judged": 73,
+   "correct_either": 83.6,
+   "citations_total": 137,
    "citations_nonexistent": 0,
    "citations_unsupported": 6,
    "nonexistent_citation_rate": 0.0,
-   "hallucinated_citation_rate": 4.5,
+   "hallucinated_citation_rate": 4.4,
    "answers_without_citations": 8,
-   "latency_p50_s": 20.86,
-   "latency_p95_s": 97.59,
-   "llm_calls_per_question": 8.49,
-   "tokens_per_question": 55985.9,
+   "latency_p50_s": 22.06,
+   "latency_p95_s": 96.82,
+   "llm_calls_per_question": 8.52,
+   "tokens_per_question": 56213.47,
    "models": [
     "gemini/gemini-3.1-flash-lite",
-    "gemini/gemini-3.5-flash-lite"
+    "gemini/gemini-3.5-flash-lite",
+    "gemini/gemini-4-hydrogen"
    ],
    "by_category": {
     "owner": {
-     "n": 8,
+     "n": 9,
      "judge_correct": 100.0,
      "exact_id_match": 100.0,
      "gold_citation_hit_rate": 100.0
@@ -818,10 +924,10 @@
      "gold_citation_hit_rate": 100.0
     },
     "why": {
-     "n": 47,
-     "judge_correct": 78.7,
-     "exact_id_match": 76.6,
-     "gold_citation_hit_rate": 80.9
+     "n": 48,
+     "judge_correct": 79.2,
+     "exact_id_match": 77.1,
+     "gold_citation_hit_rate": 81.2
     }
    }
   }

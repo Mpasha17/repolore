@@ -58,7 +58,7 @@ docker build -t repolore .
 docker run -p 8000:8000 -v repolore-data:/data -e GITHUB_TOKEN -e GEMINI_API_KEY repolore
 ```
 
-The Dockerfile has not been built locally because this development machine has no Docker daemon.
+The image is built and smoke-tested (`/health`, the web UI and `/api/repos`) by the `docker` job in CI on every push. It was not built on the development machine, which has no Docker daemon.
 
 ## Evaluation
 
@@ -71,46 +71,57 @@ Four systems answer the same questions:
 - **(c) hybrid + graph**: (b) plus up to 15 one-hop graph neighbours, same answer prompt.
 - **(d) full agent**: the RepoLore agent with tools and citation verification.
 
-(a), (b) and (c) were run on all 103 questions. The agent is much slower and uses many more LLM calls. It was first run on a stratified subset of 46 questions, then on more of the remaining questions, and **83 of the 103 questions were attempted** (42 click, 41 httpx). **71 were answered and judged** (37 click, 34 httpx). 12 attempted questions ended in errors after the free-tier quotas ran out, and 20 questions (12 click, 8 httpx, mostly release questions) were not run. Answering used Gemini: `gemini-3.5-flash-lite` until its daily free-tier quota ran out, then `gemini-3.1-flash-lite`. When Gemini failed, the Groq fallback was tried, but Groq's daily token limit was also reached, so those questions stayed errors.
+(a), (b) and (c) were run and judged on all 103 questions. The agent is much slower and uses many more LLM calls. It was attempted on 98 of the 103 questions, and **73 were answered and judged** (38 click, 35 httpx). 25 attempted questions ended in provider errors and 5 httpx release questions were never run, because the free Gemini daily quotas ran out, Groq hit its per-minute token limit, and Gemma returned 503/504 errors. xAI could not be used for the reruns because the xAI account had no credits (HTTP 403). Those 30 questions have no judged agent answer and are listed under Limits. Most agent answers came from Gemini `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite`; one came from `gemini-4-hydrogen`. The judge was Gemini (`gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`, one `gemini-4-hydrogen`, one `gemma-4-31b-it`) and once Groq `qwen/qwen3.8-27b`. No xAI model produced a judged answer.
+
+The tables below compare all four systems on the **same 73 questions** that the agent answered and that were judged (38 click, 35 httpx). The RAG variants on all 103 questions are in [`eval/REPORT.md`](eval/REPORT.md).
 
 ### Results
 
 Full results: [`eval/REPORT.md`](eval/REPORT.md) and [`eval/results/`](eval/results/).
 
-**pallets/click**
+**pallets/click, same 38 questions**
 
-| Variant | Judged (n) | Judge correct | Exact id match | Gold citation hit | Hallucinated citations | Latency P50 / P95 (s) | LLM calls / q | Tokens / q |
+| Variant | Judged (n) | Judge correct | Exact id match | Gold citation hit | Hallucinated citations | Latency P50 (s) | LLM calls / q | Tokens / q |
 |---|---|---|---|---|---|---|---|---|
-| (a) dense RAG | 54 / 54 | 37.0% | 27.8% | 35.2% | 13.3% | 2.7 / 21.7 | 1.26 | 3,647 |
-| (b) hybrid RAG | 54 / 54 | 46.3% | 44.4% | 46.3% | 8.5% | 2.0 / 29.7 | 1.06 | 4,344 |
-| (c) hybrid + graph | 54 / 54 | 70.4% | 63.0% | 70.4% | 9.2% | 2.4 / 12.9 | 1.50 | 11,497 |
-| (d) full agent | 37 judged (42 attempted, 5 errors, 12 not run) | 78.4% | 78.4% | 81.1% | 5.4% | 28.4 / 108.7 | 8.32 | 55,367 |
+| (a) dense RAG | 38 | 57.9% | 42.1% | 52.6% | 11.4% | 2.8 | 1.39 | 3,483 |
+| (b) hybrid RAG | 38 | 63.2% | 63.2% | 65.8% | 9.6% | 2.1 | 1.34 | 4,112 |
+| (c) hybrid + graph | 38 | 94.7% | 89.5% | 94.7% | 5.8% | 2.8 | 1.37 | 10,953 |
+| (d) full agent | 38 | 78.9% | 78.9% | 81.6% | 5.3% | 27.9 | 8.34 | 56,629 |
 
-**encode/httpx**
+**encode/httpx, same 35 questions**
 
-| Variant | Judged (n) | Judge correct | Exact id match | Gold citation hit | Hallucinated citations | Latency P50 / P95 (s) | LLM calls / q | Tokens / q |
+| Variant | Judged (n) | Judge correct | Exact id match | Gold citation hit | Hallucinated citations | Latency P50 (s) | LLM calls / q | Tokens / q |
 |---|---|---|---|---|---|---|---|---|
-| (a) dense RAG | 49 / 49 | 42.9% | 42.9% | 49.0% | 15.6% | 4.0 / 13.2 | 2.06 | 4,802 |
-| (b) hybrid RAG | 49 / 49 | 57.1% | 61.2% | 63.3% | 13.4% | 4.8 / 29.4 | 2.37 | 5,871 |
-| (c) hybrid + graph | 49 / 49 | 69.4% | 73.5% | 69.4% | 5.1% | 3.9 / 27.7 | 1.96 | 13,081 |
-| (d) full agent | 34 judged (41 attempted, 7 errors, 8 not run) | 79.4% | 82.4% | 82.4% | 3.3% | 18.3 / 67.2 | 8.68 | 56,659 |
+| (a) dense RAG | 35 | 57.1% | 60.0% | 60.0% | 16.2% | 4.0 | 1.83 | 4,606 |
+| (b) hybrid RAG | 35 | 74.3% | 80.0% | 82.9% | 13.6% | 5.5 | 2.40 | 5,413 |
+| (c) hybrid + graph | 35 | 88.6% | 94.3% | 88.6% | 2.9% | 3.9 | 1.66 | 12,250 |
+| (d) full agent | 35 | 80.0% | 82.9% | 82.9% | 3.3% | 18.7 | 8.71 | 55,762 |
 
-**Both repos, same 71 questions the agent answered** (so the agent can be compared on identical items)
+**Both repos, same 73 questions**
 
-| Variant | Judged (n) | Judge correct | Exact id match | Gold citation hit |
-|---|---|---|---|---|
-| (a) dense RAG | 71 | 46.5% | 39.4% | 45.1% |
-| (b) hybrid RAG | 71 | 57.7% | 60.6% | 62.0% |
-| (c) hybrid + graph | 71 | 80.3% | 80.3% | 80.3% |
-| (d) full agent | 71 | 78.9% | 80.3% | 81.7% |
+| Variant | Judged (n) | Judge correct | Exact id match | Gold citation hit | Hallucinated citations |
+|---|---|---|---|---|---|
+| (a) dense RAG | 73 | 57.5% | 50.7% | 56.2% | 13.6% |
+| (b) hybrid RAG | 73 | 68.5% | 71.2% | 74.0% | 11.7% |
+| (c) hybrid + graph | 73 | 91.8% | 91.8% | 91.8% | 4.5% |
+| (d) full agent | 73 | 79.5% | 80.8% | 82.2% | 4.4% |
 
-Per repo on those same questions, judge correct was: pallets/click (n=37) dense 48.6%, hybrid 54.1%, hybrid + graph 83.8%, agent 78.4%; encode/httpx (n=34) dense 44.1%, hybrid 61.8%, hybrid + graph 76.5%, agent 79.4%.
+**Owner questions** (judge correct):
+
+| Variant | pallets/click | encode/httpx | Both |
+|---|---|---|---|
+| (a) dense RAG | 9/9 | 8/8 | 17/17 |
+| (b) hybrid RAG | 9/9 | 8/8 | 17/17 |
+| (c) hybrid + graph | 9/9 | 8/8 | 17/17 |
+| (d) full agent | 4/4 judged (5 errored) | 5/5 judged (3 errored) | 9/9 judged (8 errored) |
 
 What the numbers show:
 
-- Dense < hybrid < hybrid + graph on both repos. On the 71 questions the agent answered, the agent (78.9% judge correct) is clearly above dense and hybrid, but about level with hybrid + graph expansion (80.3%): slightly ahead on httpx (79.4% vs 76.5%) and behind on click (78.4% vs 83.8%). On the earlier 41-question subset the agent was ahead (90.2% vs 80.5%); the extra questions lowered its score.
-- **Owner questions are the weak spot for all three RAG variants: 0% correct on all 17 owner questions** in both repos. Search over text does not surface blame-based ownership. The agent, which has `blame` and `owners` tools, got 8 of 8 answered owner questions right.
-- The agent is slower and costs far more: about 8.5 LLM calls and 56k tokens per question, versus 1-2 calls and 4k-12k tokens for the RAG variants.
+- On all 103 questions, dense (56.3% judge correct) < hybrid (68.0%) < hybrid + graph (86.4%).
+- On the same 73 questions the agent answered, hybrid + graph is highest (91.8% judge correct), then the agent (79.5%), hybrid (68.5%) and dense (57.5%). The agent is ahead of dense and hybrid, but behind hybrid + graph on this set.
+- **Owner questions:** after git-blame ownership documents were added to the index, all three RAG variants answer every owner question correctly: 17/17 each. The agent got 9 of 9 judged owner questions right; its other 8 owner questions ended in provider errors.
+- The agent cites fewer unsupported or nonexistent ids (4.4% hallucinated citations, vs 4.5% for hybrid + graph, 11.7% hybrid, 13.6% dense on the same 73).
+- The agent is slower and costs more: about 8.5 LLM calls and 56k tokens per question, versus 1-2 calls and 4k-12k tokens for the RAG variants.
 
 Metric definitions:
 
@@ -159,9 +170,5 @@ Real answers from the web UI, captured in headless Chrome before the redesign (e
 
 ## Limits
 
-- The agent evaluation covers 71 judged questions (83 attempted) of 103, not the full set, because of time and free-tier LLM quotas. 20 questions, mostly release questions, were not run with the agent.
-- Free-tier quotas caused failures: 12 agent questions ended in errors (Gemini daily limits, then Groq's daily token limit, and a Groq fallback that was sent the Gemini model name) and are excluded from the agent's percentages.
-- Some older releases exist only as git tags, not as GitHub release objects, so their `release:` nodes can be missing from the graph (click 7.0; httpx 0.10.0, 0.9.0, 0.7.0).
-- The RAG variants cannot answer ownership questions (0% on owner questions).
-- The Docker image was not built locally (no Docker daemon on the development machine).
-- In CI, tests that call an LLM are skipped unless an LLM API key secret is configured; the GitHub sync tests run for real with the Actions token.
+- The agent has a judged answer for 73 of the 103 questions (38 click, 35 httpx). 30 questions have no judged agent answer because of provider quota and availability errors, and they are excluded from the agent's percentages. 25 ended in errors: click-why-025, click-revert-028, click-revert-030, click-owner-032, click-owner-034, click-owner-036, click-owner-038, click-owner-039, click-release-041, click-release-043, click-release-045, click-release-046, click-release-049, click-release-051, click-release-053, click-release-054, httpx-why-072, httpx-owner-082, httpx-owner-087, httpx-owner-089, httpx-release-091, httpx-release-093, httpx-release-095, httpx-release-097, httpx-release-101. 5 were never run: httpx-release-096, httpx-release-098, httpx-release-100, httpx-release-102, httpx-release-103. The runner resumes these questions, so they can be finished when a provider has quota again.
+- Because of that, the agent is compared with the RAG variants on the 73 questions it answered, not on all 103.
