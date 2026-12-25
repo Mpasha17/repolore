@@ -947,6 +947,10 @@
           "unattributed_or_bot_lines": 0,
           "total_lines": 1408,
           "ref": "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+        },
+        {
+          "id": "person:davidism",
+          "url": "https://github.com/davidism"
         }
       ],
       "context": {},
@@ -979,6 +983,10 @@
           "unattributed_or_bot_lines": 1,
           "total_lines": 1024,
           "ref": "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+        },
+        {
+          "id": "person:mitsuhiko",
+          "url": "https://github.com/mitsuhiko"
         }
       ],
       "context": {},
@@ -1011,6 +1019,10 @@
           "unattributed_or_bot_lines": 4,
           "total_lines": 803,
           "ref": "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+        },
+        {
+          "id": "person:amy-lei",
+          "url": "https://github.com/amy-lei"
         }
       ],
       "context": {},
@@ -1043,6 +1055,10 @@
           "unattributed_or_bot_lines": 1,
           "total_lines": 621,
           "ref": "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+        },
+        {
+          "id": "person:davidism",
+          "url": "https://github.com/davidism"
         }
       ],
       "context": {},
@@ -1075,6 +1091,10 @@
           "unattributed_or_bot_lines": 0,
           "total_lines": 590,
           "ref": "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+        },
+        {
+          "id": "person:davidism",
+          "url": "https://github.com/davidism"
         }
       ],
       "context": {},
@@ -1107,6 +1127,10 @@
           "unattributed_or_bot_lines": 0,
           "total_lines": 292,
           "ref": "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+        },
+        {
+          "id": "person:mitsuhiko",
+          "url": "https://github.com/mitsuhiko"
         }
       ],
       "context": {},
@@ -1139,6 +1163,10 @@
           "unattributed_or_bot_lines": 0,
           "total_lines": 92,
           "ref": "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+        },
+        {
+          "id": "person:davidism",
+          "url": "https://github.com/davidism"
         }
       ],
       "context": {},
@@ -1169,6 +1197,10 @@
           "unattributed_or_bot_lines": 0,
           "total_lines": 102,
           "ref": "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+        },
+        {
+          "id": "person:kdeldycke",
+          "url": "https://github.com/kdeldycke"
         }
       ],
       "context": {},
@@ -1200,6 +1232,10 @@
           "unattributed_or_bot_lines": 1,
           "total_lines": 67,
           "ref": "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+        },
+        {
+          "id": "person:mitsuhiko",
+          "url": "https://github.com/mitsuhiko"
         }
       ],
       "context": {},
@@ -1478,38 +1514,6 @@
         ]
       },
       "id": "click-release-047"
-    },
-    {
-      "repo": "pallets/click",
-      "category": "release",
-      "gold_ids": [
-        "release:8.0.0",
-        "pr:1100"
-      ],
-      "question": "In pallets/click, which released version first included this change: \"`IntRange` and `FloatRange` bounds can be open (`<`) instead of closed (`<=`) by setting `min_open` and `max_open`. Error messages have changed to reflect this.\"?",
-      "gold_answer": "8.0.0",
-      "gold_logins": [],
-      "sources": [
-        {
-          "id": "release:8.0.0",
-          "url": "https://github.com/pallets/click/releases/tag/8.0.0"
-        },
-        {
-          "id": "file:CHANGES.md",
-          "url": "https://github.com/pallets/click/blob/HEAD/CHANGES.md",
-          "bullet": "`IntRange` and `FloatRange` bounds can be open (`<`) instead of closed (`<=`) by setting `min_open` and `max_open`. Error messages have changed to reflect this. {issue}`1100`"
-        },
-        {
-          "id": "pr:1100",
-          "url": "https://github.com/pallets/click/pull/1100"
-        }
-      ],
-      "context": {
-        "refs": [
-          "1100"
-        ]
-      },
-      "id": "click-release-048"
     },
     {
       "repo": "pallets/click",
@@ -2549,6 +2553,10 @@
           "unattributed_or_bot_lines": 13,
           "total_lines": 2019,
           "ref": "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+        },
+        {
+          "id": "person:lovelydinosaur",
+          "url": "https://github.com/lovelydinosaur"
         }
       ],
       "context": {},
@@ -2580,6 +2588,10 @@
           "unattributed_or_bot_lines": 0,
           "total_lines": 641,
           "ref": "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+        },
+        {
+          "id": "person:lovelydinosaur",
+          "url": "https://github.com/lovelydinosaur"
         }
       ],
       "context": {},
@@ -2612,6 +2624,10 @@
           "unattributed_or_bot_lines": 0,
           "total_lines": 506,
           "ref": "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+        },
+        {
+          "id": "person:lovelydinosaur",
+          "url": "https://github.com/lovelydinosaur"
         }
       ],
       "context": {},
@@ -2644,6 +2660,10 @@
           "unattributed_or_bot_lines": 20,
           "total_lines": 393,
           "ref": "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+        },
+        {
+          "id": "person:lovelydinosaur",
+          "url": "https://github.com/lovelydinosaur"
         }
       ],
       "context": {},
@@ -2676,6 +2696,10 @@
           "unattributed_or_bot_lines": 2,
           "total_lines": 300,
           "ref": "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+        },
+        {
+          "id": "person:lovelydinosaur",
+          "url": "https://github.com/lovelydinosaur"
         }
       ],
       "context": {},
@@ -2708,6 +2732,10 @@
           "unattributed_or_bot_lines": 11,
           "total_lines": 377,
           "ref": "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+        },
+        {
+          "id": "person:lovelydinosaur",
+          "url": "https://github.com/lovelydinosaur"
         }
       ],
       "context": {},
@@ -2740,6 +2768,10 @@
           "unattributed_or_bot_lines": 4,
           "total_lines": 240,
           "ref": "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+        },
+        {
+          "id": "person:lovelydinosaur",
+          "url": "https://github.com/lovelydinosaur"
         }
       ],
       "context": {},
@@ -2772,6 +2804,10 @@
           "unattributed_or_bot_lines": 2,
           "total_lines": 187,
           "ref": "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+        },
+        {
+          "id": "person:lovelydinosaur",
+          "url": "https://github.com/lovelydinosaur"
         }
       ],
       "context": {},
