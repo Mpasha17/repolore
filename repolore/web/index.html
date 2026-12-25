@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoLore</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">RL</span><div><h1>RepoLore</h1><p>Why is this code like this? Who owns it? What changed, and why?</p></div></div>
+  <div id="health" class="health">checking…</div>
+</header>
+<main>
+  <aside>
+    <h2>Repositories</h2>
+    <form id="add-form">
+      <input id="add-repo" placeholder="owner/name" autocomplete="off" required>
+      <button type="submit">Sync</button>
+    </form>
+    <p class="hint">Sync pulls the real issues, pull requests, reviews, commits and releases from GitHub.</p>
+    <ul id="repo-list"></ul>
+    <div id="repo-status" class="status"></div>
+  </aside>
+  <section class="content">
+    <form id="ask-form">
+      <select id="repo-select" aria-label="Repository"></select>
+      <input id="question" placeholder="e.g. Why was src/click/testing.py changed for CliRunner color handling?" autocomplete="off" required>
+      <button type="submit" id="ask-btn">Ask</button>
+    </form>
+    <div class="grid">
+      <div class="panel" id="trace-panel">
+        <h2>Agent trace <span id="trace-state" class="muted"></span></h2>
+        <ol id="trace"></ol>
+      </div>
+      <div class="panel" id="answer-panel">
+        <h2>Answer</h2>
+        <div id="answer" class="answer muted">Pick a synced repository and ask a question.</div>
+        <div id="meta" class="meta"></div>
+        <h3 id="cit-title" hidden>Citations</h3>
+        <ul id="citations"></ul>
+      </div>
+    </div>
+    <div class="panel" id="graph-panel" hidden>
+      <h2>Cited nodes in the history graph <span class="muted">(solid = cited, faded = direct neighbours)</span></h2>
+      <svg id="graph" viewBox="0 0 900 460" role="img" aria-label="Graph of cited nodes"></svg>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
