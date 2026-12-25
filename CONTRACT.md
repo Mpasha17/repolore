@@ -1,12 +1,13 @@
 # Module contract (shared by all contributors; change only with a note in the commit message)
 
-Data store: one SQLite file per repo at `data/<owner>__<name>/repolore.db` (+ `vectors.npy`/index files beside it).
+Data store: one SQLite file per repo at `data/<owner>__<name>/repolore.db` (+ `vectors.npz` beside it: chunk ids, content hashes, dense vectors and model name; `vectors.partial.npz` is a checkpoint of an interrupted embedding run and is removed when the index finishes). The local git clone is at `data/<owner>__<name>/repo`.
 
 ## repolore/llm  (owner: agent worker)
 `get_llm() -> LLM`; picks a real provider from env: GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY. `LLM.complete(messages, json_schema=None, temperature=0) -> str | dict`. No key = clear error, never a canned answer.
 
 ## repolore/ingest + repolore/graph  (owner: data worker)
 - `sync(repo: str, token: str | None, since: str | None = None, limit: int | None = None) -> SyncStats` pulls REAL data from the GitHub API (issues, PRs, PR reviews/comments, commits, labels, CODEOWNERS) plus a local bare/partial clone for `git log`/`git blame`. Incremental via `since`.
+- Resumable: an interrupted sync saves its finished phases and issue/PR page cursors in `meta.sync_progress`; rerunning `sync` (or `python -m repolore.ingest owner/name`) with the same `since`/`limit` continues from there, and a finished sync clears it. Embedding checkpoints every 512 chunks. `closes` edges come from GitHub `closingIssuesReferences` plus closing keywords in PR text, ignoring negated or speculative mentions ("won't fix #1", "should we resolve #1").
 - Graph nodes: `issue`, `pr`, `commit`, `file`, `person`, `label`, `release`. Edges: `closes`, `references`, `modifies`, `authored`, `reviewed`, `labeled`, `touches`, `reverts`, `part_of_release`. Tables `nodes(id, type, key, title, body, url, created_at, meta_json)` and `edges(src, dst, type, meta_json)`. Node id format: `issue:123`, `pr:456`, `commit:<sha>`, `file:<path>`, `person:<login>`.
 - `repolore.graph.store.GraphStore(db_path)` with `get_node(id)`, `neighbors(id, edge_types=None, direction="both")`, `nodes_by_type(type)`, `file_history(path)`, `owners(path)`.
 

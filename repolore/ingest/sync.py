@@ -202,7 +202,8 @@ def _iso_git_ts(since: str | None) -> str | None:
 RE_NEGATED = re.compile(
     r"\b(?:not|never|no|cannot|can't|won't|wont|wouldn't|don't|doesn't|didn't|isn't|wasn't|"
     r"trying\s+to|try\s+to|tries\s+to|tried\s+to|attempt(?:s|ed)?\s+to|possibly|probably|maybe|might|"
-    r"perhaps|if|whether)(?:\W+\w+){0,3}\W*$",
+    r"perhaps|if|whether|would|should\s+we|shall\s+we|will\s+(?:this|it)|can\s+(?:this|it)|"
+    r"could\s+(?:this|it))(?:\W+\w+){0,8}\W*$",
     re.I)
 
 
@@ -216,6 +217,8 @@ def closing_numbers(text: str, own_repo: str) -> set[int]:
             before = text[max(0, m.start() - 60):m.start()]
             # only the current clause counts: "... trying to fix #1. Fixes #2" still closes #2
             before = re.split(r"[.!?;\n]|,?\s+but\s+", before)[-1]
+            # markdown emphasis, e.g. "should _not_ be enough to close #1" (but keep identifiers like NO_PROXY)
+            before = re.sub(r"(?<!\w)_([^_\s]+)_(?!\w)", r"\1", before)
             if RE_NEGATED.search(before):
                 continue
             out.add(int(m.group("num")))

@@ -1,6 +1,7 @@
 """Local git clone helpers (real git, blobless partial clone)."""
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -12,10 +13,18 @@ class GitError(RuntimeError):
     pass
 
 
+def git_env() -> dict[str, str]:
+    """Environment for our git subprocesses. GIT_NO_LAZY_FETCH is dropped: a blobless partial clone
+    needs lazy fetches (e.g. during checkout) until prefetch_blobs has downloaded the blobs."""
+    env = dict(os.environ)
+    env.pop("GIT_NO_LAZY_FETCH", None)
+    return env
+
+
 def git(repo_path: Path, *args: str, check: bool = True, timeout: int = 1800) -> str:
     proc = subprocess.run(
         ["git", "-C", str(repo_path), *args],
-        capture_output=True, text=True, errors="replace", timeout=timeout,
+        capture_output=True, text=True, errors="replace", timeout=timeout, env=git_env(),
     )
     if check and proc.returncode != 0:
         raise GitError(f"git {' '.join(args)} failed ({proc.returncode}): {proc.stderr.strip()[:500]}")
@@ -38,7 +47,7 @@ def prefetch_blobs(dest: Path, log=print) -> int:
     log(f"prefetching {len(missing)} blobs into {dest}")
     proc = subprocess.run(
         ["git", "-C", str(dest), "fetch", "origin", "--stdin", "--no-tags", "--no-write-fetch-head"],
-        input="\n".join(missing) + "\n", capture_output=True, text=True, timeout=7200,
+        input="\n".join(missing) + "\n", capture_output=True, text=True, env=git_env(), timeout=7200,
     )
     if proc.returncode != 0:
         # GitHub refuses to serve some blobs when they are requested by bare object id
@@ -49,7 +58,7 @@ def prefetch_blobs(dest: Path, log=print) -> int:
         proc = subprocess.run(
             ["git", "-C", str(dest), "fetch", "--no-filter", "--refetch", "--tags", "origin",
              "+refs/heads/*:refs/remotes/origin/*"],
-            capture_output=True, text=True, timeout=7200,
+            capture_output=True, text=True, env=git_env(), timeout=7200,
         )
         if proc.returncode != 0:
             raise GitError(f"blob prefetch failed: {proc.stderr.strip()[:500]}")
@@ -72,12 +81,16 @@ def ensure_clone(clone_url: str, dest: Path, log=print) -> None:
     else:
         dest.parent.mkdir(parents=True, exist_ok=True)
         log(f"cloning {clone_url} -> {dest} (blobless)")
+        # no checkout yet: checking out needs blobs, which are fetched in one batch below
         proc = subprocess.run(
-            ["git", "clone", "--filter=blob:none", clone_url, str(dest)],
-            capture_output=True, text=True, timeout=3600,
+            ["git", "clone", "--filter=blob:none", "--no-checkout", clone_url, str(dest)],
+            capture_output=True, text=True, env=git_env(), timeout=3600,
         )
         if proc.returncode != 0:
             raise GitError(f"git clone failed: {proc.stderr.strip()[:500]}")
+        prefetch_blobs(dest, log=log)
+        git(dest, "checkout", "-q", default_branch_ref(dest))
+        return
     prefetch_blobs(dest, log=log)
 
 
