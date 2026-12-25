@@ -129,7 +129,21 @@ python -m eval.report                                                 # writes e
 
 ## Screenshots
 
-Real answers from the web UI, captured in headless Chrome.
+The redesigned web UI (light layout, one accent colour), captured in headless Chrome against the real synced data for pallets/click and encode/httpx. No new answer was generated for these shots because the free LLM quotas were exhausted at the time.
+
+![RepoLore landing page](docs/ui-landing.png)
+
+*Landing page: repository picker, question box and example questions.*
+
+![Repositories panel](docs/ui-repos.png)
+
+*The Repositories panel, listing the two synced repositories.*
+
+![Mobile view](docs/ui-mobile.png)
+
+*The same page at phone width (390 px).*
+
+Real answers from the web UI, captured in headless Chrome before the redesign (earlier layout):
 
 ![Why click uses Sentinel.UNSET](docs/ui-click-why-sentinel.png)
 

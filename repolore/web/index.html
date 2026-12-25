@@ -4,48 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RepoLore</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><path d='M9 8h10a4 4 0 0 1 4 4v12H13a4 4 0 0 1-4-4z' fill='none' stroke='white' stroke-width='2.2'/></svg>">
 <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-<header>
-  <div class="brand"><span class="logo">RL</span><div><h1>RepoLore</h1><p>Why is this code like this? Who owns it? What changed, and why?</p></div></div>
-  <div id="health" class="health">checking…</div>
+<body data-answer-state="idle">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 8h10a4 4 0 0 1 4 4v12H13a4 4 0 0 1-4-4z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M13 24a4 4 0 0 1 0-8h10" fill="none" stroke="#fff" stroke-width="2.2"/></svg>
+      <span class="brand-text"><strong>RepoLore</strong><span class="tagline">Why code is the way it is, from your repo's history</span></span>
+    </a>
+    <div class="top-right">
+      <label class="repo-pick"><span class="sr">Repository</span>
+        <select id="repo-select" aria-label="Repository"></select>
+      </label>
+      <span id="health" class="health" title=""><i></i><span>checking…</span></span>
+    </div>
+  </div>
 </header>
-<main>
-  <aside>
-    <h2>Repositories</h2>
-    <form id="add-form">
-      <input id="add-repo" placeholder="owner/name" autocomplete="off" required>
-      <button type="submit">Sync</button>
-    </form>
-    <p class="hint">Sync pulls the real issues, pull requests, reviews, commits and releases from GitHub.</p>
-    <ul id="repo-list"></ul>
-    <div id="repo-status" class="status"></div>
-  </aside>
-  <section class="content">
-    <form id="ask-form">
-      <select id="repo-select" aria-label="Repository"></select>
-      <input id="question" placeholder="e.g. Why was src/click/testing.py changed for CliRunner color handling?" autocomplete="off" required>
+
+<main class="wrap">
+  <section class="ask">
+    <h1>Ask your repository a question</h1>
+    <p class="sub">Answers cite the exact issues, pull requests, commits and lines they come from.</p>
+    <form id="ask-form" class="ask-box">
+      <svg class="ask-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="question" placeholder="Ask why something changed, who owns a file, or what changed…" autocomplete="off" aria-label="Question" required>
       <button type="submit" id="ask-btn">Ask</button>
     </form>
-    <div class="grid">
-      <div class="panel" id="trace-panel">
-        <h2>Agent trace <span id="trace-state" class="muted"></span></h2>
-        <ol id="trace"></ol>
-      </div>
-      <div class="panel" id="answer-panel">
-        <h2>Answer</h2>
-        <div id="answer" class="answer muted">Pick a synced repository and ask a question.</div>
-        <div id="meta" class="meta"></div>
-        <h3 id="cit-title" hidden>Citations</h3>
-        <ul id="citations"></ul>
-      </div>
-    </div>
-    <div class="panel" id="graph-panel" hidden>
-      <h2>Cited nodes in the history graph <span class="muted">(solid = cited, faded = direct neighbours)</span></h2>
-      <svg id="graph" viewBox="0 0 900 460" role="img" aria-label="Graph of cited nodes"></svg>
+    <div class="chips" id="examples" aria-label="Example questions">
+      <button type="button" class="chip" data-repo="pallets/click">Why did click replace Sentinel.UNSET default values with None?</button>
+      <button type="button" class="chip" data-repo="pallets/click">Who owns src/click/types.py?</button>
+      <button type="button" class="chip" data-repo="encode/httpx">Why does httpx keep the trailing slash in query URLs?</button>
     </div>
   </section>
+
+  <section class="card answer-card" id="answer-panel">
+    <div class="card-head">
+      <h2>Answer</h2>
+      <span id="answer-q" class="answer-q"></span>
+    </div>
+    <div id="answer" class="answer muted">Pick a repository and ask a question to get started.</div>
+    <div id="meta" class="meta"></div>
+    <div id="cit-block" hidden>
+      <h3 id="cit-title">Sources</h3>
+      <ul id="citations" class="cites"></ul>
+    </div>
+  </section>
+
+  <details class="card fold" id="trace-panel">
+    <summary><span class="fold-title">Agent steps</span> <span id="trace-count" class="count"></span> <span id="trace-state" class="state"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ol id="trace" class="trace"><li class="empty">Steps appear here while the agent works.</li></ol>
+  </details>
+
+  <details class="card fold" id="graph-panel" hidden open>
+    <summary><span class="fold-title">Citation graph</span> <span class="count">cited nodes and their neighbours</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <svg id="graph" viewBox="0 0 760 380" role="img" aria-label="Graph of cited nodes"></svg>
+    <div class="legend" id="legend"></div>
+  </details>
+
+  <details class="card fold manage" id="manage">
+    <summary><span class="fold-title">Repositories</span> <span class="count" id="repo-count"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="manage-body">
+      <form id="add-form" class="add-form">
+        <input id="add-repo" placeholder="owner/name" autocomplete="off" aria-label="Repository to sync" required>
+        <button type="submit" class="secondary">Sync</button>
+      </form>
+      <p class="hint">Sync pulls the real issues, pull requests, reviews, commits and releases from GitHub.</p>
+      <ul id="repo-list"></ul>
+      <div id="repo-status" class="status"></div>
+    </div>
+  </details>
+
+  <footer class="foot">Every answer is generated from the repository's real GitHub history and git data.</footer>
 </main>
 <script src="/static/app.js"></script>
 </body>
