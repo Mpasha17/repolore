@@ -6,3 +6,4 @@ data/
 !eval/data/
 .pytest_cache/
 eval/.cache/
+eval/data/candidates.json
