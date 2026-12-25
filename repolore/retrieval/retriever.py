@@ -206,8 +206,11 @@ def _update_vectors(conn: sqlite3.Connection, db_path: Path, log=print) -> None:
         model_used = str(z["model"]) if "model" in z else None
         if model_used != EMBED_MODEL:
             continue
-        for i, cid in enumerate(z["chunk_ids"]):
-            reuse.setdefault(str(cid), (str(z["hashes"][i]), z["vectors"][i]))
+        # NpzFile.__getitem__ re-reads and decompresses the whole array on every access,
+        # so read each array once instead of once per chunk (which used gigabytes of RAM).
+        src_ids, src_hashes, src_vecs = z["chunk_ids"], z["hashes"], z["vectors"]
+        for i, cid in enumerate(src_ids):
+            reuse.setdefault(str(cid), (str(src_hashes[i]), src_vecs[i]))
     rows = conn.execute("SELECT chunk_id, content_hash, text FROM chunks ORDER BY rowid").fetchall()
     ids, hashes, vecs, todo_idx, todo_txt = [], [], [], [], []
     for r in rows:
