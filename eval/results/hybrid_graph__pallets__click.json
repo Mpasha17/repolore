@@ -1,0 +1,5396 @@
+{
+ "variant": "hybrid_graph",
+ "repo": "pallets/click",
+ "summary": {
+  "n_questions": 54,
+  "n_answered": 54,
+  "n_errors": 0,
+  "errors": [],
+  "gold_citation_hit_rate": 70.4,
+  "gold_citation_recall": 54.9,
+  "retrieval_hit_rate": 92.6,
+  "retrieval_recall": 69.8,
+  "context_hit_rate": 94.4,
+  "context_recall": 80.2,
+  "exact_id_match": 63.0,
+  "judge_correct": 70.4,
+  "n_judged": 54,
+  "correct_either": 70.4,
+  "citations_total": 109,
+  "citations_nonexistent": 3,
+  "citations_unsupported": 7,
+  "nonexistent_citation_rate": 2.8,
+  "hallucinated_citation_rate": 9.2,
+  "answers_without_citations": 12,
+  "latency_p50_s": 2.41,
+  "latency_p95_s": 12.94,
+  "llm_calls_per_question": 1.5,
+  "tokens_per_question": 11497.24,
+  "models": [
+   "gemini/gemini-3.1-flash-lite",
+   "gemini/gemini-3.5-flash-lite"
+  ],
+  "by_category": {
+   "owner": {
+    "n": 9,
+    "judge_correct": 0.0,
+    "exact_id_match": 0.0,
+    "gold_citation_hit_rate": 0.0
+   },
+   "release": {
+    "n": 14,
+    "judge_correct": 57.1,
+    "exact_id_match": 42.9,
+    "gold_citation_hit_rate": 57.1
+   },
+   "revert": {
+    "n": 5,
+    "judge_correct": 100.0,
+    "exact_id_match": 100.0,
+    "gold_citation_hit_rate": 100.0
+   },
+   "why": {
+    "n": 26,
+    "judge_correct": 96.2,
+    "exact_id_match": 88.5,
+    "gold_citation_hit_rate": 96.2
+   }
+  },
+  "missing_ids": [],
+  "complete": true
+ },
+ "rows": [
+  {
+   "id": "click-owner-031",
+   "repo": "pallets/click",
+   "category": "owner",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which GitHub user wrote the largest share of the lines currently in `src/click/types.py` (as of commit 433aba86a6 on the default branch)?",
+   "gold_ids": [
+    "person:davidism",
+    "file:src/click/types.py"
+   ],
+   "gold_answer": "davidism (415 of 1408 lines, 29%).",
+   "answer_markdown": "The provided evidence does not contain information about who wrote the lines in `src/click/types.py`.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:3924",
+    "issue:2035",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:2956",
+    "pr:1707",
+    "pr:3079",
+    "issue:3384",
+    "issue:3342",
+    "issue:1649"
+   ],
+   "context_ids": [
+    "pr:3924",
+    "issue:2035",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:2956",
+    "pr:1707",
+    "pr:3079",
+    "issue:3384",
+    "issue:3342",
+    "issue:1649",
+    "issue:1279",
+    "issue:2205",
+    "issue:2676",
+    "issue:2835",
+    "issue:2871",
+    "issue:3045",
+    "issue:3928",
+    "pr:3827",
+    "pr:3940",
+    "issue:3930",
+    "issue:3156",
+    "issue:2834",
+    "issue:3154",
+    "issue:2085",
+    "pr:2076"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 14515,
+    "prompt_tokens": 13989,
+    "completion_tokens": 526,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.466,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the provided evidence does not contain information, which is incorrect because the gold answer and evidence correctly identify davidism as the author.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 330,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-owner-032",
+   "repo": "pallets/click",
+   "category": "owner",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which GitHub user wrote the largest share of the lines currently in `src/click/termui.py` (as of commit 433aba86a6 on the default branch)?",
+   "gold_ids": [
+    "person:mitsuhiko",
+    "file:src/click/termui.py"
+   ],
+   "gold_answer": "mitsuhiko (310 of 1024 lines, 30%).",
+   "answer_markdown": "The provided evidence does not contain the information necessary to determine which GitHub user wrote the largest share of the lines in `src/click/termui.py`.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:3924",
+    "pr:2774",
+    "file:src/click/termui.py",
+    "pr:496",
+    "file:src/click/_termui_impl.py",
+    "pr:2902",
+    "pr:3165",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:3030",
+    "issue:752"
+   ],
+   "context_ids": [
+    "pr:3924",
+    "pr:2774",
+    "file:src/click/termui.py",
+    "pr:496",
+    "file:src/click/_termui_impl.py",
+    "pr:2902",
+    "pr:3165",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:3030",
+    "issue:752",
+    "issue:1279",
+    "issue:2205",
+    "issue:2676",
+    "issue:2835",
+    "issue:2871",
+    "issue:3045",
+    "issue:3928",
+    "pr:3827",
+    "pr:3940",
+    "issue:3930",
+    "issue:3156",
+    "issue:2834",
+    "issue:3154",
+    "pr:3290",
+    "pr:2864"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 13076,
+    "prompt_tokens": 12411,
+    "completion_tokens": 665,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.005,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer fails to identify the correct author (mitsuhiko) who wrote the largest share of lines in src/click/termui.py, incorrectly claiming the information is not available in the evidence.",
+   "judge_usage": {
+    "llm_calls": 2,
+    "tokens": 361,
+    "model": "gemini-3.6-flash",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-owner-033",
+   "repo": "pallets/click",
+   "category": "owner",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which GitHub user wrote the largest share of the lines currently in `src/click/shell_completion.py` (as of commit 433aba86a6 on the default branch)?",
+   "gold_ids": [
+    "person:amy-lei",
+    "file:src/click/shell_completion.py"
+   ],
+   "gold_answer": "amy-lei (364 of 803 lines, 45%).",
+   "answer_markdown": "The provided evidence does not contain information about the line authorship or git blame for `src/click/shell_completion.py`, so it is not possible to determine which GitHub user wrote the largest share of its lines.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:1622",
+    "pr:3924",
+    "file:src/click/shell_completion.py",
+    "issue:2299",
+    "issue:2644",
+    "issue:3342",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "issue:2574",
+    "pr:3079",
+    "pr:436"
+   ],
+   "context_ids": [
+    "pr:1622",
+    "pr:3924",
+    "file:src/click/shell_completion.py",
+    "issue:2299",
+    "issue:2644",
+    "issue:3342",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "issue:2574",
+    "pr:3079",
+    "pr:436",
+    "issue:1484",
+    "issue:1667",
+    "issue:780",
+    "pr:1059",
+    "pr:1529",
+    "issue:1865",
+    "pr:1631",
+    "issue:173",
+    "issue:1660",
+    "issue:1168",
+    "issue:1431",
+    "issue:1613",
+    "issue:1213",
+    "issue:1515",
+    "pr:1403"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 13235,
+    "prompt_tokens": 12868,
+    "completion_tokens": 367,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.884,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the provided evidence does not contain information to determine the line authorship, failing to provide the correct gold answer.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 360,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-owner-034",
+   "repo": "pallets/click",
+   "category": "owner",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which GitHub user wrote the largest share of the lines currently in `src/click/decorators.py` (as of commit 433aba86a6 on the default branch)?",
+   "gold_ids": [
+    "person:davidism",
+    "file:src/click/decorators.py"
+   ],
+   "gold_answer": "davidism (265 of 621 lines, 43%).",
+   "answer_markdown": "The provided evidence does not contain information regarding the authorship or line counts for `src/click/decorators.py`, so it is not possible to determine which user wrote the largest share of the lines.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:3924",
+    "pr:1896",
+    "pr:2009",
+    "issue:108",
+    "file:src/click/decorators.py",
+    "pr:1829",
+    "issue:1052",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:2902",
+    "issue:752"
+   ],
+   "context_ids": [
+    "pr:3924",
+    "pr:1896",
+    "pr:2009",
+    "issue:108",
+    "file:src/click/decorators.py",
+    "pr:1829",
+    "issue:1052",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:2902",
+    "issue:752",
+    "issue:1279",
+    "issue:2205",
+    "issue:2676",
+    "issue:2835",
+    "issue:2871",
+    "issue:3045",
+    "issue:3928",
+    "pr:3827",
+    "pr:3940",
+    "issue:3930",
+    "issue:3156",
+    "issue:2834",
+    "issue:3154",
+    "issue:1359",
+    "issue:2102"
+   ],
+   "usage": {
+    "llm_calls": 4,
+    "tokens": 12666,
+    "prompt_tokens": 11918,
+    "completion_tokens": 748,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 14.808,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer states that it is not possible to determine the answer from the provided evidence, whereas the gold fact is that davidism wrote the largest share of lines in src/click/decorators.py.",
+   "judge_usage": {
+    "llm_calls": 2,
+    "tokens": 358,
+    "model": "gemini-3.6-flash",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-owner-035",
+   "repo": "pallets/click",
+   "category": "owner",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which GitHub user wrote the largest share of the lines currently in `src/click/_compat.py` (as of commit 433aba86a6 on the default branch)?",
+   "gold_ids": [
+    "person:davidism",
+    "file:src/click/_compat.py"
+   ],
+   "gold_answer": "davidism (338 of 590 lines, 57%).",
+   "answer_markdown": "The provided evidence does not contain information about who wrote the largest share of the lines in `src/click/_compat.py`.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:3924",
+    "file:src/click/_compat.py",
+    "pr:3079",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "issue:2035",
+    "issue:3342",
+    "issue:3384",
+    "pr:1707",
+    "issue:2395"
+   ],
+   "context_ids": [
+    "pr:3924",
+    "file:src/click/_compat.py",
+    "pr:3079",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "issue:2035",
+    "issue:3342",
+    "issue:3384",
+    "pr:1707",
+    "issue:2395",
+    "issue:1279",
+    "issue:2205",
+    "issue:2676",
+    "issue:2835",
+    "issue:2871",
+    "issue:3045",
+    "issue:3928",
+    "pr:3827",
+    "pr:3940",
+    "issue:3930",
+    "issue:3156",
+    "issue:2834",
+    "issue:3154",
+    "pr:3941",
+    "pr:3921"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12434,
+    "prompt_tokens": 12087,
+    "completion_tokens": 347,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.095,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly stated that the evidence does not contain the information, whereas the gold answer clearly identifies davidism as the author of the largest share of lines.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 335,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-owner-036",
+   "repo": "pallets/click",
+   "category": "owner",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which GitHub user wrote the largest share of the lines currently in `src/click/_winconsole.py` (as of commit 433aba86a6 on the default branch)?",
+   "gold_ids": [
+    "person:mitsuhiko",
+    "file:src/click/_winconsole.py"
+   ],
+   "gold_answer": "mitsuhiko (124 of 292 lines, 42%).",
+   "answer_markdown": "The provided evidence does not contain git blame or authorship information to determine which GitHub user wrote the largest share of the lines in `src/click/_winconsole.py`.",
+   "citations": [],
+   "retrieved_ids": [
+    "file:src/click/_winconsole.py",
+    "pr:3924",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:3079",
+    "pr:1707",
+    "issue:2035",
+    "pr:3165",
+    "issue:3384",
+    "issue:3342"
+   ],
+   "context_ids": [
+    "file:src/click/_winconsole.py",
+    "pr:3924",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:3079",
+    "pr:1707",
+    "issue:2035",
+    "pr:3165",
+    "issue:3384",
+    "issue:3342",
+    "pr:3880",
+    "pr:3851",
+    "pr:3817",
+    "pr:2855",
+    "pr:2658",
+    "pr:2270",
+    "pr:1856",
+    "pr:1772",
+    "pr:1555",
+    "pr:1532",
+    "pr:1490",
+    "pr:938",
+    "pr:3442",
+    "pr:2798",
+    "pr:2890"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 9771,
+    "prompt_tokens": 9347,
+    "completion_tokens": 424,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.759,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the provided evidence does not contain the necessary information, but the gold answer clearly identifies mitsuhiko as the author of the largest share of the lines in src/click/_winconsole.py.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 365,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-owner-037",
+   "repo": "pallets/click",
+   "category": "owner",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which GitHub user wrote the largest share of the lines currently in `src/click/__init__.py` (as of commit 433aba86a6 on the default branch)?",
+   "gold_ids": [
+    "person:davidism",
+    "file:src/click/__init__.py"
+   ],
+   "gold_answer": "davidism (82 of 92 lines, 89%).",
+   "answer_markdown": "The provided evidence does not contain information about which GitHub user wrote the largest share of the lines currently in `src/click/__init__.py` as of commit `433aba86a6`.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:3924",
+    "issue:2860",
+    "file:src/click/__init__.py",
+    "pr:2861",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "issue:2035",
+    "pr:3151",
+    "issue:3384",
+    "pr:3165"
+   ],
+   "context_ids": [
+    "pr:3924",
+    "issue:2860",
+    "file:src/click/__init__.py",
+    "pr:2861",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "issue:2035",
+    "pr:3151",
+    "issue:3384",
+    "pr:3165",
+    "issue:1279",
+    "issue:2205",
+    "issue:2676",
+    "issue:2835",
+    "issue:2871",
+    "issue:3045",
+    "issue:3928",
+    "pr:3827",
+    "pr:3940",
+    "issue:3930",
+    "issue:3156",
+    "issue:2834",
+    "issue:3154",
+    "pr:3012",
+    "pr:3929"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12048,
+    "prompt_tokens": 11988,
+    "completion_tokens": 60,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 3.006,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly states that the information is unavailable, whereas the gold answer provides the specific contributor (davidism) and the corresponding statistics.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 468,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-owner-038",
+   "repo": "pallets/click",
+   "category": "owner",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which GitHub user wrote the largest share of the lines currently in `src/click/_textwrap.py` (as of commit 433aba86a6 on the default branch)?",
+   "gold_ids": [
+    "person:kdeldycke",
+    "file:src/click/_textwrap.py"
+   ],
+   "gold_answer": "kdeldycke (70 of 102 lines, 69%).",
+   "answer_markdown": "The provided evidence does not contain information regarding the line-by-line authorship or the specific distribution of lines in `src/click/_textwrap.py`. While several pull requests are noted as touching this file (e.g., [[pr:3420]], [[pr:3902]], [[pr:3773]]), the evidence does not provide the necessary data to determine which user wrote the largest share of the lines.",
+   "citations": [
+    {
+     "id": "pr:3420",
+     "quote": ""
+    },
+    {
+     "id": "pr:3902",
+     "quote": ""
+    },
+    {
+     "id": "pr:3773",
+     "quote": ""
+    }
+   ],
+   "retrieved_ids": [
+    "file:src/click/_textwrap.py",
+    "pr:3924",
+    "file:click/_textwrap.py",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:3079",
+    "pr:1707",
+    "issue:2035",
+    "issue:3384",
+    "issue:3342"
+   ],
+   "context_ids": [
+    "file:src/click/_textwrap.py",
+    "pr:3924",
+    "file:click/_textwrap.py",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "pr:3079",
+    "pr:1707",
+    "issue:2035",
+    "issue:3384",
+    "issue:3342",
+    "pr:3902",
+    "pr:3773",
+    "pr:2270",
+    "pr:1856",
+    "pr:1555",
+    "pr:1532",
+    "pr:1490",
+    "pr:3442",
+    "pr:2798",
+    "pr:3617",
+    "pr:3420",
+    "pr:2962",
+    "issue:1279",
+    "issue:2205",
+    "issue:2676"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 10964,
+    "prompt_tokens": 9927,
+    "completion_tokens": 1037,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 6.239,
+   "cited_ids": [
+    "pr:3420",
+    "pr:3902",
+    "pr:3773"
+   ],
+   "cited_existing": {
+    "pr:3420": "pr:3420",
+    "pr:3902": "pr:3902",
+    "pr:3773": "pr:3773"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly states that the information cannot be determined. The gold answer provides the specific author (kdeldycke) and the line count distribution, which is the correct factual answer to the question.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1460,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "pr:3420",
+    "pr:3902",
+    "pr:3773"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 3,
+   "correct": false
+  },
+  {
+   "id": "click-owner-039",
+   "repo": "pallets/click",
+   "category": "owner",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which GitHub user wrote the largest share of the lines currently in `src/click/globals.py` (as of commit 433aba86a6 on the default branch)?",
+   "gold_ids": [
+    "person:mitsuhiko",
+    "file:src/click/globals.py"
+   ],
+   "gold_answer": "mitsuhiko (36 of 67 lines, 54%).",
+   "answer_markdown": "The provided evidence does not contain information regarding the authorship or line-by-line contribution history for `src/click/globals.py`. Therefore, it is not possible to determine which user wrote the largest share of lines in that file.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:3924",
+    "file:src/click/globals.py",
+    "issue:1018",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "issue:3342",
+    "issue:3384",
+    "pr:3079",
+    "pr:3165",
+    "pr:1225"
+   ],
+   "context_ids": [
+    "pr:3924",
+    "file:src/click/globals.py",
+    "issue:1018",
+    "issue:752",
+    "commit:433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "issue:3342",
+    "issue:3384",
+    "pr:3079",
+    "pr:3165",
+    "pr:1225",
+    "issue:1279",
+    "issue:2205",
+    "issue:2676",
+    "issue:2835",
+    "issue:2871",
+    "issue:3045",
+    "issue:3928",
+    "pr:3827",
+    "pr:3940",
+    "issue:3930",
+    "issue:3156",
+    "issue:2834",
+    "issue:3154",
+    "pr:3845",
+    "pr:2270"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 13270,
+    "prompt_tokens": 12610,
+    "completion_tokens": 660,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.741,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the information is not available, whereas the gold answer provides the specific author (mitsuhiko) and the corresponding statistics.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 487,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-release-040",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`.\"?",
+   "gold_ids": [
+    "release:8.5.1",
+    "pr:3805"
+   ],
+   "gold_answer": "8.5.1",
+   "answer_markdown": "The fix for `copy.deepcopy()` and `pickle` on a `Parameter`, `Option`, or `Command` was first included in release 8.5.1 [[release:8.5.1]].",
+   "citations": [
+    {
+     "id": "release:8.5.1",
+     "quote": "- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. #3805"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:3805",
+    "commit:4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+    "commit:f58ca3e81424a35626c8a475eb59ab95589008ce",
+    "release:8.2.2",
+    "release:8.3.1",
+    "pr:3165",
+    "release:8.5.1",
+    "release:8.4.1",
+    "release:8.1.6",
+    "commit:a17b544788256d59baae0352a90bdb9af2b8ed34"
+   ],
+   "context_ids": [
+    "pr:3805",
+    "commit:4295457ddc7b5ca9a733d59ca40d9651b02b9b1d",
+    "commit:f58ca3e81424a35626c8a475eb59ab95589008ce",
+    "release:8.2.2",
+    "release:8.3.1",
+    "pr:3165",
+    "release:8.5.1",
+    "release:8.4.1",
+    "release:8.1.6",
+    "commit:a17b544788256d59baae0352a90bdb9af2b8ed34",
+    "issue:2703",
+    "issue:2777",
+    "issue:2911",
+    "issue:2952",
+    "issue:2971",
+    "issue:2993",
+    "pr:2846",
+    "pr:2956",
+    "pr:2972",
+    "pr:2990",
+    "pr:2991",
+    "pr:3004",
+    "issue:3019",
+    "issue:3039",
+    "issue:3065"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 11637,
+    "prompt_tokens": 11403,
+    "completion_tokens": 234,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.161,
+   "cited_ids": [
+    "release:8.5.1"
+   ],
+   "cited_existing": {
+    "release:8.5.1": "release:8.5.1"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies version 8.5.1 as the release that included the fix for copy.deepcopy() and pickle on Parameter, Option, or Command, and it correctly cites the release notes.",
+   "judge_usage": {
+    "llm_calls": 4,
+    "tokens": 1687,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-release-041",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"progressbar settles on its final position when `update_min_steps` does not divide the total. Steps below that threshold are applied when the bar finishes, so `show_pos` renders `20/20` rather than the last multiple it reached.\"?",
+   "gold_ids": [
+    "release:8.5.0",
+    "issue:3571",
+    "pr:3769"
+   ],
+   "gold_answer": "8.5.0",
+   "answer_markdown": "The evidence provided does not contain information about released versions (e.g., version numbers or release tags) of the `pallets/click` repository. While multiple pull requests (e.g., [[pr:3658]], [[pr:3632]], [[pr:3665]], [[pr:3603]], [[pr:3657]], [[pr:3687]], [[pr:3686]], [[pr:3689]], [[pr:3598]], [[pr:3691]]) address the issue described in [[issue:3571]], none of the provided documents specify which released version first included the fix.",
+   "citations": [
+    {
+     "id": "issue:3571",
+     "quote": "`click.progressbar` doesn't show full completion when using `show_pos=True` combined with `update_min_steps`"
+    },
+    {
+     "id": "pr:3658",
+     "quote": "Fixes #3571."
+    },
+    {
+     "id": "pr:3632",
+     "quote": "fixes #3571"
+    },
+    {
+     "id": "pr:3665",
+     "quote": "Fix #3571"
+    },
+    {
+     "id": "pr:3603",
+     "quote": "# Fix progressbar final position when `update_min_steps` leaves a leftover interval (#3571)"
+    },
+    {
+     "id": "pr:3657",
+     "quote": "Closes #3571"
+    },
+    {
+     "id": "pr:3687",
+     "quote": "Fixes #3571."
+    },
+    {
+     "id": "pr:3686",
+     "quote": "Fixes #3571."
+    },
+    {
+     "id": "pr:3689",
+     "quote": "Fixes #3571."
+    },
+    {
+     "id": "pr:3598",
+     "quote": "Fixes #3571"
+    },
+    {
+     "id": "pr:3691",
+     "quote": "fixes #3571"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:3658",
+    "pr:3632",
+    "pr:3665",
+    "pr:3603",
+    "pr:3657",
+    "pr:3687",
+    "pr:3686",
+    "pr:3689",
+    "pr:3598",
+    "pr:3691"
+   ],
+   "context_ids": [
+    "pr:3658",
+    "pr:3632",
+    "pr:3665",
+    "pr:3603",
+    "pr:3657",
+    "pr:3687",
+    "pr:3686",
+    "pr:3689",
+    "pr:3598",
+    "pr:3691",
+    "issue:3571",
+    "file:src/click/_termui_impl.py",
+    "file:tests/test_termui.py",
+    "file:CHANGES.md",
+    "person:sridhar-3009",
+    "person:NoahStarkenburg",
+    "person:Mubashir78",
+    "person:phillza",
+    "person:uttam12331",
+    "person:AleksZyro",
+    "person:tianwater-QAQ",
+    "person:alexchen-sys",
+    "label:rejected AI"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 4898,
+    "prompt_tokens": 4220,
+    "completion_tokens": 678,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 12.919,
+   "cited_ids": [
+    "issue:3571",
+    "pr:3658",
+    "pr:3632",
+    "pr:3665",
+    "pr:3603",
+    "pr:3657",
+    "pr:3687",
+    "pr:3686",
+    "pr:3689",
+    "pr:3598",
+    "pr:3691"
+   ],
+   "cited_existing": {
+    "issue:3571": "issue:3571",
+    "pr:3658": "pr:3658",
+    "pr:3632": "pr:3632",
+    "pr:3665": "pr:3665",
+    "pr:3603": "pr:3603",
+    "pr:3657": "pr:3657",
+    "pr:3687": "pr:3687",
+    "pr:3686": "pr:3686",
+    "pr:3689": "pr:3689",
+    "pr:3598": "pr:3598",
+    "pr:3691": "pr:3691"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.3333333333333333,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.3333333333333333,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that version 8.5.0 first included the change addressing the progressbar settlement issue.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 4807,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 11,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-release-042",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Mark additional built-in strings with `gettext()` to extend translation coverage.\"?",
+   "gold_ids": [
+    "release:8.4.0",
+    "pr:2902"
+   ],
+   "gold_answer": "8.4.0",
+   "answer_markdown": "The change \"Mark additional built-in strings with `gettext()` to extend translation coverage.\" was first included in released version `8.4.0` [[pr:3393], [release:8.4.0]].",
+   "citations": [
+    {
+     "id": "pr:3393",
+     "quote": "Add missing changelog entry for https://github.com/pallets/click/pull/2902"
+    },
+    {
+     "id": "release:8.4.0",
+     "quote": "This is the Click 8.4.0 feature release."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:2902",
+    "issue:303",
+    "pr:2864",
+    "issue:2320",
+    "issue:2706",
+    "release:8.4.0",
+    "pr:2890",
+    "pr:1829",
+    "pr:3165",
+    "pr:3407"
+   ],
+   "context_ids": [
+    "pr:2902",
+    "issue:303",
+    "pr:2864",
+    "issue:2320",
+    "issue:2706",
+    "release:8.4.0",
+    "pr:2890",
+    "pr:1829",
+    "pr:3165",
+    "pr:3407",
+    "pr:3393",
+    "pr:3430",
+    "issue:2306",
+    "issue:1542",
+    "issue:2012",
+    "issue:2412",
+    "issue:2468",
+    "issue:2497",
+    "issue:2745",
+    "issue:2761",
+    "issue:2779",
+    "issue:2790",
+    "issue:2809",
+    "issue:2827",
+    "issue:2865"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 15989,
+    "prompt_tokens": 15831,
+    "completion_tokens": 158,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.722,
+   "cited_ids": [
+    "pr:3393",
+    "release:8.4.0"
+   ],
+   "cited_existing": {
+    "pr:3393": "pr:3393",
+    "release:8.4.0": "release:8.4.0"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that version 8.4.0 included the change for localising more strings (PR 2902, added in release 8.4.0 via PR 3393).",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2243,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-release-043",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Fix reconciliation of `default`, `flag_value` and `type` parameters for flag options, as well as parsing and normalization of environment variables.\"?",
+   "gold_ids": [
+    "release:8.2.2",
+    "issue:2952",
+    "pr:2956"
+   ],
+   "gold_answer": "8.2.2",
+   "answer_markdown": "The change \"Fix reconciliation of `default`, `flag_value` and `type` parameters for flag options, as well as parsing and normalization of environment variables.\" was first included in the released version `8.2.2` [[release:8.2.2], [pr:2956]].",
+   "citations": [
+    {
+     "id": "release:8.2.2",
+     "quote": "-   Fix reconciliation of `default`, `flag_value` and `type` parameters for\n    flag options, as well as parsing and normalization of environment variables.\n    #2952  #2956"
+    },
+    {
+     "id": "pr:2956",
+     "quote": "- Fix reconciliation of `default`, `flag_value` and `type` parameters for flag options."
+    }
+   ],
+   "retrieved_ids": [
+    "commit:565f36d5bc4a15d304337b749e113fb4477b1843",
+    "pr:2956",
+    "release:8.2.2",
+    "commit:9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+    "pr:3030",
+    "release:8.3.0",
+    "issue:2012",
+    "issue:2894",
+    "issue:3121",
+    "issue:2610"
+   ],
+   "context_ids": [
+    "commit:565f36d5bc4a15d304337b749e113fb4477b1843",
+    "pr:2956",
+    "release:8.2.2",
+    "commit:9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+    "pr:3030",
+    "release:8.3.0",
+    "issue:2012",
+    "issue:2894",
+    "issue:3121",
+    "issue:2610",
+    "issue:2746",
+    "issue:2952",
+    "pr:2788",
+    "pr:2930",
+    "pr:2988",
+    "issue:3846",
+    "pr:3849",
+    "pr:3371",
+    "issue:3025",
+    "issue:3024",
+    "issue:2514",
+    "issue:3285",
+    "issue:1992",
+    "issue:2703",
+    "issue:2777"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 14344,
+    "prompt_tokens": 14139,
+    "completion_tokens": 205,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.25,
+   "cited_ids": [
+    "release:8.2.2",
+    "pr:2956"
+   ],
+   "cited_existing": {
+    "release:8.2.2": "release:8.2.2",
+    "pr:2956": "pr:2956"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.6666666666666666,
+   "retrieval_recall": 0.6666666666666666,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that the change was first included in version 8.2.2, supported by the release notes and PR history.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2660,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-release-044",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Add `Choice.get_invalid_choice_message` method for customizing the invalid choice message.\"?",
+   "gold_ids": [
+    "release:8.2.0",
+    "issue:2621",
+    "pr:2622"
+   ],
+   "gold_answer": "8.2.0",
+   "answer_markdown": "The change \"Add `Choice.get_invalid_choice_message` method for customizing the invalid choice message\" was first included in version **8.2.0** of the repository [[release:8.2.0], [pr:2622]].",
+   "citations": [
+    {
+     "id": "release:8.2.0",
+     "quote": "This is the Click 8.2.0 feature release."
+    },
+    {
+     "id": "pr:2622",
+     "quote": "feat: new method for choice fail"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:2622",
+    "issue:2621",
+    "issue:1411",
+    "issue:223",
+    "issue:605",
+    "pr:1410",
+    "release:8.2.0",
+    "issue:568",
+    "commit:7214afe96f5b74d220590f56b6cc1e95285b94f3",
+    "issue:1251"
+   ],
+   "context_ids": [
+    "pr:2622",
+    "issue:2621",
+    "issue:1411",
+    "issue:223",
+    "issue:605",
+    "pr:1410",
+    "release:8.2.0",
+    "issue:568",
+    "commit:7214afe96f5b74d220590f56b6cc1e95285b94f3",
+    "issue:1251",
+    "issue:2789",
+    "pr:3826",
+    "pr:1280",
+    "issue:2911",
+    "pr:2210",
+    "pr:2796",
+    "pr:2272",
+    "issue:2867",
+    "issue:591",
+    "pr:2051",
+    "pr:1981",
+    "issue:2067",
+    "issue:2205",
+    "issue:2263",
+    "issue:2322"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12905,
+    "prompt_tokens": 12350,
+    "completion_tokens": 555,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.893,
+   "cited_ids": [
+    "release:8.2.0",
+    "pr:2622"
+   ],
+   "cited_existing": {
+    "release:8.2.0": "release:8.2.0",
+    "pr:2622": "pr:2622"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.6666666666666666,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies version 8.2.0 as the release that included the requested change. The evidence provided in the PR (pr:2622) confirms the implementation of the 'get_invalid_choice_message' method, and the release notes (release:8.2.0) confirm this was part of the 8.2.0 feature release.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 2579,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-release-045",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Fix issue with regex flags in shell completion.\"?",
+   "gold_ids": [
+    "release:8.1.7",
+    "pr:2581"
+   ],
+   "gold_answer": "8.1.7",
+   "answer_markdown": "The provided evidence does not mention a change regarding \"Fix issue with regex flags in shell completion,\" so it cannot determine which released version first included it.",
+   "citations": [],
+   "retrieved_ids": [
+    "release:8.2.1",
+    "pr:3460",
+    "release:8.2.2",
+    "release:8.4.1",
+    "pr:3334",
+    "pr:3237",
+    "release:8.3.2",
+    "pr:3863",
+    "issue:1717",
+    "issue:780"
+   ],
+   "context_ids": [
+    "release:8.2.1",
+    "pr:3460",
+    "release:8.2.2",
+    "release:8.4.1",
+    "pr:3334",
+    "pr:3237",
+    "release:8.3.2",
+    "pr:3863",
+    "issue:1717",
+    "issue:780",
+    "issue:2682",
+    "issue:2787",
+    "issue:2894",
+    "issue:2897",
+    "issue:2906",
+    "pr:3455",
+    "pr:3463",
+    "issue:2703",
+    "issue:2777",
+    "issue:2911",
+    "issue:2952",
+    "issue:2971",
+    "issue:2993",
+    "pr:2846",
+    "pr:2956"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 13971,
+    "prompt_tokens": 13470,
+    "completion_tokens": 501,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 5.409,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims the information is missing, whereas the provided gold evidence (specifically pr:2581 and the release notes for 8.1.7) confirms that version 8.1.7 included the fix for the regex flag issue.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 561,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-release-046",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Rely on PEP 538 and PEP 540 to handle selecting UTF-8 encoding instead of ASCII. Click's locale encoding detection is removed.\"?",
+   "gold_ids": [
+    "release:8.1.0",
+    "issue:2198"
+   ],
+   "gold_answer": "8.1.0",
+   "answer_markdown": "The change to rely on PEP 538 and PEP 540 for UTF-8 encoding and the removal of Click's locale encoding detection (specifically the `_unicodefun` module) was first included in version **8.1.0**.",
+   "citations": [
+    {
+     "id": "issue:2198",
+     "quote": "Python 3.7+ picks UTF-8 instead of ASCII for misconfigured systems. Since we are dropping Python 3.6, we can drop the check."
+    },
+    {
+     "id": "pr:2199",
+     "quote": "remove utf-8 detection"
+    },
+    {
+     "id": "issue:2232",
+     "quote": "The recently released `8.1.0` seem to have removed `_unicodefun`... This causes dependees that expect `_unicodefun` to be there to break."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:880",
+    "issue:448",
+    "issue:1212",
+    "issue:924",
+    "issue:542",
+    "issue:2198",
+    "issue:688",
+    "pr:2487",
+    "issue:3481",
+    "commit:4b893c5a257125b78ad8287eddd4e3979ed1777f"
+   ],
+   "context_ids": [
+    "pr:880",
+    "issue:448",
+    "issue:1212",
+    "issue:924",
+    "issue:542",
+    "issue:2198",
+    "issue:688",
+    "pr:2487",
+    "issue:3481",
+    "commit:4b893c5a257125b78ad8287eddd4e3979ed1777f",
+    "pr:1334",
+    "pr:1302",
+    "pr:1361",
+    "pr:2578",
+    "pr:2199",
+    "issue:2232",
+    "issue:796",
+    "issue:2395",
+    "pr:2553",
+    "pr:3482",
+    "pr:3505",
+    "pr:3676",
+    "pr:3695",
+    "pr:3513",
+    "pr:3898"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 12194,
+    "prompt_tokens": 10976,
+    "completion_tokens": 1218,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 5.692,
+   "cited_ids": [
+    "issue:2198",
+    "pr:2199",
+    "issue:2232"
+   ],
+   "cited_existing": {
+    "issue:2198": "issue:2198",
+    "pr:2199": "pr:2199",
+    "issue:2232": "issue:2232"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies version 8.1.0 as the release where the specified change was introduced, which is supported by the provided evidence.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1681,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-release-047",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Empty `default` value is not shown for `multiple=True`.\"?",
+   "gold_ids": [
+    "release:8.0.2",
+    "issue:1969"
+   ],
+   "gold_answer": "8.0.2",
+   "answer_markdown": "The change \"Empty `default` value is not shown for `multiple=True`\" was addressed in pull request [[pr:1970]], which references commit [[commit:8967b81b69958c4607a72769c38dbda80d6d7606]]. This change was implemented to fix issue [[issue:1969]].",
+   "citations": [
+    {
+     "id": "pr:1970",
+     "quote": "This PR solves the problem with printing empty default values in `--help` output when `@click.option` has `multiple=True` set."
+    },
+    {
+     "id": "commit:8967b81b69958c4607a72769c38dbda80d6d7606",
+     "quote": "don't show empty multiple=True default"
+    },
+    {
+     "id": "issue:1969",
+     "quote": "Empty default value in --help output for option with multiple=True"
+    }
+   ],
+   "retrieved_ids": [
+    "commit:8967b81b69958c4607a72769c38dbda80d6d7606",
+    "issue:2001",
+    "pr:3742",
+    "issue:913",
+    "issue:1891",
+    "issue:117",
+    "issue:1969",
+    "pr:2247",
+    "issue:2500",
+    "pr:3280"
+   ],
+   "context_ids": [
+    "commit:8967b81b69958c4607a72769c38dbda80d6d7606",
+    "issue:2001",
+    "pr:3742",
+    "issue:913",
+    "issue:1891",
+    "issue:117",
+    "issue:1969",
+    "pr:2247",
+    "issue:2500",
+    "pr:3280",
+    "pr:1970",
+    "pr:2004",
+    "issue:1246",
+    "issue:1649",
+    "pr:2364",
+    "issue:1886",
+    "pr:192",
+    "issue:190",
+    "issue:159",
+    "issue:2246",
+    "pr:2248",
+    "pr:2550",
+    "pr:2724",
+    "pr:2501",
+    "issue:2789"
+   ],
+   "usage": {
+    "llm_calls": 4,
+    "tokens": 13256,
+    "prompt_tokens": 12881,
+    "completion_tokens": 375,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 12.966,
+   "cited_ids": [
+    "pr:1970",
+    "commit:8967b81b69958c4607a72769c38dbda80d6d7606",
+    "issue:1969"
+   ],
+   "cited_existing": {
+    "pr:1970": "pr:1970",
+    "commit:8967b81b69958c4607a72769c38dbda80d6d7606": "commit:8967b81b69958c4607a72769c38dbda80d6d7606",
+    "issue:1969": "issue:1969"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies the issue and related pull request/commit addressing the change, and aligns with the gold answer's release version context.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1590,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-release-049",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"`ParameterSource` is an `enum.Enum` subclass.\"?",
+   "gold_ids": [
+    "release:8.0.0",
+    "issue:1530"
+   ],
+   "gold_answer": "8.0.0",
+   "answer_markdown": "The evidence provided does not mention which released version first included the change where `ParameterSource` is an `enum.Enum` subclass.",
+   "citations": [],
+   "retrieved_ids": [
+    "commit:3852f410d6227bed2872768aa316d96a769382bb",
+    "pr:1535",
+    "issue:1530",
+    "pr:3248",
+    "commit:861e04788aae85b54320e5124eb99ccf97049898",
+    "issue:605",
+    "pr:2210",
+    "issue:3015",
+    "issue:2012",
+    "release:8.4.1"
+   ],
+   "context_ids": [
+    "commit:3852f410d6227bed2872768aa316d96a769382bb",
+    "pr:1535",
+    "issue:1530",
+    "pr:3248",
+    "commit:861e04788aae85b54320e5124eb99ccf97049898",
+    "issue:605",
+    "pr:2210",
+    "issue:3015",
+    "issue:2012",
+    "release:8.4.1",
+    "pr:1659",
+    "issue:2879",
+    "pr:3259",
+    "issue:2789",
+    "issue:2911",
+    "pr:2796",
+    "pr:2272",
+    "issue:2867",
+    "issue:591",
+    "pr:2180",
+    "pr:3471",
+    "pr:3275",
+    "pr:3017",
+    "pr:3283",
+    "issue:3024"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 11336,
+    "prompt_tokens": 11292,
+    "completion_tokens": 44,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.077,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the evidence does not mention the released version, whereas the gold evidence and answer clearly point to version 8.0.0.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 611,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-release-050",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Allow styled output in Jupyter on Windows.\"?",
+   "gold_ids": [
+    "release:8.0.0",
+    "issue:1271"
+   ],
+   "gold_answer": "8.0.0",
+   "answer_markdown": "The evidence provided does not state which released version first included the change \"Allow styled output in Jupyter on Windows.\" It only includes the pull request [pr:1793] and commit [commit:43d1bcf2011cd6b8a8004550ab9d86f7a51c61f1] implementing the change.",
+   "citations": [],
+   "retrieved_ids": [
+    "commit:43d1bcf2011cd6b8a8004550ab9d86f7a51c61f1",
+    "pr:1793",
+    "issue:1271",
+    "pr:1186",
+    "commit:0805f60cfc7a48b9a951733a81639e7fda430152",
+    "pr:918",
+    "issue:183",
+    "commit:06d030811da54f0c336a59c85818fe26313e1dda",
+    "release:8.2.2",
+    "release:8.3.0"
+   ],
+   "context_ids": [
+    "commit:43d1bcf2011cd6b8a8004550ab9d86f7a51c61f1",
+    "pr:1793",
+    "issue:1271",
+    "pr:1186",
+    "commit:0805f60cfc7a48b9a951733a81639e7fda430152",
+    "pr:918",
+    "issue:183",
+    "commit:06d030811da54f0c336a59c85818fe26313e1dda",
+    "release:8.2.2",
+    "release:8.3.0",
+    "issue:1185",
+    "pr:2657",
+    "issue:1244",
+    "issue:2703",
+    "issue:2777",
+    "issue:2911",
+    "issue:2952",
+    "issue:2971",
+    "issue:2993",
+    "pr:2846",
+    "pr:2956",
+    "pr:2972",
+    "pr:2990",
+    "pr:2991",
+    "pr:3004"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 10311,
+    "prompt_tokens": 10211,
+    "completion_tokens": 100,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.377,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The user's answer incorrectly states that the evidence does not state the released version, whereas the gold answer is 8.0.0 based on the release evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 917,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-release-051",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Operations that strip ANSI controls will strip the cursor hide/show sequences.\"?",
+   "gold_ids": [
+    "release:7.1",
+    "issue:1216"
+   ],
+   "gold_answer": "7.1",
+   "answer_markdown": "The evidence does not mention which released version first included the change where operations that strip ANSI controls strip the cursor hide/show sequences, only that commit [commit:e12c25a1f9cacf5ddfd34a6ce729019df6a25186] introduced the change \"strip_ansi handles cursor hide/show sequences\" [commit:e12c25a1f9cacf5ddfd34a6ce729019df6a25186].",
+   "citations": [
+    {
+     "id": "commit:e12c25a1f9cacf5ddfd34a6ce729019df6a25186",
+     "quote": "strip_ansi handles cursor hide/show sequences"
+    }
+   ],
+   "retrieved_ids": [
+    "commit:e12c25a1f9cacf5ddfd34a6ce729019df6a25186",
+    "issue:1216",
+    "issue:3572",
+    "pr:3625",
+    "issue:1713",
+    "pr:1297",
+    "pr:3634",
+    "pr:3681",
+    "pr:3573",
+    "issue:3887"
+   ],
+   "context_ids": [
+    "commit:e12c25a1f9cacf5ddfd34a6ce729019df6a25186",
+    "issue:1216",
+    "issue:3572",
+    "pr:3625",
+    "issue:1713",
+    "pr:1297",
+    "pr:3634",
+    "pr:3681",
+    "pr:3573",
+    "issue:3887",
+    "pr:1299",
+    "pr:1724",
+    "pr:2969",
+    "pr:3653",
+    "pr:3584",
+    "pr:3580",
+    "pr:3575",
+    "pr:3590",
+    "pr:3661",
+    "pr:3646",
+    "issue:1498",
+    "pr:1723",
+    "pr:3420",
+    "pr:3697",
+    "pr:3898"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 10530,
+    "prompt_tokens": 10325,
+    "completion_tokens": 205,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.022,
+   "cited_ids": [
+    "commit:e12c25a1f9cacf5ddfd34a6ce729019df6a25186"
+   ],
+   "cited_existing": {
+    "commit:e12c25a1f9cacf5ddfd34a6ce729019df6a25186": "commit:e12c25a1f9cacf5ddfd34a6ce729019df6a25186"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the evidence does not mention which released version first included the change, but the gold evidence (release:7.1) and the question point to version 7.1.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 944,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "commit:e12c25a1f9cacf5ddfd34a6ce729019df6a25186"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 1,
+   "correct": false
+  },
+  {
+   "id": "click-release-052",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Decoding bytes option values falls back to UTF-8 in more cases.\"?",
+   "gold_ids": [
+    "release:7.1",
+    "pr:1468"
+   ],
+   "gold_answer": "7.1",
+   "answer_markdown": "The change \"Decoding bytes option values falls back to UTF-8 in more cases\" was first included in version 7.1 [[release:7.1]]. This change was implemented via pull request #1468 [[pr:1468]], which ensured that Click always falls back to trying UTF-8 for decoding command line arguments, even when the filesystem and `sys.argv` encodings are the same [[commit:f6710e540602de40e556f32f7e80f44719906304]].",
+   "citations": [
+    {
+     "id": "release:7.1",
+     "quote": "7.1"
+    },
+    {
+     "id": "pr:1468",
+     "quote": "fix: always use parameter UTF-8 fallback\nEven when the filesystem encoding and sys.argv encoding are the same we\nshould still fall back to trying UTF-8 for decoding command line\narguments."
+    },
+    {
+     "id": "commit:f6710e540602de40e556f32f7e80f44719906304",
+     "quote": "fix: always use parameter UTF-8 fallback\n\nEven when the filesystem encoding and sys.argv encoding are the same we\nshould still fall back to trying UTF-8 for decoding command line\narguments."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:542",
+    "pr:1468",
+    "commit:f6710e540602de40e556f32f7e80f44719906304",
+    "pr:696",
+    "issue:882",
+    "commit:58cd5e0e26d29e1e9835342bd158adec766c28bf",
+    "issue:448",
+    "issue:524",
+    "issue:848",
+    "issue:3481"
+   ],
+   "context_ids": [
+    "issue:542",
+    "pr:1468",
+    "commit:f6710e540602de40e556f32f7e80f44719906304",
+    "pr:696",
+    "issue:882",
+    "commit:58cd5e0e26d29e1e9835342bd158adec766c28bf",
+    "issue:448",
+    "issue:524",
+    "issue:848",
+    "issue:3481",
+    "pr:2578",
+    "pr:1298",
+    "issue:371",
+    "pr:868",
+    "pr:1834",
+    "pr:3482",
+    "pr:3505",
+    "pr:3676",
+    "pr:3695",
+    "pr:3513",
+    "pr:3898",
+    "issue:3156",
+    "commit:08f8211b068ca23f026495bcc06123012ab2ffff",
+    "release:7.1",
+    "commit:cf31c154b76ce61c301fc6e8f6efc79610291dc3"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 9234,
+    "prompt_tokens": 8768,
+    "completion_tokens": 466,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.582,
+   "cited_ids": [
+    "release:7.1",
+    "pr:1468",
+    "commit:f6710e540602de40e556f32f7e80f44719906304"
+   ],
+   "cited_existing": {
+    "release:7.1": "release:7.1",
+    "pr:1468": "pr:1468",
+    "commit:f6710e540602de40e556f32f7e80f44719906304": "commit:f6710e540602de40e556f32f7e80f44719906304"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies version 7.1 as the release containing the change and correctly links it to PR #1468. The inclusion of an extra citation (the commit hash) does not invalidate the correctness of the answer.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1316,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-release-053",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Add documentation for `ignore_unknown_options`.\"?",
+   "gold_ids": [
+    "release:7.0",
+    "pr:684"
+   ],
+   "gold_answer": "7.0",
+   "answer_markdown": "The provided evidence does not contain information about which released version first included the change \"Add documentation for `ignore_unknown_options`.\" While the commit `789ba880b1bf234d0ee0927b2ce8e715420170d8` mentions this change, the provided release notes do not reference it.",
+   "citations": [
+    {
+     "id": "commit:789ba880b1bf234d0ee0927b2ce8e715420170d8",
+     "quote": "Add additional documentation for `ignore_unknown_options`."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:3756",
+    "release:8.5.0",
+    "release:8.3.0",
+    "release:8.2.0",
+    "commit:789ba880b1bf234d0ee0927b2ce8e715420170d8",
+    "release:8.5.1",
+    "commit:81efdc9da4c43d7474170c5bd7c74e910496faac",
+    "issue:2028",
+    "issue:568",
+    "pr:500"
+   ],
+   "context_ids": [
+    "issue:3756",
+    "release:8.5.0",
+    "release:8.3.0",
+    "release:8.2.0",
+    "commit:789ba880b1bf234d0ee0927b2ce8e715420170d8",
+    "release:8.5.1",
+    "commit:81efdc9da4c43d7474170c5bd7c74e910496faac",
+    "issue:2028",
+    "issue:568",
+    "pr:500",
+    "pr:3701",
+    "issue:2672",
+    "issue:2819",
+    "issue:2869",
+    "issue:2877",
+    "issue:2983",
+    "issue:2986",
+    "issue:3099",
+    "issue:3416",
+    "issue:3481",
+    "issue:3501",
+    "issue:3571",
+    "issue:3572",
+    "issue:3700",
+    "issue:3731"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 12299,
+    "prompt_tokens": 11015,
+    "completion_tokens": 1284,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 6.911,
+   "cited_ids": [
+    "commit:789ba880b1bf234d0ee0927b2ce8e715420170d8"
+   ],
+   "cited_existing": {
+    "commit:789ba880b1bf234d0ee0927b2ce8e715420170d8": "commit:789ba880b1bf234d0ee0927b2ce8e715420170d8"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the provided evidence does not contain information about the released version, whereas the gold evidence indicates that release 7.0 included the change from PR 684.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 712,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "commit:789ba880b1bf234d0ee0927b2ce8e715420170d8"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 1,
+   "correct": false
+  },
+  {
+   "id": "click-release-054",
+   "repo": "pallets/click",
+   "category": "release",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, which released version first included this change: \"Force stdout/stderr writable. This works around issues with badly patched standard streams like those from Jupyter.\"?",
+   "gold_ids": [
+    "release:7.0",
+    "pr:918"
+   ],
+   "gold_answer": "7.0",
+   "answer_markdown": "The provided evidence does not contain information about which released version first included the change to force stdout/stderr to be writable to interoperate with Jupyter notebooks.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:918",
+    "pr:951",
+    "pr:830",
+    "issue:1193",
+    "issue:708",
+    "issue:1761",
+    "issue:1495",
+    "pr:2019",
+    "issue:371",
+    "issue:2647"
+   ],
+   "context_ids": [
+    "pr:918",
+    "pr:951",
+    "pr:830",
+    "issue:1193",
+    "issue:708",
+    "issue:1761",
+    "issue:1495",
+    "pr:2019",
+    "issue:371",
+    "issue:2647",
+    "issue:654",
+    "issue:824",
+    "pr:868",
+    "pr:3235",
+    "pr:459",
+    "pr:3139",
+    "issue:825",
+    "pr:819",
+    "pr:1194",
+    "pr:2240",
+    "issue:2136",
+    "issue:1808",
+    "pr:1496",
+    "issue:2018",
+    "issue:665"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 11951,
+    "prompt_tokens": 11211,
+    "completion_tokens": 740,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 5.49,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the provided evidence does not contain the information, whereas the gold evidence explicitly links the change to release 7.0 and PR 918.",
+   "judge_usage": {
+    "llm_calls": 5,
+    "tokens": 848,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "click-revert-026",
+   "repo": "pallets/click",
+   "category": "revert",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, was the change \"Deprecate a parameter name that is not a Python identifier\" reverted? If it was, which commit reverted it and what reason was given?",
+   "gold_ids": [
+    "commit:d036881798e34289a49b18a5c550c7cf687e5a7a",
+    "commit:e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc"
+   ],
+   "gold_answer": "Yes. Commit d036881798 \"Revert \"Deprecate a parameter name that is not a Python identifier\"\" reverted commit e2bddbc801.",
+   "answer_markdown": "Yes, the change was reverted [[commit:d036881798e34289a49b18a5c550c7cf687e5a7a]]. It was reverted by commit `d036881798e34289a49b18a5c550c7cf687e5a7a`, because it was pushed by mistake to the `stable` branch instead of `main` while juggling between branches [[pr:3866]].",
+   "citations": [
+    {
+     "id": "commit:d036881798e34289a49b18a5c550c7cf687e5a7a",
+     "quote": "Revert \"Deprecate a parameter name that is not a Python identifier\""
+    },
+    {
+     "id": "pr:3866",
+     "quote": "Of course, I fucked-up the same way I fucked-up 2 months ago with https://github.com/pallets/click/pull/3701 , when juggling between main and stable branches made me push to stable. 😫 So: - I pushed by mistake https://github.com/pallets/click/commit/e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc - I reverted my mistake on stable with https://github.com/pallets/click/commit/d036881798e34289a49b18a5c550c7cf687e5a7a"
+    }
+   ],
+   "retrieved_ids": [
+    "commit:d036881798e34289a49b18a5c550c7cf687e5a7a",
+    "pr:3866",
+    "pr:3827",
+    "commit:e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+    "issue:1323",
+    "commit:06b2a678741131fd577ce170e23e5ca0aeba0309",
+    "issue:2768",
+    "issue:1736",
+    "pr:3165",
+    "pr:3877"
+   ],
+   "context_ids": [
+    "commit:d036881798e34289a49b18a5c550c7cf687e5a7a",
+    "pr:3866",
+    "pr:3827",
+    "commit:e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+    "issue:1323",
+    "commit:06b2a678741131fd577ce170e23e5ca0aeba0309",
+    "issue:2768",
+    "issue:1736",
+    "pr:3165",
+    "pr:3877",
+    "pr:3876",
+    "pr:3701",
+    "issue:2483",
+    "pr:3808",
+    "pr:3924",
+    "pr:3940",
+    "issue:3154",
+    "pr:3821",
+    "pr:1489",
+    "pr:1534",
+    "issue:740",
+    "issue:738",
+    "issue:473",
+    "issue:1269",
+    "issue:1522"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12338,
+    "prompt_tokens": 11925,
+    "completion_tokens": 413,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.08,
+   "cited_ids": [
+    "commit:d036881798e34289a49b18a5c550c7cf687e5a7a",
+    "pr:3866"
+   ],
+   "cited_existing": {
+    "commit:d036881798e34289a49b18a5c550c7cf687e5a7a": "commit:d036881798e34289a49b18a5c550c7cf687e5a7a",
+    "pr:3866": "pr:3866"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that the change was reverted by the specified commit and gives the correct reason found in the PR description.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1391,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-revert-027",
+   "repo": "pallets/click",
+   "category": "revert",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, was the change \"Deprecate `isolated_filesystem` and document its limits\" reverted? If it was, which commit reverted it and what reason was given?",
+   "gold_ids": [
+    "commit:8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+    "commit:fbdd434028fe07ecf35084c945b43b938dfd639f"
+   ],
+   "gold_answer": "Yes. Commit 8ee83ddbf5 \"Revert \"Deprecate `isolated_filesystem` and document its limits\"\" reverted commit fbdd434028.",
+   "answer_markdown": "Yes, the change to deprecate `isolated_filesystem` was reverted [[commit:8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e]]. The revert was done because the original commit was mistakenly pushed directly to the `stable` branch instead of a personal fork [[pr:3701]].",
+   "citations": [
+    {
+     "id": "commit:8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+     "quote": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+    },
+    {
+     "id": "pr:3701",
+     "quote": "Ouch. I fucked up. This PR has been pushed to `stable` and not my own fork... 😖 Let me fix it..."
+    }
+   ],
+   "retrieved_ids": [
+    "commit:8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+    "pr:3701",
+    "commit:cfa01eeb7894a408af70b29d28c0b24f8680f9fb",
+    "commit:c2ed41490baa08002714ab79afa4a41f2d67c02c",
+    "commit:fbdd434028fe07ecf35084c945b43b938dfd639f",
+    "issue:3700",
+    "pr:3704",
+    "issue:3501",
+    "pr:1715",
+    "issue:1323"
+   ],
+   "context_ids": [
+    "commit:8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+    "pr:3701",
+    "commit:cfa01eeb7894a408af70b29d28c0b24f8680f9fb",
+    "commit:c2ed41490baa08002714ab79afa4a41f2d67c02c",
+    "commit:fbdd434028fe07ecf35084c945b43b938dfd639f",
+    "issue:3700",
+    "pr:3704",
+    "issue:3501",
+    "pr:1715",
+    "issue:1323",
+    "pr:3851",
+    "pr:3866",
+    "issue:3756",
+    "issue:3123",
+    "pr:3695",
+    "pr:3715",
+    "issue:2899",
+    "pr:3676",
+    "pr:3530",
+    "pr:3520",
+    "pr:3511",
+    "issue:395",
+    "pr:1770",
+    "pr:1489",
+    "pr:1534"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 8971,
+    "prompt_tokens": 8741,
+    "completion_tokens": 230,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.916,
+   "cited_ids": [
+    "commit:8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+    "pr:3701"
+   ],
+   "cited_existing": {
+    "commit:8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e": "commit:8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+    "pr:3701": "pr:3701"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that the change was reverted via commit 8ee83ddbf5 and gives the correct reason that it was mistakenly pushed directly to the stable branch.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1312,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-revert-028",
+   "repo": "pallets/click",
+   "category": "revert",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, was the change \"Use `default=True` as a sentinel for non-boolean flags\" reverted? If it was, which commit reverted it and what reason was given?",
+   "gold_ids": [
+    "commit:bb7be1f6a91f3fd1267d1a6d68771273d593f9c7",
+    "commit:6c4a77ba24854dab793a8ff72110a0a24c403c9f"
+   ],
+   "gold_answer": "Yes. Commit bb7be1f6a9 \"Revert \"Use `default=True` as a sentinel for non-boolean flags\"\" reverted commit 6c4a77ba24.",
+   "answer_markdown": "Yes, the change \"Use `default=True` as a sentinel for non-boolean flags\" was reverted [[commit:bb7be1f6a91f3fd1267d1a6d68771273d593f9c7]]. It was reverted because it shouldn't have been pushed to the `stable` branch and needed to be part of another pull request [[pr:3239]].",
+   "citations": [
+    {
+     "id": "commit:bb7be1f6a91f3fd1267d1a6d68771273d593f9c7",
+     "quote": "Revert \"Use `default=True` as a sentinel for non-boolean flags\""
+    },
+    {
+     "id": "pr:3239",
+     "quote": "Ah sorry I fuck-up jungling with all these PRs to rebase. This commit https://github.com/pallets/click/commit/6c4a77ba24854dab793a8ff72110a0a24c403c9f shouldn't have been pushed to stable. It should have been part of this PR. I'll revert the changes."
+    }
+   ],
+   "retrieved_ids": [
+    "commit:bb7be1f6a91f3fd1267d1a6d68771273d593f9c7",
+    "commit:6c4a77ba24854dab793a8ff72110a0a24c403c9f",
+    "issue:3403",
+    "issue:3111",
+    "release:8.3.3",
+    "issue:2897",
+    "pr:1998",
+    "pr:3224",
+    "pr:3030",
+    "pr:3239"
+   ],
+   "context_ids": [
+    "commit:bb7be1f6a91f3fd1267d1a6d68771273d593f9c7",
+    "commit:6c4a77ba24854dab793a8ff72110a0a24c403c9f",
+    "issue:3403",
+    "issue:3111",
+    "release:8.3.3",
+    "issue:2897",
+    "pr:1998",
+    "pr:3224",
+    "pr:3030",
+    "pr:3239",
+    "pr:3404",
+    "pr:3477",
+    "pr:3475",
+    "pr:3567",
+    "pr:3484",
+    "issue:2351",
+    "issue:3024",
+    "pr:3049",
+    "pr:3308",
+    "issue:3336",
+    "issue:1026",
+    "issue:2836",
+    "issue:2865",
+    "issue:2879",
+    "issue:3189"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 14197,
+    "prompt_tokens": 13884,
+    "completion_tokens": 313,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.793,
+   "cited_ids": [
+    "commit:bb7be1f6a91f3fd1267d1a6d68771273d593f9c7",
+    "pr:3239"
+   ],
+   "cited_existing": {
+    "commit:bb7be1f6a91f3fd1267d1a6d68771273d593f9c7": "commit:bb7be1f6a91f3fd1267d1a6d68771273d593f9c7",
+    "pr:3239": "pr:3239"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that the change was reverted, cites the correct commit ID, and provides the appropriate context from PR 3239 regarding it being accidentally pushed to stable.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1336,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-revert-029",
+   "repo": "pallets/click",
+   "category": "revert",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, was the change \"Use shlex.quote for quoting shell arguments\" reverted? If it was, which commit reverted it and what reason was given?",
+   "gold_ids": [
+    "commit:0d1b8eab4d44047b52746639d7836cc849626e59",
+    "commit:e798f64ffde20c549e2e0df5834e4194c74adb0a"
+   ],
+   "gold_answer": "Yes. Commit 0d1b8eab4d \"Revert \"Use shlex.quote for quoting shell arguments\"\" reverted commit e798f64ffd. Reason recorded: This caused issues if the editor command (etc.) had options like\n\"less -FRSX\" because they would then get quoted as a single word.",
+   "answer_markdown": "Yes, the change \"Use shlex.quote for quoting shell arguments\" was reverted [[commit:0d1b8eab4d44047b52746639d7836cc849626e59]]. It was reverted by commit `0d1b8eab4d44047b52746639d7836cc849626e59` (via pull request #1543) [[commit:0d1b8eab4d44047b52746639d7836cc849626e59], [commit:25a3cb272e0afacb5458fffb20c430a863154827], [pr:1543]]. The reason given was that it caused issues on Windows and with commands containing options like `less -FRSX`, which would get incorrectly quoted as a single word [[commit:0d1b8eab4d44047b52746639d7836cc849626e59], [pr:1543]].",
+   "citations": [
+    {
+     "id": "commit:0d1b8eab4d44047b52746639d7836cc849626e59",
+     "quote": "Revert \"Use shlex.quote for quoting shell arguments\"\n\nThis reverts commit e798f64ffde20c549e2e0df5834e4194c74adb0a.\n\nThis caused issues if the editor command (etc.) had options like\n\"less -FRSX\" because they would then get quoted as a single word."
+    },
+    {
+     "id": "commit:25a3cb272e0afacb5458fffb20c430a863154827",
+     "quote": "Merge pull request #1543 from pallets/revert-shlex-quote\n\nRevert \"Use shlex.quote for quoting shell arguments\""
+    },
+    {
+     "id": "pr:1543",
+     "quote": "This caused issues if the pager/editor command had options like `less -FRSX`, they would then get quoted as a single word rather than `less` then `-FRSX`."
+    }
+   ],
+   "retrieved_ids": [
+    "commit:0d1b8eab4d44047b52746639d7836cc849626e59",
+    "commit:25a3cb272e0afacb5458fffb20c430a863154827",
+    "pr:1543",
+    "commit:e798f64ffde20c549e2e0df5834e4194c74adb0a",
+    "pr:1470",
+    "issue:1760",
+    "pr:3736",
+    "issue:1499",
+    "pr:1477",
+    "commit:37d897069f58f7f2a016c14b0620c6d387430b4b"
+   ],
+   "context_ids": [
+    "commit:0d1b8eab4d44047b52746639d7836cc849626e59",
+    "commit:25a3cb272e0afacb5458fffb20c430a863154827",
+    "pr:1543",
+    "commit:e798f64ffde20c549e2e0df5834e4194c74adb0a",
+    "pr:1470",
+    "issue:1760",
+    "pr:3736",
+    "issue:1499",
+    "pr:1477",
+    "commit:37d897069f58f7f2a016c14b0620c6d387430b4b",
+    "issue:1476",
+    "issue:1514",
+    "issue:1501",
+    "issue:1026",
+    "issue:1520",
+    "pr:3880",
+    "pr:3637",
+    "pr:2120",
+    "issue:2793",
+    "issue:2876",
+    "pr:2078",
+    "pr:2873",
+    "pr:3245",
+    "issue:2868",
+    "release:7.1.2"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12320,
+    "prompt_tokens": 11711,
+    "completion_tokens": 609,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.06,
+   "cited_ids": [
+    "commit:0d1b8eab4d44047b52746639d7836cc849626e59",
+    "commit:25a3cb272e0afacb5458fffb20c430a863154827",
+    "pr:1543"
+   ],
+   "cited_existing": {
+    "commit:0d1b8eab4d44047b52746639d7836cc849626e59": "commit:0d1b8eab4d44047b52746639d7836cc849626e59",
+    "commit:25a3cb272e0afacb5458fffb20c430a863154827": "commit:25a3cb272e0afacb5458fffb20c430a863154827",
+    "pr:1543": "pr:1543"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that the change was reverted, names the correct reverting commit, and provides the correct reason for the reversion, supported by the citations.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1405,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-revert-030",
+   "repo": "pallets/click",
+   "category": "revert",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, was the change \"use source command to activate virtualenv\" reverted? If it was, which commit reverted it and what reason was given?",
+   "gold_ids": [
+    "commit:5eca206e71cf31eb9befe510ecf262be7a450328",
+    "commit:4470adc1d32de7b0b537c37d4e571df2d8473112"
+   ],
+   "gold_answer": "Yes. Commit 5eca206e71 \"Revert \"use source command to activate virtualenv\"\" reverted commit 4470adc1d3.",
+   "answer_markdown": "Yes, the change \"use source command to activate virtualenv\" was reverted [[commit:5eca206e71cf31eb9befe510ecf262be7a450328]]. The reason given was that not all shells support \"source\", and the POSIX-compliant way to source files is \".\" (as `source` does not work in environments like cronjobs or upstart files) [[pr:398]].",
+   "citations": [
+    {
+     "id": "commit:5eca206e71cf31eb9befe510ecf262be7a450328",
+     "quote": "Revert \"use source command to activate virtualenv\"\n\nThis reverts commit 4470adc1d32de7b0b537c37d4e571df2d8473112."
+    },
+    {
+     "id": "pr:398",
+     "quote": "Reason: not all shells support \"source\". The posix way to source files is \".\"."
+    }
+   ],
+   "retrieved_ids": [
+    "commit:5eca206e71cf31eb9befe510ecf262be7a450328",
+    "pr:398",
+    "commit:4470adc1d32de7b0b537c37d4e571df2d8473112",
+    "commit:d91e035a318fc5d593109feb1b299f719d9c5639",
+    "issue:296",
+    "pr:3007",
+    "issue:597",
+    "pr:3239",
+    "issue:2316",
+    "commit:c653ec820093ed1dda41aae8d35bff7834b0344a"
+   ],
+   "context_ids": [
+    "commit:5eca206e71cf31eb9befe510ecf262be7a450328",
+    "pr:398",
+    "commit:4470adc1d32de7b0b537c37d4e571df2d8473112",
+    "commit:d91e035a318fc5d593109feb1b299f719d9c5639",
+    "issue:296",
+    "pr:3007",
+    "issue:597",
+    "pr:3239",
+    "issue:2316",
+    "commit:c653ec820093ed1dda41aae8d35bff7834b0344a",
+    "pr:3006",
+    "issue:503",
+    "issue:614",
+    "issue:3111",
+    "issue:3121",
+    "pr:3030",
+    "pr:3225",
+    "pr:3333",
+    "issue:3403",
+    "pr:2712",
+    "pr:3051",
+    "pr:3308",
+    "pr:3255",
+    "issue:1322",
+    "issue:1929"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 10391,
+    "prompt_tokens": 10115,
+    "completion_tokens": 276,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.255,
+   "cited_ids": [
+    "commit:5eca206e71cf31eb9befe510ecf262be7a450328",
+    "pr:398"
+   ],
+   "cited_existing": {
+    "commit:5eca206e71cf31eb9befe510ecf262be7a450328": "commit:5eca206e71cf31eb9befe510ecf262be7a450328",
+    "pr:398": "pr:398"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that the change was reverted, specifies the reverting commit, and provides the correct reason for the revert.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 957,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-000",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/testing.py` was changed by a merged pull request that resolved the issue \"`testing.CliRunner.invoke` cannot pass `color` for Context instantiation\". Why was `src/click/testing.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:3896",
+    "issue:2110"
+   ],
+   "gold_answer": "PR #3896 \"Add `context_settings` parameter to `CliRunner.invoke`\" resolved issue #2110 \"`testing.CliRunner.invoke` cannot pass `color` for Context instantiation\".",
+   "answer_markdown": "The file `src/click/testing.py` was affected because `CliRunner.invoke()` and `click.Context` both shared a `color` parameter, preventing custom `color` values from being passed through extra arguments to a command's `main()` instantiation [[issue:2110]]. To solve this collision and allow passing context-specific settings, pull request #3896 added a `context_settings` parameter to `CliRunner.invoke()` [[pr:3896]].",
+   "citations": [
+    {
+     "id": "issue:2110",
+     "quote": "`click.testing.CliRunner.invoke` and `click.Context` signatures shares a common `color` parameter. So when the former call the later via `click.BaseCommand.main`, that command's `main()` cannot get a `color` parameter in its `**extra` (because it has been consumed by `click.testing.CliRunner.invoke`)."
+    },
+    {
+     "id": "pr:3896",
+     "quote": "This PR adds a `context_settings` parameter to `CliRunner.invoke()`, allowing tests to pass context-specific settings to the command's `Context`... `CliRunner.invoke()` passes its extra keyword arguments to the `Context` of the command, except `color`: its own `color` parameter takes that name. `context_settings` solves this collision."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2110",
+    "pr:3676",
+    "issue:3449",
+    "pr:2799",
+    "commit:bc3dd4796f6db8a0fe6ee03872ecebbc0d06a576",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:267",
+    "pr:2273",
+    "pr:3896",
+    "pr:2902"
+   ],
+   "context_ids": [
+    "issue:2110",
+    "pr:3676",
+    "issue:3449",
+    "pr:2799",
+    "commit:bc3dd4796f6db8a0fe6ee03872ecebbc0d06a576",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:267",
+    "pr:2273",
+    "pr:3896",
+    "pr:2902",
+    "pr:2024",
+    "issue:2606",
+    "pr:3505",
+    "pr:3508",
+    "pr:3672",
+    "pr:3673",
+    "pr:3674",
+    "issue:3481",
+    "issue:3501",
+    "issue:2819",
+    "pr:3641",
+    "pr:3637",
+    "pr:3671",
+    "pr:1572",
+    "pr:3405"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 11932,
+    "prompt_tokens": 11600,
+    "completion_tokens": 332,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 7.191,
+   "cited_ids": [
+    "issue:2110",
+    "pr:3896"
+   ],
+   "cited_existing": {
+    "issue:2110": "issue:2110",
+    "pr:3896": "pr:3896"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly explains why src/click/testing.py was changed and what PR #3896 and issue #2110 accomplished, accurately citing both sources.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2246,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-001",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/types.py` was changed by a merged pull request that resolved the issue \"[Python forward compat] click.types.Path.covert: BytesWarning: Comparison between bytes and string\". Why was `src/click/types.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:3642",
+    "issue:2877"
+   ],
+   "gold_answer": "PR #3642 \"Do not trigger a `BytesWarning` under `python -bb`\" resolved issue #2877 \"[Python forward compat] click.types.Path.covert: BytesWarning: Comparison between bytes and string\".",
+   "answer_markdown": "The file `src/click/types.py` was changed to fix a `BytesWarning` that occurs when running Python with the `-bb` flag and using `Path(allow_dash=True).convert()` [[issue:2877, pr:3187]]. Specifically, the original code compared `rv` against `(b\"-\", \"-\")`, which mixed bytes and string comparisons and raised a `BytesWarning` under strict settings [[issue:2877, pr:3187, pr:3322]]. The pull request solved this by removing the dead `b\"-\"` comparison or ensuring consistent type comparisons, avoiding the `BytesWarning` [[pr:3187, pr:3249]].",
+   "citations": [
+    {
+     "id": "issue:2877",
+     "quote": "[Python forward compat] click.types.Path.covert: BytesWarning: Comparison between bytes and string"
+    },
+    {
+     "id": "pr:3187",
+     "quote": "Fix BytesWarning in Path.convert when comparing dash values\nFixes a BytesWarning that occurs when running Python with the -bb flag and using Path(allow_dash=True).convert(). The original code compared rv in (b'-', '-') which mixes bytes and string comparisons. This causes BytesWarning when Python is run with -bb. The fix checks the type of the value first and compares with the appropriate type. Closes #2877"
+    },
+    {
+     "id": "pr:3249",
+     "quote": "Fixes #2877. Remove dead b\"-\" from the dash check in Path.convert since the value is always str | PathLike[str], never bytes. Running with python -bb -Werror no longer raises BytesWarning."
+    },
+    {
+     "id": "pr:3322",
+     "quote": "When allow_dash=True and rv is bytes, the check `rv in (b\"-\", \"-\")` raises BytesWarning under `-bb` mode because Python compares bytes against str."
+    },
+    {
+     "id": "issue:2877, pr:3187",
+     "quote": ""
+    },
+    {
+     "id": "issue:2877, pr:3187, pr:3322",
+     "quote": ""
+    },
+    {
+     "id": "pr:3187, pr:3249",
+     "quote": ""
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2877",
+    "pr:3187",
+    "pr:3249",
+    "pr:3642",
+    "issue:2395",
+    "issue:3822",
+    "pr:3654",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:405",
+    "pr:1707"
+   ],
+   "context_ids": [
+    "issue:2877",
+    "pr:3187",
+    "pr:3249",
+    "pr:3642",
+    "issue:2395",
+    "issue:3822",
+    "pr:3654",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:405",
+    "pr:1707",
+    "pr:3332",
+    "pr:3322",
+    "pr:3324",
+    "issue:2789",
+    "pr:3697",
+    "pr:2553",
+    "pr:2487",
+    "pr:3407",
+    "pr:3858",
+    "pr:3834",
+    "pr:3835",
+    "pr:3823",
+    "pr:3828",
+    "pr:2094",
+    "pr:1148"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 10147,
+    "prompt_tokens": 9660,
+    "completion_tokens": 487,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.284,
+   "cited_ids": [
+    "issue:2877",
+    "pr:3187",
+    "pr:3249",
+    "pr:3322",
+    "issue:2877, pr:3187",
+    "issue:2877, pr:3187, pr:3322",
+    "pr:3187, pr:3249"
+   ],
+   "cited_existing": {
+    "issue:2877": "issue:2877",
+    "pr:3187": "pr:3187",
+    "pr:3249": "pr:3249",
+    "pr:3322": "pr:3322",
+    "issue:2877, pr:3187": null,
+    "issue:2877, pr:3187, pr:3322": null,
+    "pr:3187, pr:3249": null
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies why the file was changed (to fix a BytesWarning when running Python with the -bb flag) and cites the issue and related PRs accurately.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2390,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [
+    "issue:2877, pr:3187",
+    "issue:2877, pr:3187, pr:3322",
+    "pr:3187, pr:3249"
+   ],
+   "n_citations": 7,
+   "n_bad_citations": 3,
+   "correct": true
+  },
+  {
+   "id": "click-why-002",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"\"default\" behaviour in Click 8.3.x changes with enable/disable boolean flag pair\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:3404",
+    "issue:3403"
+   ],
+   "gold_answer": "PR #3404 \"Dual-option value arbitration: `first` vs. `last` vs. `most explicit` policy\" resolved issue #3403 \"\"default\" behaviour in Click 8.3.x changes with enable/disable boolean flag pair\".",
+   "answer_markdown": "The file `src/click/core.py` [file:src/click/core.py] was changed by pull request #3239 [pr:3239] (which addressed issue #3111 [issue:3111], titled \"\"default\" behaviour in Click 8.3.x changes with enable/disable boolean flag pair\") to reconcile how the `default` parameter behaves with flag values—specifically balancing whether `default=True` means passing `True` to the function or activating the flag by default [pr:3239]. Additionally, related issues like negative flag behaviors and default handling were addressed in part through these changes [issue:3111, pr:3239].",
+   "citations": [
+    {
+     "id": "file:src/click/core.py",
+     "quote": "src/click/core.py"
+    },
+    {
+     "id": "issue:3111",
+     "quote": "\"default\" behaviour in Click 8.3.x changes with enable/disable boolean flag pair"
+    },
+    {
+     "id": "pr:3239",
+     "quote": "Reconcile default value passing and default activation"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:3111",
+    "issue:3403",
+    "pr:1998",
+    "pr:2912",
+    "file:src/click/core.py",
+    "pr:3165",
+    "issue:3121",
+    "pr:3924",
+    "issue:2897",
+    "pr:2956"
+   ],
+   "context_ids": [
+    "issue:3111",
+    "issue:3403",
+    "pr:1998",
+    "pr:2912",
+    "file:src/click/core.py",
+    "pr:3165",
+    "issue:3121",
+    "pr:3924",
+    "issue:2897",
+    "pr:2956",
+    "issue:2351",
+    "issue:3024",
+    "pr:3049",
+    "pr:3239",
+    "pr:3308",
+    "pr:3404",
+    "issue:3336",
+    "pr:3477",
+    "pr:3475",
+    "pr:3567",
+    "pr:3484",
+    "issue:1971",
+    "issue:2894",
+    "pr:2829",
+    "pr:2930"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 14075,
+    "prompt_tokens": 13782,
+    "completion_tokens": 293,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.186,
+   "cited_ids": [
+    "file:src/click/core.py",
+    "issue:3111",
+    "pr:3239"
+   ],
+   "cited_existing": {
+    "file:src/click/core.py": "file:src/click/core.py",
+    "issue:3111": "issue:3111",
+    "pr:3239": "pr:3239"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer cites PR #3239 and issue #3111, but the correct PR that resolved issue #3403 is PR #3404 as stated in the gold answer.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2635,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "issue:3111",
+    "pr:3239"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 2,
+   "correct": false
+  },
+  {
+   "id": "click-why-003",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"Modifying `default_map` in callback behaves differently between click 7.1.2 and 8.0.0\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:3364",
+    "issue:2745"
+   ],
+   "gold_answer": "PR #3364 \"Split string values from `default_map` for multi-value parameters\" resolved issue #2745 \"Modifying `default_map` in callback behaves differently between click 7.1.2 and 8.0.0\".",
+   "answer_markdown": "The file `src/click/core.py` was changed by pull request #3624, which resolved the issue \"Modifying `default_map` in callback behaves differently between click 7.1.2 and 8.0.0\" (issue #2745) [[pr:3624], [pr:3364]]. Specifically, when a value comes from `default_map`, plain strings for multi-value parameters were incorrectly split or failed for `multiple` options because the split condition only checked `self.nargs != 1` [[pr:3624]]. The pull request changed `Parameter._collect_default_value` to mirror `value_from_envvar` by splitting strings when `nargs != 1 or multiple`, and batching into groups of `nargs` when both apply [[pr:3624]].",
+   "citations": [
+    {
+     "id": "pr:3624",
+     "quote": "When a value comes from default_map, a plain string is split into separate values for multi-value parameters so that it behaves like the same string coming from an environment variable. This was added in #3364 (for #2745)..."
+    },
+    {
+     "id": "pr:3364",
+     "quote": "Split string values from `default_map` for multi-value parameters"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2745",
+    "issue:2472",
+    "commit:f0c4e4f0d22691c5bb35e1b3bf180d2c4e08f2e1",
+    "issue:2860",
+    "issue:2035",
+    "pr:3165",
+    "issue:988",
+    "pr:3529",
+    "file:src/click/core.py",
+    "issue:2017"
+   ],
+   "context_ids": [
+    "issue:2745",
+    "issue:2472",
+    "commit:f0c4e4f0d22691c5bb35e1b3bf180d2c4e08f2e1",
+    "issue:2860",
+    "issue:2035",
+    "pr:3165",
+    "issue:988",
+    "pr:3529",
+    "file:src/click/core.py",
+    "issue:2017",
+    "pr:3364",
+    "pr:3624",
+    "pr:1492",
+    "pr:3012",
+    "pr:2861",
+    "issue:2085",
+    "pr:2076",
+    "issue:2836",
+    "pr:2837",
+    "pr:3262",
+    "pr:3328",
+    "pr:2685",
+    "pr:2668",
+    "pr:3290",
+    "pr:3666"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12957,
+    "prompt_tokens": 12630,
+    "completion_tokens": 327,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.116,
+   "cited_ids": [
+    "pr:3624",
+    "pr:3364"
+   ],
+   "cited_existing": {
+    "pr:3624": "pr:3624",
+    "pr:3364": "pr:3364"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies the pull request and the reason why src/click/core.py was changed, accurately referencing PR #3364 and the handling of default_map for multi-value parameters.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2204,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-004",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"Sentinel available in context during option callbacks\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:3137",
+    "issue:3136"
+   ],
+   "gold_answer": "PR #3137 \"Provide altered context to callbacks to hide `UNSET` values as `None`\" resolved issue #3136 \"Sentinel available in context during option callbacks\".",
+   "answer_markdown": "The file `src/click/core.py` was changed by pull request `pr:3137` to resolve the issue \"Sentinel available in context during option callbacks\" (`issue:3136`). Specifically, this pull request provided an altered context to parameter callbacks in order to hide `Sentinel.UNSET` values and treat them as `None` [[issue:3136], [pr:3137]].",
+   "citations": [
+    {
+     "id": "issue:3136",
+     "quote": "Sentinel available in context during option callbacks"
+    },
+    {
+     "id": "pr:3137",
+     "quote": "Provide altered context to callbacks to hide `UNSET` values as `None`"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:3136",
+    "issue:3065",
+    "release:8.3.1",
+    "issue:2860",
+    "commit:f0c4e4f0d22691c5bb35e1b3bf180d2c4e08f2e1",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "commit:bc3dd4796f6db8a0fe6ee03872ecebbc0d06a576",
+    "issue:2644",
+    "pr:3552",
+    "pr:3165"
+   ],
+   "context_ids": [
+    "issue:3136",
+    "issue:3065",
+    "release:8.3.1",
+    "issue:2860",
+    "commit:f0c4e4f0d22691c5bb35e1b3bf180d2c4e08f2e1",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "commit:bc3dd4796f6db8a0fe6ee03872ecebbc0d06a576",
+    "issue:2644",
+    "pr:3552",
+    "pr:3165",
+    "issue:3071",
+    "pr:3079",
+    "pr:3137",
+    "pr:3109",
+    "issue:3066",
+    "issue:3069",
+    "pr:3030",
+    "pr:3068",
+    "pr:3073",
+    "issue:3019",
+    "issue:3039",
+    "pr:3021",
+    "pr:3055",
+    "pr:3090",
+    "pr:3012"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12996,
+    "prompt_tokens": 12809,
+    "completion_tokens": 187,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.402,
+   "cited_ids": [
+    "issue:3136",
+    "pr:3137"
+   ],
+   "cited_existing": {
+    "issue:3136": "issue:3136",
+    "pr:3137": "pr:3137"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #3137 resolved issue #3136 by providing an altered context to hide UNSET values as None in option callbacks.",
+   "judge_usage": {
+    "llm_calls": 2,
+    "tokens": 2035,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-005",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/shell_completion.py` was changed by a merged pull request that resolved the issue \"Incorrect handling of quoted & escaped parameters for Fish completions\". Why was `src/click/shell_completion.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:3013",
+    "issue:2995"
+   ],
+   "gold_answer": "PR #3013 \"Fix completions for quoted/escaped parameters in Fish\" resolved issue #2995 \"Incorrect handling of quoted & escaped parameters for Fish completions\".",
+   "answer_markdown": "The file `src/click/shell_completion.py` was changed by pull request #3013 to fix completions for the Fish shell when parameters have spaces or are enclosed in quotes [[pr:3013], [release:8.3.0]]. The issue occurred because parameters in quotes, partially quoted, or with escaped characters failed to match; `COMP_WORDS` was parsed and unescaped/quoted, whereas `COMP_CWORD` was not [[issue:2995]]. The pull request fixed completions for quoted and escaped parameters in Fish [[pr:3013]].",
+   "citations": [
+    {
+     "id": "pr:3013",
+     "quote": "Fix completions for Fish shell when the value being completed has spaces or is enclosed in quotes"
+    },
+    {
+     "id": "release:8.3.0",
+     "quote": "Fix handling of quoted and escaped parameters in Fish autocompletion. #2995 #3013"
+    },
+    {
+     "id": "issue:2995",
+     "quote": "Completions for parameters in quotes, partially quoted or with escaped characters (e.g. whitespace) don't work properly for Fish shell."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2995",
+    "pr:3126",
+    "pr:3013",
+    "pr:3546",
+    "commit:9d8ad23f8d9f80464c6566db449611c9e9d7571a",
+    "pr:1709",
+    "commit:0f645cc8204c76cd1d1344ee64ca646e01efc0b9",
+    "issue:1708",
+    "commit:701b313160be12752e49b3f7cea32402c0969a69",
+    "pr:3789"
+   ],
+   "context_ids": [
+    "issue:2995",
+    "pr:3126",
+    "pr:3013",
+    "pr:3546",
+    "commit:9d8ad23f8d9f80464c6566db449611c9e9d7571a",
+    "pr:1709",
+    "commit:0f645cc8204c76cd1d1344ee64ca646e01efc0b9",
+    "issue:1708",
+    "commit:701b313160be12752e49b3f7cea32402c0969a69",
+    "pr:3789",
+    "issue:3043",
+    "pr:3393",
+    "issue:3502",
+    "pr:2712",
+    "pr:2685",
+    "pr:3504",
+    "issue:3040",
+    "issue:3135",
+    "pr:1723",
+    "pr:1866",
+    "issue:2853",
+    "release:8.3.0",
+    "commit:b7e5fd4cc7de70280eccd39f2bb956df617e5519",
+    "commit:c3535905c77a29afc84861b29d3ad366ce5451bd",
+    "commit:2fdde68324c386bd967b00ce422daa357432f7cd"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 9770,
+    "prompt_tokens": 9475,
+    "completion_tokens": 295,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 3.618,
+   "cited_ids": [
+    "pr:3013",
+    "release:8.3.0",
+    "issue:2995"
+   ],
+   "cited_existing": {
+    "pr:3013": "pr:3013",
+    "release:8.3.0": "release:8.3.0",
+    "issue:2995": "issue:2995"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies why the file was changed and what the pull request did, supported by the given evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2489,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-006",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/types.py` was changed by a merged pull request that resolved the issue \"Python Enum support for click.Choice\". Why was `src/click/types.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2796",
+    "issue:605"
+   ],
+   "gold_answer": "PR #2796 \"Expand `Choice` token normalization + make generic\" resolved issue #605 \"Python Enum support for click.Choice\".",
+   "answer_markdown": "The file `src/click/types.py` was changed by pull request #2796 (which resolved issue #605, \"Python Enum support for click.Choice\") to expand token normalization and add support for Python Enums [[issue:605], [pr:2796]]. Specifically, the pull request expanded token normalization to cover normalization output to the user and made `Choice` generic [[pr:2796]].",
+   "citations": [
+    {
+     "id": "issue:605",
+     "quote": "Python Enum support for click.Choice"
+    },
+    {
+     "id": "pr:2796",
+     "quote": "Expand `Choice` token normalization + make generic"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:605",
+    "pr:2210",
+    "issue:2867",
+    "issue:2970",
+    "file:src/click/types.py",
+    "pr:3165",
+    "pr:3283",
+    "issue:3822",
+    "issue:2959",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308"
+   ],
+   "context_ids": [
+    "issue:605",
+    "pr:2210",
+    "issue:2867",
+    "issue:2970",
+    "file:src/click/types.py",
+    "pr:3165",
+    "pr:3283",
+    "issue:3822",
+    "issue:2959",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "issue:2789",
+    "issue:2911",
+    "pr:2796",
+    "pr:2272",
+    "issue:591",
+    "pr:2180",
+    "pr:3920",
+    "pr:2864",
+    "pr:3695",
+    "pr:3563",
+    "pr:3737",
+    "pr:3876",
+    "pr:3858",
+    "pr:3873",
+    "pr:3872"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12064,
+    "prompt_tokens": 11882,
+    "completion_tokens": 182,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.223,
+   "cited_ids": [
+    "issue:605",
+    "pr:2796"
+   ],
+   "cited_existing": {
+    "issue:605": "issue:605",
+    "pr:2796": "pr:2796"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer accurately explains that src/click/types.py was changed by PR #2796 to resolve issue #605 regarding Python Enum support for click.Choice and expanding token normalization, directly supported by the citations.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2219,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-007",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"Issue UserWarning when overriding Parameter name\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2397",
+    "issue:2396"
+   ],
+   "gold_answer": "PR #2397 \"Give a UserWarning when Parameter is overriden by name\" resolved issue #2396 \"Issue UserWarning when overriding Parameter name\".",
+   "answer_markdown": "The file `src/click/core.py` was changed to add a `UserWarning` when two parameters on one command have a name conflict (overriding a parameter name) [[issue:2396], [pr:2397]]. The pull request implemented this check by adding it to `Command.get_params` so it runs once upon command execution [[pr:2397]].",
+   "citations": [
+    {
+     "id": "issue:2396",
+     "quote": "Issue UserWarning when overriding Parameter name"
+    },
+    {
+     "id": "pr:2397",
+     "quote": "This adds a UserWarning when two parameters on one command have a name conflict."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2860",
+    "commit:1b4915931c1b32ad1bcd043132a0831d71be3aa4",
+    "pr:3827",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "commit:d251cb0abc9b0dbda2402d4d831c18718cfb51bf",
+    "issue:2396",
+    "pr:3165",
+    "file:src/click/core.py",
+    "pr:2397",
+    "commit:9da166957f5848b641231d485467f6140bca2bc0"
+   ],
+   "context_ids": [
+    "issue:2860",
+    "commit:1b4915931c1b32ad1bcd043132a0831d71be3aa4",
+    "pr:3827",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "commit:d251cb0abc9b0dbda2402d4d831c18718cfb51bf",
+    "issue:2396",
+    "pr:3165",
+    "file:src/click/core.py",
+    "pr:2397",
+    "commit:9da166957f5848b641231d485467f6140bca2bc0",
+    "pr:3012",
+    "pr:2861",
+    "pr:1915",
+    "issue:2483",
+    "pr:3808",
+    "pr:3866",
+    "pr:3924",
+    "pr:3940",
+    "issue:3154",
+    "pr:3821",
+    "pr:2094",
+    "pr:2219",
+    "issue:1465",
+    "issue:2836",
+    "pr:2837"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 9869,
+    "prompt_tokens": 9447,
+    "completion_tokens": 422,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.367,
+   "cited_ids": [
+    "issue:2396",
+    "pr:2397"
+   ],
+   "cited_existing": {
+    "issue:2396": "issue:2396",
+    "pr:2397": "pr:2397"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies why src/click/core.py was changed and what the pull request did, supported by the provided PR and issue evidence.",
+   "judge_usage": {
+    "llm_calls": 2,
+    "tokens": 1599,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-008",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/testing.py` was changed by a merged pull request that resolved the issue \"Setting color=True in runner.invoke on windows strips ansi codes\". Why was `src/click/testing.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2729",
+    "issue:2705"
+   ],
+   "gold_answer": "PR #2729 \"fix color handling in test runner\" resolved issue #2705 \"Setting color=True in runner.invoke on windows strips ansi codes\".",
+   "answer_markdown": "The file `src/click/testing.py` was changed by pull request `pr:2729` (which resolved issue `issue:2705`) because when using `CliRunner.invoke()`, the isolation function was not mocking `_compat.should_strip_ansi` in addition to `utils.should_strip_ansi`, which caused ANSI codes to be stripped on Windows machines where the `_compat` version is called [[pr:2729]]. The pull request mocked `_compat.should_strip_ansi` in the test runner isolation and stopped skipping `test_testing.py::test_with_color` on Windows to prevent regressions [[pr:2729]].",
+   "citations": [
+    {
+     "id": "pr:2729",
+     "quote": "When using CliRunner.invoke(), the isolation function was not mocking _compat.should_strip_ansi in addition to the utils.should_strip_ansi. The _compat version is only called when on Windows machines which is why it was missed. Also changed the test_testing.py::test_with_color to no longer skip when on windows. This will ensure that future changes to the testing.py modules will not cause a regression back to previous behavior."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2705",
+    "issue:3572",
+    "pr:2729",
+    "pr:2731",
+    "release:8.1.8",
+    "pr:3580",
+    "issue:2791",
+    "issue:2110",
+    "pr:2273",
+    "issue:2606"
+   ],
+   "context_ids": [
+    "issue:2705",
+    "issue:3572",
+    "pr:2729",
+    "pr:2731",
+    "release:8.1.8",
+    "pr:3580",
+    "issue:2791",
+    "issue:2110",
+    "pr:2273",
+    "issue:2606",
+    "pr:2607",
+    "pr:2969",
+    "pr:3653",
+    "pr:3584",
+    "pr:3575",
+    "pr:3573",
+    "pr:3634",
+    "pr:3625",
+    "pr:3590",
+    "pr:3661",
+    "pr:3646",
+    "issue:2732",
+    "pr:2733",
+    "issue:2793",
+    "issue:1476"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 11325,
+    "prompt_tokens": 11035,
+    "completion_tokens": 290,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.143,
+   "cited_ids": [
+    "pr:2729"
+   ],
+   "cited_existing": {
+    "pr:2729": "pr:2729"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly explains why `src/click/testing.py` was changed and what pull request 2729 did, matching the gold evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1307,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-009",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/decorators.py` was changed by a merged pull request that resolved the issue \"Parameter decorator factories shouldn't pop `cls` from `attrs`\". Why was `src/click/decorators.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2312",
+    "issue:2294"
+   ],
+   "gold_answer": "PR #2312 \"Add `cls` to signature of `@argument` and `@option`\" resolved issue #2294 \"Parameter decorator factories shouldn't pop `cls` from `attrs`\".",
+   "answer_markdown": "The file `src/click/decorators.py` was changed by pull request #2312, which resolved the issue \"Parameter decorator factories shouldn't pop `cls` from `attrs`\" [pr:2312]. \n\n### Why it was changed\nPopping `cls` from `attrs` introduced a side effect where `attrs` was modified in-place during the first use of a parameter decorator, preventing the decorator from being reused [issue:2294]. \n\n### What the pull request did\nThe pull request added the `cls` argument directly to the signature of `@argument` and `@option`, which fixed the bug in `@argument` and made copying `attrs` in `@option` unnecessary [pr:2312].",
+   "citations": [
+    {
+     "id": "pr:2312",
+     "quote": "This PR adds the `cls` argument to the signature of `@argument` and `@option`. This:\n- fixes a bug in `@argument`, see #2294\n- make copying `attrs` in `@option` unnecessary."
+    },
+    {
+     "id": "issue:2294",
+     "quote": "Popping `cls` introduces a side-effect that prevents the reuse of the returned decorator."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2294",
+    "commit:55b27155db458ada65a35b9a590956ff256a5df7",
+    "pr:2559",
+    "issue:1959",
+    "commit:f6a681adc13d5961073c00e57044e3855c3b76bd",
+    "commit:3ecc05de7190b80ab0dcb9b0acf6168e2c83e066",
+    "issue:926",
+    "file:src/click/decorators.py",
+    "pr:1896",
+    "pr:2233"
+   ],
+   "context_ids": [
+    "issue:2294",
+    "commit:55b27155db458ada65a35b9a590956ff256a5df7",
+    "pr:2559",
+    "issue:1959",
+    "commit:f6a681adc13d5961073c00e57044e3855c3b76bd",
+    "commit:3ecc05de7190b80ab0dcb9b0acf6168e2c83e066",
+    "issue:926",
+    "file:src/click/decorators.py",
+    "pr:1896",
+    "pr:2233",
+    "issue:2131",
+    "pr:2203",
+    "pr:2312",
+    "issue:2558",
+    "pr:2562",
+    "pr:1965",
+    "pr:2202",
+    "pr:1602",
+    "pr:994",
+    "pr:3920",
+    "pr:2864",
+    "pr:3910",
+    "pr:3905",
+    "pr:3056",
+    "pr:2840"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 10646,
+    "prompt_tokens": 10341,
+    "completion_tokens": 305,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.736,
+   "cited_ids": [
+    "pr:2312",
+    "issue:2294"
+   ],
+   "cited_existing": {
+    "pr:2312": "pr:2312",
+    "issue:2294": "issue:2294"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer accurately explains why the file was changed and what the pull request did, correctly citing both the pull request and the issue.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2443,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-010",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"Unable to properly inherit and hint Group due to use of Dict for parameters\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2265",
+    "issue:2264"
+   ],
+   "gold_answer": "PR #2265 \"Use t.Mapping not t.Dict for parameters\" resolved issue #2264 \"Unable to properly inherit and hint Group due to use of Dict for parameters\".",
+   "answer_markdown": "The file `src/click/core.py` was changed by pull request #2265, which resolved the issue \"Unable to properly inherit and hint Group due to use of Dict for parameters\" [[issue:2264], [pr:2265]]. Why it was changed and what the pull request did:\n- **Why:** Using `Dict` for parameters caused type checkers (like mypy) to complain about variance issues when inheriting and hinting custom `Group` subclasses [[issue:2264]].\n- **What it did:** It modified `click.Group.__init__()` to accept `MutableMapping` (or `Mapping`) instead of `Dict` for parameters [[issue:2264], [pr:2265]].",
+   "citations": [
+    {
+     "id": "issue:2264",
+     "quote": "Unable to properly inherit and hint Group due to use of Dict for parameters"
+    },
+    {
+     "id": "pr:2265",
+     "quote": "Use t.Mapping not t.Dict for parameters"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2860",
+    "commit:d251cb0abc9b0dbda2402d4d831c18718cfb51bf",
+    "issue:2264",
+    "pr:3165",
+    "issue:2398",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "issue:2379",
+    "commit:55b27155db458ada65a35b9a590956ff256a5df7",
+    "pr:3864",
+    "file:src/click/core.py"
+   ],
+   "context_ids": [
+    "issue:2860",
+    "commit:d251cb0abc9b0dbda2402d4d831c18718cfb51bf",
+    "issue:2264",
+    "pr:3165",
+    "issue:2398",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "issue:2379",
+    "commit:55b27155db458ada65a35b9a590956ff256a5df7",
+    "pr:3864",
+    "file:src/click/core.py",
+    "pr:3012",
+    "pr:2861",
+    "pr:2219",
+    "pr:2265",
+    "issue:2836",
+    "pr:2837",
+    "pr:3262",
+    "pr:3328",
+    "pr:2685",
+    "pr:2668",
+    "pr:3290",
+    "pr:3666",
+    "pr:3295",
+    "pr:3280",
+    "pr:2401"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 10590,
+    "prompt_tokens": 10331,
+    "completion_tokens": 259,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 4.46,
+   "cited_ids": [
+    "issue:2264",
+    "pr:2265"
+   ],
+   "cited_existing": {
+    "issue:2264": "issue:2264",
+    "pr:2265": "pr:2265"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies why the file was changed (mypy variance issues with Dict when hinting/inheriting Group) and what the pull request did (using MutableMapping/Mapping instead of Dict), referencing the correct issue and pull request.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2412,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-011",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"group return value is ignored\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2217",
+    "issue:2124"
+   ],
+   "gold_answer": "PR #2217 \"group without command passes return value to result callback\" resolved issue #2124 \"group return value is ignored\".",
+   "answer_markdown": "The file `src/click/core.py` was changed by pull request #2217 (merged via commit `19be092b6db4e4300e31906498e354ec0adf870c`), which resolved the issue \"group return value is ignored\" (`issue:2124`) [[commit:19be092b6db4e4300e31906498e354ec0adf870c], [pr:2217], [issue:2124]]. The pull request updated a non-chained group invoked without a subcommand to pass its return value to its result callback instead of `None` [[pr:2217]].",
+   "citations": [
+    {
+     "id": "commit:19be092b6db4e4300e31906498e354ec0adf870c",
+     "quote": "Merge pull request #2217 from pallets/group-return\n\ngroup without command passes return value to result callback"
+    },
+    {
+     "id": "pr:2217",
+     "quote": "A non-chained group invoked without a subcommand will pass its return value to its result callback, instead of `None`."
+    },
+    {
+     "id": "issue:2124",
+     "quote": "group return value is ignored"
+    }
+   ],
+   "retrieved_ids": [
+    "commit:19be092b6db4e4300e31906498e354ec0adf870c",
+    "commit:1b4915931c1b32ad1bcd043132a0831d71be3aa4",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:2124",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "issue:2402",
+    "pr:3165",
+    "issue:1649",
+    "commit:f6a681adc13d5961073c00e57044e3855c3b76bd",
+    "issue:2742"
+   ],
+   "context_ids": [
+    "commit:19be092b6db4e4300e31906498e354ec0adf870c",
+    "commit:1b4915931c1b32ad1bcd043132a0831d71be3aa4",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:2124",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "issue:2402",
+    "pr:3165",
+    "issue:1649",
+    "commit:f6a681adc13d5961073c00e57044e3855c3b76bd",
+    "issue:2742",
+    "pr:2217",
+    "pr:1915",
+    "pr:2094",
+    "issue:1178",
+    "pr:2129",
+    "pr:3744",
+    "pr:3785",
+    "pr:3398",
+    "pr:3234",
+    "pr:3707",
+    "pr:3699",
+    "pr:3550",
+    "pr:3735",
+    "issue:2836",
+    "pr:2837"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 9231,
+    "prompt_tokens": 8874,
+    "completion_tokens": 357,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 3.774,
+   "cited_ids": [
+    "commit:19be092b6db4e4300e31906498e354ec0adf870c",
+    "pr:2217",
+    "issue:2124"
+   ],
+   "cited_existing": {
+    "commit:19be092b6db4e4300e31906498e354ec0adf870c": "commit:19be092b6db4e4300e31906498e354ec0adf870c",
+    "pr:2217": "pr:2217",
+    "issue:2124": "issue:2124"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly explains why src/click/core.py was changed and what pull request #2217 / issue #2124 did, matching the gold answer.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1861,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-012",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"Give `Option.show_default` higher priority wrt `Context.show_default`\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1964",
+    "issue:1963"
+   ],
+   "gold_answer": "PR #1964 \"Give `Option.show_default` higher priority wrt `Context.show_default`\" resolved issue #1963 \"Give `Option.show_default` higher priority wrt `Context.show_default`\".",
+   "answer_markdown": "The file `src/click/core.py` was changed by pull request #1964, which resolved the issue \"Give `Option.show_default` higher priority wrt `Context.show_default`\" (issue #1963) [[pr:1964], [issue:1963]]. This pull request ensured that a non-null `show_default` passed to an option overrides the corresponding context setting, whereas previously `Context.show_default` incorrectly overrode `Option.show_default` [[pr:1964], [issue:1963]].",
+   "citations": [
+    {
+     "id": "pr:1964",
+     "quote": "Give Option.show_default higher priority wrt Context.show_default\nFixes #1963. \n\nAfter this, a non-null show_default passed to an option overrides the corresponding context setting."
+    },
+    {
+     "id": "issue:1963",
+     "quote": "Currently, Context.show_default (a global setting) overrides Option.show_default (a local setting). This is counterintuitive and limit expressiveness: once Context.show_default is set to True, it's impossible to disable show_default for a specific option."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2860",
+    "pr:3262",
+    "commit:bc3dd4796f6db8a0fe6ee03872ecebbc0d06a576",
+    "pr:2902",
+    "pr:2837",
+    "pr:1964",
+    "pr:3165",
+    "issue:1963",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "commit:166b31261f55ba3126456bbc2ff9e16142115e56"
+   ],
+   "context_ids": [
+    "issue:2860",
+    "pr:3262",
+    "commit:bc3dd4796f6db8a0fe6ee03872ecebbc0d06a576",
+    "pr:2902",
+    "pr:2837",
+    "pr:1964",
+    "pr:3165",
+    "issue:1963",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "commit:166b31261f55ba3126456bbc2ff9e16142115e56",
+    "pr:3012",
+    "pr:2861",
+    "issue:2836",
+    "pr:3280",
+    "pr:1679",
+    "issue:2706",
+    "pr:2864",
+    "pr:2890",
+    "pr:3393",
+    "pr:3430",
+    "pr:3030",
+    "pr:3328",
+    "pr:2685",
+    "pr:2668",
+    "pr:3290"
+   ],
+   "usage": {
+    "llm_calls": 2,
+    "tokens": 10938,
+    "prompt_tokens": 10631,
+    "completion_tokens": 307,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 4.694,
+   "cited_ids": [
+    "pr:1964",
+    "issue:1963"
+   ],
+   "cited_existing": {
+    "pr:1964": "pr:1964",
+    "issue:1963": "issue:1963"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies why the file was changed and what PR #1964 and issue #1963 did, with accurate citations.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1547,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-013",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"Help text for `count` options has `[x>=0]` appended\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2084",
+    "issue:2072"
+   ],
+   "gold_answer": "PR #2084 \"count help doesn't show default range type\" resolved issue #2072 \"Help text for `count` options has `[x>=0]` appended\".",
+   "answer_markdown": "The file `src/click/core.py` was changed by pull request #2084 (merged in commit `f74dbbb`), which resolved the issue where help text for `count` options incorrectly appended `[x>=0]` [[commit:f74dbbbca52d02ba2f6fec098cd5778a542e1e18], [issue:2072], [pr:2084]]. \n\nClick 8 introduced range type help text, and since a `count` option automatically receives a default type of `IntRange(min=0)`, the range help was being appended [[pr:2084]]. The pull request updated the code so that if the type is `IntRange` but the option is a `count` option with that default type, the range help is not shown (while still showing it if a different custom range is used) [[pr:2084]].",
+   "citations": [
+    {
+     "id": "commit:f74dbbbca52d02ba2f6fec098cd5778a542e1e18",
+     "quote": "Merge pull request #2084 from pallets/count-type-help"
+    },
+    {
+     "id": "issue:2072",
+     "quote": "Help text for `count` options has `[x>=0]` appended"
+    },
+    {
+     "id": "pr:2084",
+     "quote": "Click 8 began showing help text for range types. A `count` option gets a default type of `IntRange(min=0)`. If the type is `IntRange` but the option is `count` with this default type, the range help will not be shown. If a different range is used, it will still be shown."
+    }
+   ],
+   "retrieved_ids": [
+    "commit:f74dbbbca52d02ba2f6fec098cd5778a542e1e18",
+    "commit:d334d8220a96e6488deded07a7a41ad80dfa3dc5",
+    "commit:3307fc051bba33048755f9591061f46cb5af2f26",
+    "commit:fcf82054fda436298d16a204a602be739d7efbe8",
+    "issue:2072",
+    "pr:3165",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "pr:3742",
+    "pr:1816",
+    "issue:2860"
+   ],
+   "context_ids": [
+    "commit:f74dbbbca52d02ba2f6fec098cd5778a542e1e18",
+    "commit:d334d8220a96e6488deded07a7a41ad80dfa3dc5",
+    "commit:3307fc051bba33048755f9591061f46cb5af2f26",
+    "commit:fcf82054fda436298d16a204a602be739d7efbe8",
+    "issue:2072",
+    "pr:3165",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "pr:3742",
+    "pr:1816",
+    "issue:2860",
+    "pr:2084",
+    "pr:1832",
+    "pr:1478",
+    "pr:1916",
+    "issue:2128",
+    "issue:2836",
+    "pr:2837",
+    "pr:3262",
+    "pr:3328",
+    "pr:2685",
+    "pr:2668",
+    "pr:3290",
+    "pr:3666",
+    "pr:3295",
+    "pr:3280"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 10620,
+    "prompt_tokens": 9917,
+    "completion_tokens": 703,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.283,
+   "cited_ids": [
+    "commit:f74dbbbca52d02ba2f6fec098cd5778a542e1e18",
+    "issue:2072",
+    "pr:2084"
+   ],
+   "cited_existing": {
+    "commit:f74dbbbca52d02ba2f6fec098cd5778a542e1e18": "commit:f74dbbbca52d02ba2f6fec098cd5778a542e1e18",
+    "issue:2072": "issue:2072",
+    "pr:2084": "pr:2084"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #2084 resolved the issue where count options incorrectly displayed default range help text [x>=0], and accurately explains the reason and changes made based on the provided evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2029,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-014",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"Option.is_bool_flag is set to True even if the option is not a flag\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1934",
+    "issue:1925"
+   ],
+   "gold_answer": "PR #1934 \"Fix `is_bool_flag` being set to True even when `is_flag` is False\" resolved issue #1925 \"Option.is_bool_flag is set to True even if the option is not a flag\".",
+   "answer_markdown": "The file `src/click/core.py` was changed by pull request #1934 (which resolved the issue \"Option.is_bool_flag is set to True even if the option is not a flag\" [[issue:1925], [commit:3d0d8b5af1abc30a59fc0f1bec3a0e95d61a4101], [pr:1934]]) to fix `is_bool_flag` being set to True even when `is_flag` is False [[pr:1934]].",
+   "citations": [
+    {
+     "id": "issue:1925",
+     "quote": "Option.is_bool_flag is set to True even if the option is not a flag"
+    },
+    {
+     "id": "commit:3d0d8b5af1abc30a59fc0f1bec3a0e95d61a4101",
+     "quote": "Merge pull request #1934 from janluke/fix/is_bool_flag"
+    },
+    {
+     "id": "pr:1934",
+     "quote": "Fix `is_bool_flag` being set to True even when `is_flag` is False\nFixes #1925."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:1925",
+    "commit:3d0d8b5af1abc30a59fc0f1bec3a0e95d61a4101",
+    "pr:1998",
+    "pr:3104",
+    "pr:1934",
+    "issue:3071",
+    "issue:1287",
+    "pr:2912",
+    "issue:1465",
+    "pr:2956"
+   ],
+   "context_ids": [
+    "issue:1925",
+    "commit:3d0d8b5af1abc30a59fc0f1bec3a0e95d61a4101",
+    "pr:1998",
+    "pr:3104",
+    "pr:1934",
+    "issue:3071",
+    "issue:1287",
+    "pr:2912",
+    "issue:1465",
+    "pr:2956",
+    "pr:1913",
+    "issue:1971",
+    "issue:3084",
+    "pr:3152",
+    "pr:3079",
+    "pr:3565",
+    "pr:3137",
+    "issue:3136",
+    "issue:3113",
+    "issue:3065",
+    "pr:1301",
+    "pr:2549",
+    "issue:2894",
+    "issue:2897",
+    "pr:2829"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12376,
+    "prompt_tokens": 12047,
+    "completion_tokens": 329,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.927,
+   "cited_ids": [
+    "issue:1925",
+    "commit:3d0d8b5af1abc30a59fc0f1bec3a0e95d61a4101",
+    "pr:1934"
+   ],
+   "cited_existing": {
+    "issue:1925": "issue:1925",
+    "commit:3d0d8b5af1abc30a59fc0f1bec3a0e95d61a4101": "commit:3d0d8b5af1abc30a59fc0f1bec3a0e95d61a4101",
+    "pr:1934": "pr:1934"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that src/click/core.py was changed by pull request #1934 to fix is_bool_flag being set to True even when is_flag is False, matching the gold answer and evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2033,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-015",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"context.forward inconsistently removes undeclared options\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1840",
+    "issue:1568"
+   ],
+   "gold_answer": "PR #1840 \"Fixed inconsistency in forwarding params in Context.forward\" resolved issue #1568 \"context.forward inconsistently removes undeclared options\".",
+   "answer_markdown": "The file `src/click/core.py` was changed by pull request #1840 (merged via commit `e3594e7f8a76dd15109d29570a6f263e56e412f2`) which resolved the issue \"context.forward inconsistently removes undeclared options\" ([[issue:1568]], [[commit:e3594e7f8a76dd15109d29570a6f263e56e412f2]], [[pr:1840]]). \n\n### Why it was changed and what the pull request did:\n- `Context.forward` previously used `Context.params` to fill in options and passed `kwargs` to `Context.invoke`, which created a new context for the sub-command but did not pass the parameters to the new context or remove unused `kwargs` [[pr:1840]].\n- The pull request fixed this inconsistency so that a union of parameters from the context and sub-context are forwarded [[pr:1840]]. For example, if `command_1` forwards to `command_2`, `command_2` will receive all applicable parameters as `kwargs` [[pr:1840]].",
+   "citations": [
+    {
+     "id": "issue:1568",
+     "quote": "context.forward inconsistently removes undeclared options"
+    },
+    {
+     "id": "commit:e3594e7f8a76dd15109d29570a6f263e56e412f2",
+     "quote": "Merge pull request #1840 from MLH-Fellowship/context-forward\n\nFixed inconsistency in forwarding params in Context.forward"
+    },
+    {
+     "id": "pr:1840",
+     "quote": "Fixed inconsistency in forwarding params in Context.forward\n\n`Context.forward` uses `Context.params` to fill in the options and passes the `kwargs` to `Context.invoke` which creates a new `Context` for the sub-command but doesn't pass the params to the new `Context` nor does it remove unused `kwargs`."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:1568",
+    "commit:bc3dd4796f6db8a0fe6ee03872ecebbc0d06a576",
+    "issue:2860",
+    "commit:e3594e7f8a76dd15109d29570a6f263e56e412f2",
+    "pr:3165",
+    "pr:1840",
+    "issue:2644",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "issue:2402",
+    "commit:d334d8220a96e6488deded07a7a41ad80dfa3dc5"
+   ],
+   "context_ids": [
+    "issue:1568",
+    "commit:bc3dd4796f6db8a0fe6ee03872ecebbc0d06a576",
+    "issue:2860",
+    "commit:e3594e7f8a76dd15109d29570a6f263e56e412f2",
+    "pr:3165",
+    "pr:1840",
+    "issue:2644",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "issue:2402",
+    "commit:d334d8220a96e6488deded07a7a41ad80dfa3dc5",
+    "pr:1679",
+    "pr:3012",
+    "pr:2861",
+    "issue:2836",
+    "pr:2837",
+    "pr:3262",
+    "pr:3328",
+    "pr:2685",
+    "pr:2668",
+    "pr:3290",
+    "pr:3666",
+    "pr:3295",
+    "pr:3280",
+    "pr:2800",
+    "pr:2767"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 11253,
+    "prompt_tokens": 10714,
+    "completion_tokens": 539,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 3.006,
+   "cited_ids": [
+    "issue:1568",
+    "commit:e3594e7f8a76dd15109d29570a6f263e56e412f2",
+    "pr:1840"
+   ],
+   "cited_existing": {
+    "issue:1568": "issue:1568",
+    "commit:e3594e7f8a76dd15109d29570a6f263e56e412f2": "commit:e3594e7f8a76dd15109d29570a6f263e56e412f2",
+    "pr:1840": "pr:1840"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies the pull request (#1840) and the issue (#1568) involved, and accurately explains the technical reason for the change in `src/click/core.py` based on the provided evidence.",
+   "judge_usage": {
+    "llm_calls": 5,
+    "tokens": 2992,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-016",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/utils.py` was changed by a merged pull request that resolved the issue \"Expand globs in arguments on Windows?\". Why was `src/click/utils.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1830",
+    "issue:1096"
+   ],
+   "gold_answer": "PR #1830 \"expand patterns in Windows args\" resolved issue #1096 \"Expand globs in arguments on Windows?\".",
+   "answer_markdown": "The file `src/click/utils.py` was changed by pull request #1830 (which resolved issue #1096, \"Expand globs in arguments on Windows?\") to expand patterns, user directories, and environment variables in Windows arguments (`_expand_args`) [[commit:9330dbad806a1a76e0c514333cf32fce58e72e86], [pr:1830], [issue:1096], [issue:2135]]. On Unix shells, shell expansion handles this automatically, but Windows `cmd.exe` and PowerShell do not, so Click handles it by default to simulate standard shell behavior [[pr:1830], [issue:2049]].",
+   "citations": [
+    {
+     "id": "commit:9330dbad806a1a76e0c514333cf32fce58e72e86",
+     "quote": "Merge pull request #1830 from pallets/windows-glob\n\nexpand patterns in Windows args"
+    },
+    {
+     "id": "pr:1830",
+     "quote": "On Windows, if a command is called from the command line (so it uses `sys.argv`), globs, user dir, and env vars will be expanded. Uses `glob.glob`, `os.path.expanduser`, and `os.path.expandvars`."
+    },
+    {
+     "id": "issue:1096",
+     "quote": "Expand globs in arguments on Windows?"
+    },
+    {
+     "id": "issue:2135",
+     "quote": "This was rootcaused to a new line inside the new helper `click/utils.py::_expand_args`"
+    },
+    {
+     "id": "issue:2049",
+     "quote": "On windows, Click will expand arguments (interpolating environment variables, globbing filenames). This was added as a feature because windows CMD doesn't do any of this itself, as opposed to unix shells."
+    }
+   ],
+   "retrieved_ids": [
+    "commit:9330dbad806a1a76e0c514333cf32fce58e72e86",
+    "commit:4a888774ef3c5c80cf3c416d7407e13ad22359f0",
+    "issue:2499",
+    "issue:2135",
+    "issue:1096",
+    "issue:3003",
+    "commit:6e91b135cd370044cb7a122397c22019ba217162",
+    "issue:2049",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:2195"
+   ],
+   "context_ids": [
+    "commit:9330dbad806a1a76e0c514333cf32fce58e72e86",
+    "commit:4a888774ef3c5c80cf3c416d7407e13ad22359f0",
+    "issue:2499",
+    "issue:2135",
+    "issue:1096",
+    "issue:3003",
+    "commit:6e91b135cd370044cb7a122397c22019ba217162",
+    "issue:2049",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:2195",
+    "pr:1830",
+    "pr:2201",
+    "issue:1901",
+    "issue:2359",
+    "issue:2431",
+    "pr:1918",
+    "issue:2741",
+    "issue:2981",
+    "pr:2094",
+    "release:8.0.0rc1",
+    "release:8.1.0",
+    "release:8.0.1",
+    "release:8.0.3",
+    "person:davidism",
+    "person:jwebster-LANL"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 10181,
+    "prompt_tokens": 9675,
+    "completion_tokens": 506,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 5.734,
+   "cited_ids": [
+    "commit:9330dbad806a1a76e0c514333cf32fce58e72e86",
+    "pr:1830",
+    "issue:1096",
+    "issue:2135",
+    "issue:2049"
+   ],
+   "cited_existing": {
+    "commit:9330dbad806a1a76e0c514333cf32fce58e72e86": "commit:9330dbad806a1a76e0c514333cf32fce58e72e86",
+    "pr:1830": "pr:1830",
+    "issue:1096": "issue:1096",
+    "issue:2135": "issue:2135",
+    "issue:2049": "issue:2049"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #1830 and issue #1096 relate to expanding globs, user directories, and environment variables on Windows in `src/click/utils.py`, matching the gold facts.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 3349,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 5,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-017",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/utils.py` was changed by a merged pull request that resolved the issue \"get help does not remove multiline marker\". Why was `src/click/utils.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1796",
+    "issue:1597"
+   ],
+   "gold_answer": "PR #1796 \"removed multiline marker from short help text\" resolved issue #1597 \"get help does not remove multiline marker\".",
+   "answer_markdown": "The file `src/click/utils.py` was changed by pull request #1796 to resolve issue #1597 (\"get help does not remove multiline marker\"). The pull request removed the multiline marker (`\\b`) from the short help text by checking if the first word is `\\b` and removing it, ensuring that multiline markers are correctly stripped when parsing help output [[pr:1796], [issue:1597]].",
+   "citations": [
+    {
+     "id": "pr:1796",
+     "quote": "removed multiline marker from short help text"
+    },
+    {
+     "id": "issue:1597",
+     "quote": "get help does not remove multiline marker"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1796",
+    "issue:1597",
+    "commit:69a25da0c0a8a78564f0fef700e1d6e5b21c1e8a",
+    "commit:9072f1809e559898814d58da77b9b9d5a73233fb",
+    "commit:3307fc051bba33048755f9591061f46cb5af2f26",
+    "pr:3924",
+    "commit:d334d8220a96e6488deded07a7a41ad80dfa3dc5",
+    "pr:3165",
+    "commit:244d914364e447175549dab8c2414cdb73d86a3c",
+    "file:src/click/utils.py"
+   ],
+   "context_ids": [
+    "pr:1796",
+    "issue:1597",
+    "commit:69a25da0c0a8a78564f0fef700e1d6e5b21c1e8a",
+    "commit:9072f1809e559898814d58da77b9b9d5a73233fb",
+    "commit:3307fc051bba33048755f9591061f46cb5af2f26",
+    "pr:3924",
+    "commit:d334d8220a96e6488deded07a7a41ad80dfa3dc5",
+    "pr:3165",
+    "commit:244d914364e447175549dab8c2414cdb73d86a3c",
+    "file:src/click/utils.py",
+    "pr:1575",
+    "pr:2199",
+    "pr:1478",
+    "issue:1279",
+    "issue:2205",
+    "issue:2676",
+    "issue:2835",
+    "issue:2871",
+    "issue:3045",
+    "issue:3928",
+    "pr:3827",
+    "pr:3940",
+    "issue:3930",
+    "issue:3156",
+    "issue:2834"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 11118,
+    "prompt_tokens": 10929,
+    "completion_tokens": 189,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.696,
+   "cited_ids": [
+    "pr:1796",
+    "issue:1597"
+   ],
+   "cited_existing": {
+    "pr:1796": "pr:1796",
+    "issue:1597": "issue:1597"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer accurately explains that the file was changed by pull request #1796 to resolve issue #1597 by removing the multiline marker (\b) from the short help text, completely supported by the provided evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2513,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-018",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/testing.py` was changed by a merged pull request that resolved the issue \"Allow custom retainable temporary directories in CLIRunner.isolated_filesystem\". Why was `src/click/testing.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1715",
+    "issue:395"
+   ],
+   "gold_answer": "PR #1715 \"Allow custom temp directories with CLIRunner.isolated_filesystem\" resolved issue #395 \"Allow custom retainable temporary directories in CLIRunner.isolated_filesystem\".",
+   "answer_markdown": "The file `src/click/testing.py` was changed by pull request #1715, which resolved the issue \"Allow custom retainable temporary directories in CLIRunner.isolated_filesystem\" [[issue:395], [pr:1715]]. The pull request updated `CLIRunner.isolated_filesystem` to accept a custom `tempdir` argument and ensured that if a custom temporary directory is specified, it is not deleted afterwards (assuming the user will clean it up) [[pr:1715]].",
+   "citations": [
+    {
+     "id": "issue:395",
+     "quote": "Allow custom retainable temporary directories in CLIRunner.isolated_filesystem"
+    },
+    {
+     "id": "pr:1715",
+     "quote": "CLIRunner.isolated_filesystem accepts a custom argument tempdir. If user specifies custom tempdir, we do not delete it afterwards assuming user will clean up afterwards."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:395",
+    "commit:38ba2e6c7f7a48a7208902e5ee7046622b35b716",
+    "pr:1715",
+    "issue:3449",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "commit:df6b72d3e079a8bf1f8455486cf7ac6663ea1916",
+    "commit:a9711c50be5ee37104068b309431c5ab02968b8f",
+    "pr:3165",
+    "pr:3511",
+    "pr:1707"
+   ],
+   "context_ids": [
+    "issue:395",
+    "commit:38ba2e6c7f7a48a7208902e5ee7046622b35b716",
+    "pr:1715",
+    "issue:3449",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "commit:df6b72d3e079a8bf1f8455486cf7ac6663ea1916",
+    "commit:a9711c50be5ee37104068b309431c5ab02968b8f",
+    "pr:3165",
+    "pr:3511",
+    "pr:1707",
+    "pr:1490",
+    "pr:1770",
+    "pr:1572",
+    "pr:3405",
+    "pr:3533",
+    "pr:3474",
+    "pr:3457",
+    "pr:3494",
+    "pr:3482",
+    "pr:2094",
+    "pr:2125",
+    "issue:2836",
+    "pr:2837",
+    "pr:3262",
+    "pr:3328"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 8956,
+    "prompt_tokens": 8720,
+    "completion_tokens": 236,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.981,
+   "cited_ids": [
+    "issue:395",
+    "pr:1715"
+   ],
+   "cited_existing": {
+    "issue:395": "issue:395",
+    "pr:1715": "pr:1715"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer accurately explains that PR #1715 resolved issue #395 by updating `CLIRunner.isolated_filesystem` to accept a custom `tempdir` argument and avoid deleting it automatically when provided.",
+   "judge_usage": {
+    "llm_calls": 2,
+    "tokens": 2099,
+    "model": "gemini-3.6-flash",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-019",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"show_default and default_map don't play nice together\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1549",
+    "issue:1548"
+   ],
+   "gold_answer": "PR #1549 \"show_default looks at default_map\" resolved issue #1548 \"show_default and default_map don't play nice together\".",
+   "answer_markdown": "The file `src/click/core.py` was changed because when `show_default=True` was used alongside a `default_map`, the help output displayed the static `default` value instead of taking the `default_map` into account [[issue:1548]]. Pull request `pr:1549` (\"show_default looks at default_map\") resolved this by ensuring `show_default` checks `default_map` (by calling `lookup_default` instead of `.default`) [[issue:1548], [pr:1549]].",
+   "citations": [
+    {
+     "id": "issue:1548",
+     "quote": "The default shown was the value provided as default, without taking the default_map into account"
+    },
+    {
+     "id": "pr:1549",
+     "quote": "show_default looks at default_map"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:1548",
+    "pr:1549",
+    "pr:3165",
+    "commit:7332f00ed4c27d8da041788ca6a7aa405f062c76",
+    "issue:2745",
+    "issue:2632",
+    "pr:931",
+    "file:src/click/core.py",
+    "pr:3290",
+    "issue:2472"
+   ],
+   "context_ids": [
+    "issue:1548",
+    "pr:1549",
+    "pr:3165",
+    "commit:7332f00ed4c27d8da041788ca6a7aa405f062c76",
+    "issue:2745",
+    "issue:2632",
+    "pr:931",
+    "file:src/click/core.py",
+    "pr:3290",
+    "issue:2472",
+    "issue:1649",
+    "issue:2836",
+    "pr:2837",
+    "pr:3262",
+    "pr:3328",
+    "pr:2685",
+    "pr:2668",
+    "pr:3666",
+    "pr:3295",
+    "pr:3280",
+    "pr:3364",
+    "pr:3624",
+    "pr:2730",
+    "issue:919",
+    "pr:930"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 12896,
+    "prompt_tokens": 12185,
+    "completion_tokens": 711,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 4.615,
+   "cited_ids": [
+    "issue:1548",
+    "pr:1549"
+   ],
+   "cited_existing": {
+    "issue:1548": "issue:1548",
+    "pr:1549": "pr:1549"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer accurately describes the issue and pull request that changed src/click/core.py, correctly citing both issue:1548 and pr:1549.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2334,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-020",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/testing.py` was changed by a merged pull request that resolved the issue \"stdin click.File has `.name` attribute when running from CLI, but doesn't when using `CliRunner`\". Why was `src/click/testing.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1497",
+    "issue:1064"
+   ],
+   "gold_answer": "PR #1497 \"CliRunner isolation stdin has name and mode\" resolved issue #1064 \"stdin click.File has `.name` attribute when running from CLI, but doesn't when using `CliRunner`\".",
+   "answer_markdown": "The file `src/click/testing.py` was changed by pull request #1497 to fix issue #1064, where `stdin` of `click.File` did not have a `.name` attribute when running through `CliRunner` compared to running from the CLI [[issue:1064], [pr:1497]]. That pull request created a subclass of `io.TextIOWrapper` called `NamedTextIOWrapper` and used instances of it for `sys.stdin` and `sys.stdout` within `CliRunner`'s isolation context manager to provide name and mode attributes [[pr:1497]].",
+   "citations": [
+    {
+     "id": "issue:1064",
+     "quote": "stdin click.File has `.name` attribute when running from CLI, but doesn't when using `CliRunner`"
+    },
+    {
+     "id": "pr:1497",
+     "quote": "create subclass of io.TextIOWrapper, NamedTextIOWrapper, for PY3; use NamedTextIOWrapper instance for sys.stdin & sys.stdout inside of CliRunner's isolation contextmanager; fixes #1064"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:1064",
+    "issue:2939",
+    "pr:376",
+    "pr:1497",
+    "issue:2136",
+    "issue:843",
+    "issue:708",
+    "pr:2523",
+    "commit:257153925b67fcd16d98367438d951ecbaf02240",
+    "issue:3449"
+   ],
+   "context_ids": [
+    "issue:1064",
+    "issue:2939",
+    "pr:376",
+    "pr:1497",
+    "issue:2136",
+    "issue:843",
+    "issue:708",
+    "pr:2523",
+    "commit:257153925b67fcd16d98367438d951ecbaf02240",
+    "issue:3449",
+    "issue:2787",
+    "pr:2934",
+    "pr:2940",
+    "pr:2120",
+    "pr:1581",
+    "pr:1575",
+    "issue:1761",
+    "pr:2143",
+    "issue:138",
+    "pr:3235",
+    "issue:2309",
+    "issue:371",
+    "pr:2240",
+    "issue:2522",
+    "issue:2524"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 15493,
+    "prompt_tokens": 15204,
+    "completion_tokens": 289,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.353,
+   "cited_ids": [
+    "issue:1064",
+    "pr:1497"
+   ],
+   "cited_existing": {
+    "issue:1064": "issue:1064",
+    "pr:1497": "pr:1497"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies the pull request (#1497) and the issue (#1064) that necessitated the change to src/click/testing.py. It accurately describes the technical solution implemented (creating a subclass of io.TextIOWrapper to provide the missing attributes) as supported by the provided evidence.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 2081,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-021",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `src/click/core.py` was changed by a merged pull request that resolved the issue \"resultcallback is not being called when invoke_without_command=True\". Why was `src/click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1621",
+    "issue:1178"
+   ],
+   "gold_answer": "PR #1621 \"non-chained group invoked without subcommand invokes result callback\" resolved issue #1178 \"resultcallback is not being called when invoke_without_command=True\".",
+   "answer_markdown": "The file `src/click/core.py` was changed by pull request #1621 (which resolved the issue \"resultcallback is not being called when invoke_without_command=True\") to ensure that a non-chained group invoked without a subcommand properly invokes its result callback [[issue:1178], [pr:1621]].",
+   "citations": [
+    {
+     "id": "issue:1178",
+     "quote": "resultcallback is not being called when invoke_without_command=True"
+    },
+    {
+     "id": "pr:1621",
+     "quote": "non-chained group invoked without subcommand invokes result callback"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:1178",
+    "commit:0dc6d74df5c984ff923f5d17e97bf94a21b3a3cd",
+    "commit:1b4915931c1b32ad1bcd043132a0831d71be3aa4",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:1649",
+    "commit:f6a681adc13d5961073c00e57044e3855c3b76bd",
+    "issue:2644",
+    "pr:3165",
+    "issue:2860",
+    "pr:1621"
+   ],
+   "context_ids": [
+    "issue:1178",
+    "commit:0dc6d74df5c984ff923f5d17e97bf94a21b3a3cd",
+    "commit:1b4915931c1b32ad1bcd043132a0831d71be3aa4",
+    "commit:3737511d399d3910ce65450358f3bde065acf8f1",
+    "issue:1649",
+    "commit:f6a681adc13d5961073c00e57044e3855c3b76bd",
+    "issue:2644",
+    "pr:3165",
+    "issue:2860",
+    "pr:1621",
+    "issue:2124",
+    "pr:1848",
+    "pr:1915",
+    "pr:2094",
+    "issue:472",
+    "issue:590",
+    "pr:1549",
+    "pr:1604",
+    "pr:327",
+    "pr:767",
+    "pr:930",
+    "pr:1687",
+    "pr:3742",
+    "pr:2459",
+    "pr:2699"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 11682,
+    "prompt_tokens": 11510,
+    "completion_tokens": 172,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.416,
+   "cited_ids": [
+    "issue:1178",
+    "pr:1621"
+   ],
+   "cited_existing": {
+    "issue:1178": "issue:1178",
+    "pr:1621": "pr:1621"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies why src/click/core.py was changed and what PR #1621 / issue #1178 did, using the correct evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1793,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-022",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `click/_winconsole.py` was changed by a merged pull request that resolved the issue \"Memory Leak in _winconsole\". Why was `click/_winconsole.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1136",
+    "issue:495"
+   ],
+   "gold_answer": "PR #1136 \"Fix a memory leak and missing error check in _get_windows_argv\" resolved issue #495 \"Memory Leak in _winconsole\".",
+   "answer_markdown": "The file `click/_winconsole.py` was changed by pull request #1136 (which resolved issue #495) to fix a memory leak and a missing error check in `_get_windows_argv` [[commit:f546f06a7baa846684cdf207df24b021441733a8], [pr:1136], [issue:495]]. Specifically, the result of the call to `CommandLineToArgvW` should be released by `LocalFree`, and failures (such as returning `NULL`) should be checked [[issue:495]].",
+   "citations": [
+    {
+     "id": "commit:f546f06a7baa846684cdf207df24b021441733a8",
+     "quote": "Merge pull request #1136 from segevfiner/winconsole-memory-leak\n\nFix a memory leak and missing error check in _get_windows_argv"
+    },
+    {
+     "id": "pr:1136",
+     "quote": "Fix a memory leak and missing error check in _get_windows_argv\n\nFixes #495"
+    },
+    {
+     "id": "issue:495",
+     "quote": "Memory Leak in _winconsole\nResult of call to `CommandLineToArgvW` should be released by `LocalFree`.\nShould probably also check for failure of that function call (`NULL` is returned)."
+    }
+   ],
+   "retrieved_ids": [
+    "commit:f546f06a7baa846684cdf207df24b021441733a8",
+    "issue:495",
+    "pr:3817",
+    "pr:1136",
+    "file:src/click/_winconsole.py",
+    "pr:819",
+    "file:click/_winconsole.py",
+    "commit:16da1e9a25dc652c5cda28fbf86f218a04257448",
+    "commit:56e79c9675101a46d0865a4f83be780801c4aaa7",
+    "commit:f957fba83bf53141c3fdfda5ee4a40a5227f15ce"
+   ],
+   "context_ids": [
+    "commit:f546f06a7baa846684cdf207df24b021441733a8",
+    "issue:495",
+    "pr:3817",
+    "pr:1136",
+    "file:src/click/_winconsole.py",
+    "pr:819",
+    "file:click/_winconsole.py",
+    "commit:16da1e9a25dc652c5cda28fbf86f218a04257448",
+    "commit:56e79c9675101a46d0865a4f83be780801c4aaa7",
+    "commit:f957fba83bf53141c3fdfda5ee4a40a5227f15ce",
+    "pr:2314",
+    "pr:3695",
+    "pr:3880",
+    "pr:3851",
+    "pr:2855",
+    "pr:2658",
+    "pr:2270",
+    "pr:1856",
+    "pr:1772",
+    "pr:1555",
+    "pr:1532",
+    "pr:1490",
+    "pr:938",
+    "pr:3442",
+    "pr:2798"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 6387,
+    "prompt_tokens": 6006,
+    "completion_tokens": 381,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.505,
+   "cited_ids": [
+    "commit:f546f06a7baa846684cdf207df24b021441733a8",
+    "pr:1136",
+    "issue:495"
+   ],
+   "cited_existing": {
+    "commit:f546f06a7baa846684cdf207df24b021441733a8": "commit:f546f06a7baa846684cdf207df24b021441733a8",
+    "pr:1136": "pr:1136",
+    "issue:495": "issue:495"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies the pull request and issue, explains the reason for the change (fixing a memory leak and adding an error check for CommandLineToArgvW), and accurately cites the relevant evidence.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 972,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-023",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `click/_winconsole.py` was changed by a merged pull request that resolved the issue \"\"IOError: [Errno 12] Not enough space\" on Windows 7 and Python 2\". Why was `click/_winconsole.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:830",
+    "issue:825"
+   ],
+   "gold_answer": "PR #830 \"Wrap stdout/stderr to avoid \"Not enough space\" in Python 2 on Windows 7\" resolved issue #825 \"\"IOError: [Errno 12] Not enough space\" on Windows 7 and Python 2\".",
+   "answer_markdown": "The file `click/_winconsole.py` was changed to resolve an `IOError: [Errno 12] Not enough space` error that occurred on Windows 7 when using Python 2 [[issue:825]]. This error was caused by a limitation in the Windows console that restricted single write operations to 64K when standard streams were set to binary mode [[issue:825]]. To address this, pull request #830 implemented a workaround by wrapping the standard output and error streams to write data in chunks, rather than in a single call [[pr:830]].",
+   "citations": [
+    {
+     "id": "issue:825",
+     "quote": "\"IOError: [Errno 12] Not enough space\" on Windows 7 and Python 2... It seems that switching the standard streams to binary mode reveals the underlying limit of the Windows console of limiting a single write to 64K"
+    },
+    {
+     "id": "pr:830",
+     "quote": "Wrap stdout/stderr to avoid \"Not enough space\" in Python 2 on Windows 7... So we wrap the streams and write in chunks to avoid this."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:830",
+    "commit:a589835a5b656eec4bace076ac7e947662c1cc68",
+    "commit:d334d8220a96e6488deded07a7a41ad80dfa3dc5",
+    "issue:825",
+    "commit:6cafd32bdbd2a985bcb1d00f81409ce41f1d6c96",
+    "commit:9330dbad806a1a76e0c514333cf32fce58e72e86",
+    "pr:1707",
+    "commit:2e9907ae76a6dad31de9c65dd21f3b7787c2ed95",
+    "commit:bc6eb98a4878f52911f513b9376d3252be540453",
+    "commit:f546f06a7baa846684cdf207df24b021441733a8"
+   ],
+   "context_ids": [
+    "pr:830",
+    "commit:a589835a5b656eec4bace076ac7e947662c1cc68",
+    "commit:d334d8220a96e6488deded07a7a41ad80dfa3dc5",
+    "issue:825",
+    "commit:6cafd32bdbd2a985bcb1d00f81409ce41f1d6c96",
+    "commit:9330dbad806a1a76e0c514333cf32fce58e72e86",
+    "pr:1707",
+    "commit:2e9907ae76a6dad31de9c65dd21f3b7787c2ed95",
+    "commit:bc6eb98a4878f52911f513b9376d3252be540453",
+    "commit:f546f06a7baa846684cdf207df24b021441733a8",
+    "pr:819",
+    "pr:1832",
+    "pr:1830",
+    "pr:1685",
+    "pr:1723",
+    "pr:1983",
+    "pr:1135",
+    "pr:1136",
+    "commit:3496086aed436bee43288a26ec5a5e596df4c512",
+    "commit:6c0d58591fcb2283400928909c3db36813609726",
+    "release:7.1",
+    "release:8.0.0rc1",
+    "commit:f0cc87d491e98b8770af0f3be13fba4b688298b3",
+    "release:8.1.0",
+    "file:CHANGES.rst"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 6471,
+    "prompt_tokens": 6027,
+    "completion_tokens": 444,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.38,
+   "cited_ids": [
+    "issue:825",
+    "pr:830"
+   ],
+   "cited_existing": {
+    "issue:825": "issue:825",
+    "pr:830": "pr:830"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer accurately describes why click/_winconsole.py was changed and what pull request #830 did to resolve issue #825, fully supported by the provided evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2436,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-024",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `click/types.py` was changed by a merged pull request that resolved the issue \"LazyFile isn't lazy for mode 'r'\". Why was `click/types.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1087",
+    "issue:1056"
+   ],
+   "gold_answer": "PR #1087 \"Clarify the \"lazy\" File behaviors\" resolved issue #1056 \"LazyFile isn't lazy for mode 'r'\".",
+   "answer_markdown": "The pull request #1087 was merged to clarify the documentation regarding `lazy` file behavior [[pr:1087]]. The change was made to be more explicit about the fact that for files opened in read mode, the `lazy` flag does not prevent the file from being opened temporarily to validate it, meaning it is not \"lazy\" in the way that might be expected [[pr:1087], [commit:db909671eaef0ce67332a051bb1396a661c65cff]].",
+   "citations": [
+    {
+     "id": "pr:1087",
+     "quote": "Be more explicit about the fact that `lazy` is ignored entirely if the file is opened for reading."
+    },
+    {
+     "id": "commit:db909671eaef0ce67332a051bb1396a661c65cff",
+     "quote": "Be more explicit about the fact that `lazy` reads still open the file temporarily to catch errors earlier."
+    }
+   ],
+   "retrieved_ids": [
+    "commit:0e088e1d57d1168b09f1c23e674f93c1464fa505",
+    "issue:1056",
+    "pr:1087",
+    "commit:36b80027a8fc146ccdfed233421ceb0b5101a328",
+    "issue:760",
+    "issue:2429",
+    "commit:4c7399eaeb77fae762a96e6aaa714ac591d6661a",
+    "issue:3822",
+    "pr:3784",
+    "pr:3792"
+   ],
+   "context_ids": [
+    "commit:0e088e1d57d1168b09f1c23e674f93c1464fa505",
+    "issue:1056",
+    "pr:1087",
+    "commit:36b80027a8fc146ccdfed233421ceb0b5101a328",
+    "issue:760",
+    "issue:2429",
+    "commit:4c7399eaeb77fae762a96e6aaa714ac591d6661a",
+    "issue:3822",
+    "pr:3784",
+    "pr:3792",
+    "issue:338",
+    "pr:342",
+    "pr:1804",
+    "pr:3407",
+    "pr:3858",
+    "pr:3834",
+    "pr:3835",
+    "pr:3823",
+    "pr:3828",
+    "issue:2645",
+    "release:7.1",
+    "commit:db909671eaef0ce67332a051bb1396a661c65cff",
+    "release:8.0.0rc1",
+    "commit:22177f857a34e3c35ba957553853a37f23feb37e",
+    "release:8.5.1"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 10634,
+    "prompt_tokens": 8437,
+    "completion_tokens": 2197,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 16.595,
+   "cited_ids": [
+    "pr:1087",
+    "commit:db909671eaef0ce67332a051bb1396a661c65cff"
+   ],
+   "cited_existing": {
+    "pr:1087": "pr:1087",
+    "commit:db909671eaef0ce67332a051bb1396a661c65cff": "commit:db909671eaef0ce67332a051bb1396a661c65cff"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #1087 clarified documentation regarding lazy file behavior for read mode and cites the correct PR and commit.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1289,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "click-why-025",
+   "repo": "pallets/click",
+   "category": "why",
+   "variant": "hybrid_graph",
+   "question": "In pallets/click, the file `click/core.py` was changed by a merged pull request that resolved the issue \"Variable precedence\". Why was `click/core.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:874",
+    "issue:873"
+   ],
+   "gold_answer": "PR #874 \"Fix variable precedence\" resolved issue #873 \"Variable precedence\".",
+   "answer_markdown": "The file `click/core.py` was changed in order to fix the variable precedence so that default values are read last (after CLI values and environment variables) [[commit:535559adbd7d5549d1d123e8c7f9a9e602f0cc3f], [issue:873]]. The pull request updated the precedence order to: 1. Values from CLI, 2. Values from the environment, and 3. Default values, and added corresponding tests [[commit:535559adbd7d5549d1d123e8c7f9a9e602f0cc3f]].",
+   "citations": [
+    {
+     "id": "commit:535559adbd7d5549d1d123e8c7f9a9e602f0cc3f",
+     "quote": "Fix variable precedence\n\nThis patch fixes the variable precedence in order to have the default\nvalues read last:\n\n1. Values from CLI\n2. Values from the environment\n3. Default values\n\nTests were added accordingly."
+    },
+    {
+     "id": "issue:873",
+     "quote": "Playing with `click`'s ability to read environment variables and provide default values, I noticed that the order in which the variables are looked up seems wrong.\n\nHere is what I expected (first variable found wins):\n\n1. Retrieve the value from the CLI\n2. Retrieve the value from the environment\n3. Retrieve the default value"
+    }
+   ],
+   "retrieved_ids": [
+    "commit:9c456ec2679418442b71b2c1a5e4e62f0b41cbda",
+    "pr:1534",
+    "issue:1253",
+    "pr:3165",
+    "pr:874",
+    "issue:660",
+    "commit:535559adbd7d5549d1d123e8c7f9a9e602f0cc3f",
+    "issue:3449",
+    "issue:873",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308"
+   ],
+   "context_ids": [
+    "commit:9c456ec2679418442b71b2c1a5e4e62f0b41cbda",
+    "pr:1534",
+    "issue:1253",
+    "pr:3165",
+    "pr:874",
+    "issue:660",
+    "commit:535559adbd7d5549d1d123e8c7f9a9e602f0cc3f",
+    "issue:3449",
+    "issue:873",
+    "commit:4b4e2bdab832c1e970b9acc1cd2ead101d6e0308",
+    "issue:1323",
+    "pr:1261",
+    "issue:2836",
+    "pr:2837",
+    "pr:3262",
+    "pr:3328",
+    "pr:2685",
+    "pr:2668",
+    "pr:3290",
+    "pr:3666",
+    "pr:3295",
+    "pr:3280",
+    "pr:1572",
+    "pr:3405",
+    "pr:3533"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 11193,
+    "prompt_tokens": 10800,
+    "completion_tokens": 393,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.543,
+   "cited_ids": [
+    "commit:535559adbd7d5549d1d123e8c7f9a9e602f0cc3f",
+    "issue:873"
+   ],
+   "cited_existing": {
+    "commit:535559adbd7d5549d1d123e8c7f9a9e602f0cc3f": "commit:535559adbd7d5549d1d123e8c7f9a9e602f0cc3f",
+    "issue:873": "issue:873"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies why click/core.py was changed and what the pull request did regarding variable precedence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1728,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  }
+ ]
+}

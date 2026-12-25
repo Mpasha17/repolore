@@ -1,0 +1,3826 @@
+{
+ "variant": "dense",
+ "repo": "encode/httpx",
+ "summary": {
+  "n_questions": 49,
+  "n_answered": 49,
+  "n_errors": 0,
+  "errors": [],
+  "gold_citation_hit_rate": 49.0,
+  "gold_citation_recall": 29.6,
+  "retrieval_hit_rate": 77.6,
+  "retrieval_recall": 49.3,
+  "context_hit_rate": 77.6,
+  "context_recall": 49.3,
+  "exact_id_match": 42.9,
+  "judge_correct": 42.9,
+  "n_judged": 49,
+  "correct_either": 51.0,
+  "citations_total": 45,
+  "citations_nonexistent": 0,
+  "citations_unsupported": 7,
+  "nonexistent_citation_rate": 0.0,
+  "hallucinated_citation_rate": 15.6,
+  "answers_without_citations": 19,
+  "latency_p50_s": 4.04,
+  "latency_p95_s": 13.15,
+  "llm_calls_per_question": 2.06,
+  "tokens_per_question": 4802.35,
+  "models": [
+   "gemini/gemini-3.1-flash-lite",
+   "gemini/gemini-3.5-flash-lite",
+   "gemini/gemini-3.6-flash"
+  ],
+  "by_category": {
+   "owner": {
+    "n": 8,
+    "judge_correct": 0.0,
+    "exact_id_match": 0.0,
+    "gold_citation_hit_rate": 0.0
+   },
+   "release": {
+    "n": 14,
+    "judge_correct": 50.0,
+    "exact_id_match": 50.0,
+    "gold_citation_hit_rate": 57.1
+   },
+   "revert": {
+    "n": 3,
+    "judge_correct": 66.7,
+    "exact_id_match": 100.0,
+    "gold_citation_hit_rate": 100.0
+   },
+   "why": {
+    "n": 24,
+    "judge_correct": 50.0,
+    "exact_id_match": 45.8,
+    "gold_citation_hit_rate": 54.2
+   }
+  },
+  "missing_ids": [],
+  "complete": true
+ },
+ "rows": [
+  {
+   "id": "httpx-owner-082",
+   "repo": "encode/httpx",
+   "category": "owner",
+   "variant": "dense",
+   "question": "In encode/httpx, which GitHub user wrote the largest share of the lines currently in `httpx/_client.py` (as of commit e347fb5e93 on the default branch)?",
+   "gold_ids": [
+    "person:lovelydinosaur",
+    "file:httpx/_client.py"
+   ],
+   "gold_answer": "lovelydinosaur (1375 of 2019 lines, 68%).",
+   "answer_markdown": "The provided evidence does not contain information about the authorship statistics or line counts for `httpx/_client.py` at commit e347fb5e93. Therefore, it is not possible to determine which GitHub user wrote the largest share of lines in that file.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:1197",
+    "pr:3693",
+    "pr:153",
+    "pr:3390",
+    "pr:1199",
+    "issue:1174",
+    "pr:1560",
+    "issue:1567"
+   ],
+   "context_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:1197",
+    "pr:3693",
+    "pr:153",
+    "pr:3390",
+    "pr:1199",
+    "issue:1174",
+    "pr:1560",
+    "issue:1567"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 4859,
+    "prompt_tokens": 4690,
+    "completion_tokens": 169,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 3.72,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the information cannot be determined, whereas the gold answer provides the specific author (lovelydinosaur) and the corresponding statistics.",
+   "judge_usage": {
+    "llm_calls": 4,
+    "tokens": 513,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-owner-083",
+   "repo": "encode/httpx",
+   "category": "owner",
+   "variant": "dense",
+   "question": "In encode/httpx, which GitHub user wrote the largest share of the lines currently in `httpx/_urls.py` (as of commit e347fb5e93 on the default branch)?",
+   "gold_ids": [
+    "person:lovelydinosaur",
+    "file:httpx/_urls.py"
+   ],
+   "gold_answer": "lovelydinosaur (603 of 641 lines, 94%).",
+   "answer_markdown": "The provided evidence does not contain information regarding which GitHub user wrote the largest share of lines in `httpx/_urls.py`.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3693",
+    "issue:2184",
+    "pr:2510",
+    "pr:3390",
+    "pr:153",
+    "pr:1943",
+    "pr:1560",
+    "pr:1289"
+   ],
+   "context_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3693",
+    "issue:2184",
+    "pr:2510",
+    "pr:3390",
+    "pr:153",
+    "pr:1943",
+    "pr:1560",
+    "pr:1289"
+   ],
+   "usage": {
+    "llm_calls": 4,
+    "tokens": 4679,
+    "prompt_tokens": 4033,
+    "completion_tokens": 646,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 13.498,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the provided evidence does not contain the information, but the gold evidence explicitly points to lovelydinosaur and httpx/_urls.py.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 339,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-owner-084",
+   "repo": "encode/httpx",
+   "category": "owner",
+   "variant": "dense",
+   "question": "In encode/httpx, which GitHub user wrote the largest share of the lines currently in `httpx/_main.py` (as of commit e347fb5e93 on the default branch)?",
+   "gold_ids": [
+    "person:lovelydinosaur",
+    "file:httpx/_main.py"
+   ],
+   "gold_answer": "lovelydinosaur (444 of 506 lines, 88%).",
+   "answer_markdown": "The provided evidence does not contain information about the git blame or line counts for `httpx/_main.py`, so it is not possible to determine which GitHub user wrote the largest share of the lines in that file.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3693",
+    "file:httpx/__main__.py",
+    "pr:153",
+    "file:python/httpx/_main.py",
+    "pr:2510",
+    "pr:3390",
+    "pr:277",
+    "pr:1199"
+   ],
+   "context_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3693",
+    "file:httpx/__main__.py",
+    "pr:153",
+    "file:python/httpx/_main.py",
+    "pr:2510",
+    "pr:3390",
+    "pr:277",
+    "pr:1199"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 3933,
+    "prompt_tokens": 3872,
+    "completion_tokens": 61,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.239,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the provided evidence does not contain information to determine the author, but the gold answer identifies lovelydinosaur based on the repository history.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 356,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-owner-085",
+   "repo": "encode/httpx",
+   "category": "owner",
+   "variant": "dense",
+   "question": "In encode/httpx, which GitHub user wrote the largest share of the lines currently in `httpx/_decoders.py` (as of commit e347fb5e93 on the default branch)?",
+   "gold_ids": [
+    "person:lovelydinosaur",
+    "file:httpx/_decoders.py"
+   ],
+   "gold_answer": "lovelydinosaur (247 of 393 lines, 63%).",
+   "answer_markdown": "The provided evidence does not contain information regarding the authorship or line counts for the file `httpx/_decoders.py` at commit `e347fb5e93`.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3693",
+    "file:httpx/_decoders.py",
+    "file:httpx/decoders.py",
+    "pr:2510",
+    "pr:3390",
+    "pr:153",
+    "pr:1943",
+    "file:python/httpx/_decoders.py"
+   ],
+   "context_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3693",
+    "file:httpx/_decoders.py",
+    "file:httpx/decoders.py",
+    "pr:2510",
+    "pr:3390",
+    "pr:153",
+    "pr:1943",
+    "file:python/httpx/_decoders.py"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 3089,
+    "prompt_tokens": 2933,
+    "completion_tokens": 156,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 3.758,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the provided evidence does not contain the necessary information, whereas the gold evidence explicitly identifies the author (lovelydinosaur) and the file (httpx/_decoders.py) required to answer the question.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 524,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-owner-086",
+   "repo": "encode/httpx",
+   "category": "owner",
+   "variant": "dense",
+   "question": "In encode/httpx, which GitHub user wrote the largest share of the lines currently in `httpx/_multipart.py` (as of commit e347fb5e93 on the default branch)?",
+   "gold_ids": [
+    "person:lovelydinosaur",
+    "file:httpx/_multipart.py"
+   ],
+   "gold_answer": "lovelydinosaur (191 of 300 lines, 64%).",
+   "answer_markdown": "The provided evidence does not contain information about the authorship or line counts for `httpx/_multipart.py`, so it is not possible to determine which GitHub user wrote the largest share of its lines.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:153",
+    "pr:3390",
+    "pr:3693",
+    "file:python/httpx/_multipart.py",
+    "file:httpx/_multipart.py",
+    "pr:2510",
+    "file:httpx/multipart.py",
+    "pr:277"
+   ],
+   "context_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:153",
+    "pr:3390",
+    "pr:3693",
+    "file:python/httpx/_multipart.py",
+    "file:httpx/_multipart.py",
+    "pr:2510",
+    "file:httpx/multipart.py",
+    "pr:277"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 3456,
+    "prompt_tokens": 3136,
+    "completion_tokens": 320,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.556,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly states that the provided evidence does not contain the necessary information, whereas the gold evidence explicitly identifies 'lovelydinosaur' as the author of the largest share of lines in 'httpx/_multipart.py'.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 508,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-owner-087",
+   "repo": "encode/httpx",
+   "category": "owner",
+   "variant": "dense",
+   "question": "In encode/httpx, which GitHub user wrote the largest share of the lines currently in `httpx/_exceptions.py` (as of commit e347fb5e93 on the default branch)?",
+   "gold_ids": [
+    "person:lovelydinosaur",
+    "file:httpx/_exceptions.py"
+   ],
+   "gold_answer": "lovelydinosaur (212 of 377 lines, 56%).",
+   "answer_markdown": "The provided evidence does not contain information about the authorship or line counts for the file `httpx/_exceptions.py` at commit `e347fb5e93`.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:1199",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3390",
+    "pr:963",
+    "issue:1251",
+    "issue:3002",
+    "issue:1852",
+    "pr:3693",
+    "pr:1197",
+    "pr:277"
+   ],
+   "context_ids": [
+    "pr:1199",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3390",
+    "pr:963",
+    "issue:1251",
+    "issue:3002",
+    "issue:1852",
+    "pr:3693",
+    "pr:1197",
+    "pr:277"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 6092,
+    "prompt_tokens": 5928,
+    "completion_tokens": 164,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 3.874,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly states that the information is unavailable, whereas the gold answer provides the specific author and line count statistics.",
+   "judge_usage": {
+    "llm_calls": 4,
+    "tokens": 487,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-owner-088",
+   "repo": "encode/httpx",
+   "category": "owner",
+   "variant": "dense",
+   "question": "In encode/httpx, which GitHub user wrote the largest share of the lines currently in `httpx/_content.py` (as of commit e347fb5e93 on the default branch)?",
+   "gold_ids": [
+    "person:lovelydinosaur",
+    "file:httpx/_content.py"
+   ],
+   "gold_answer": "lovelydinosaur (188 of 240 lines, 78%).",
+   "answer_markdown": "The provided evidence does not contain information regarding the authorship or line-by-line contribution history for the file `httpx/_content.py`.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3693",
+    "pr:153",
+    "pr:2510",
+    "pr:3390",
+    "file:httpx/content.py",
+    "pr:277",
+    "file:python/httpx/_content.py",
+    "pr:1943"
+   ],
+   "context_ids": [
+    "pr:963",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:3693",
+    "pr:153",
+    "pr:2510",
+    "pr:3390",
+    "file:httpx/content.py",
+    "pr:277",
+    "file:python/httpx/_content.py",
+    "pr:1943"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 3485,
+    "prompt_tokens": 3347,
+    "completion_tokens": 138,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 5.041,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the provided evidence does not contain the information, whereas the gold answer and evidence clearly point to lovelydinosaur as the author of the largest share of lines in httpx/_content.py.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 353,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-owner-089",
+   "repo": "encode/httpx",
+   "category": "owner",
+   "variant": "dense",
+   "question": "In encode/httpx, which GitHub user wrote the largest share of the lines currently in `httpx/_transports/asgi.py` (as of commit e347fb5e93 on the default branch)?",
+   "gold_ids": [
+    "person:lovelydinosaur",
+    "file:httpx/_transports/asgi.py"
+   ],
+   "gold_answer": "lovelydinosaur (121 of 187 lines, 65%).",
+   "answer_markdown": "The provided evidence does not contain information regarding the authorship or line distribution for the file `httpx/_transports/asgi.py`.",
+   "citations": [],
+   "retrieved_ids": [
+    "file:httpx/_transports/asgi.py",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:963",
+    "issue:947",
+    "file:python/httpx/_transports/asgi.py",
+    "pr:2510",
+    "pr:2990",
+    "pr:3390",
+    "issue:247",
+    "pr:1197"
+   ],
+   "context_ids": [
+    "file:httpx/_transports/asgi.py",
+    "commit:e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "pr:963",
+    "issue:947",
+    "file:python/httpx/_transports/asgi.py",
+    "pr:2510",
+    "pr:2990",
+    "pr:3390",
+    "issue:247",
+    "pr:1197"
+   ],
+   "usage": {
+    "llm_calls": 4,
+    "tokens": 4761,
+    "prompt_tokens": 4434,
+    "completion_tokens": 327,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 12.64,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the evidence does not contain information regarding authorship, but the gold evidence clearly points to lovelydinosaur and the file httpx/_transports/asgi.py, making the answer incorrect.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 420,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-release-090",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Expose `FunctionAuth` from the public API.\"?",
+   "gold_ids": [
+    "release:0.29.0",
+    "pr:3699"
+   ],
+   "gold_answer": "0.29.0",
+   "answer_markdown": "`FunctionAuth` was first exposed as part of the public API in version `0.29.0` [[pr:3945]].",
+   "citations": [
+    {
+     "id": "pr:3945",
+     "quote": "`FunctionAuth` was exposed as part of the public API in 0.29.0 (#3699), and is included in `httpx.__all__`."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:3699",
+    "pr:1084",
+    "pr:3945",
+    "pr:930",
+    "commit:ae1b9f66238f75ced3ced5e4485408435de10768",
+    "pr:644",
+    "pr:2252",
+    "pr:1560",
+    "pr:608",
+    "issue:724"
+   ],
+   "context_ids": [
+    "pr:3699",
+    "pr:1084",
+    "pr:3945",
+    "pr:930",
+    "commit:ae1b9f66238f75ced3ced5e4485408435de10768",
+    "pr:644",
+    "pr:2252",
+    "pr:1560",
+    "pr:608",
+    "issue:724"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 3251,
+    "prompt_tokens": 3137,
+    "completion_tokens": 114,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 0.986,
+   "cited_ids": [
+    "pr:3945"
+   ],
+   "cited_existing": {
+    "pr:3945": "pr:3945"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that FunctionAuth was first exposed in version 0.29.0, matching the gold answer.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 779,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-release-091",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Raise `ValueError` on `Response.encoding` being set after `Response.text` has been accessed.\"?",
+   "gold_ids": [
+    "release:0.25.1",
+    "pr:2852"
+   ],
+   "gold_answer": "0.25.1",
+   "answer_markdown": "The change to raise a `ValueError` when `Response.encoding` is set after `Response.text` has been accessed was first included in version **0.25.1** [[release:0.25.1]].",
+   "citations": [
+    {
+     "id": "release:0.25.1",
+     "quote": "### Fixed\n\n* Raise `ValueError` on `Response.encoding` being set after `Response.text` has been accessed. (#2852)"
+    }
+   ],
+   "retrieved_ids": [
+    "commit:59df8190a4c72c58238dda315ad446f1c132dcdc",
+    "pr:2852",
+    "release:0.25.1",
+    "pr:2923",
+    "issue:752",
+    "issue:3238",
+    "commit:d8df61b44b9de52c9639cf2da828fc5ed364b004",
+    "pr:1250",
+    "pr:754",
+    "pr:2911"
+   ],
+   "context_ids": [
+    "commit:59df8190a4c72c58238dda315ad446f1c132dcdc",
+    "pr:2852",
+    "release:0.25.1",
+    "pr:2923",
+    "issue:752",
+    "issue:3238",
+    "commit:d8df61b44b9de52c9639cf2da828fc5ed364b004",
+    "pr:1250",
+    "pr:754",
+    "pr:2911"
+   ],
+   "usage": {
+    "llm_calls": 4,
+    "tokens": 4128,
+    "prompt_tokens": 3715,
+    "completion_tokens": 413,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 11.759,
+   "cited_ids": [
+    "release:0.25.1"
+   ],
+   "cited_existing": {
+    "release:0.25.1": "release:0.25.1"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies version 0.25.1 as the release that included the specified change, which is supported by the provided release notes.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1039,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-release-092",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Support digest auth nonce counting to avoid multiple auth requests.\"?",
+   "gold_ids": [
+    "release:0.23.2",
+    "pr:2463"
+   ],
+   "gold_answer": "0.23.2",
+   "answer_markdown": "The provided evidence does not mention any released version that included the change \"Support digest auth nonce counting to avoid multiple auth requests.\"",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:305",
+    "pr:332",
+    "issue:1467",
+    "pr:644",
+    "pr:136",
+    "pr:3865",
+    "pr:684",
+    "pr:3045",
+    "pr:2463",
+    "pr:3988"
+   ],
+   "context_ids": [
+    "pr:305",
+    "pr:332",
+    "issue:1467",
+    "pr:644",
+    "pr:136",
+    "pr:3865",
+    "pr:684",
+    "pr:3045",
+    "pr:2463",
+    "pr:3988"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 5092,
+    "prompt_tokens": 5049,
+    "completion_tokens": 43,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.341,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly states that the provided evidence does not mention the released version, when in fact the evidence explicitly lists version 0.23.2 as the release containing the change.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 817,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-release-093",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Support for custom headers in multipart/form-data requests.\"?",
+   "gold_ids": [
+    "release:0.22.0",
+    "pr:1936"
+   ],
+   "gold_answer": "0.22.0",
+   "answer_markdown": "The change \"Support for custom headers in multipart/form-data requests\" was introduced in pull request #1936 [[pr:1936]], which was merged via commit `0f1ff50a1e88ddee0c7ffe4ef1c04f0dc30cc6ab` [[commit:0f1ff50a1e88ddee0c7ffe4ef1c04f0dc30cc6ab]]. The provided evidence does not explicitly state which release version included this specific commit.",
+   "citations": [
+    {
+     "id": "pr:1936",
+     "quote": "Allow custom headers in multipart/form-data requests"
+    },
+    {
+     "id": "commit:0f1ff50a1e88ddee0c7ffe4ef1c04f0dc30cc6ab",
+     "quote": "Allow custom headers in multipart/form-data requests (#1936)"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1936",
+    "pr:2278",
+    "issue:2537",
+    "commit:0f1ff50a1e88ddee0c7ffe4ef1c04f0dc30cc6ab",
+    "issue:579",
+    "pr:167",
+    "file:python/httpx/_multipart.py",
+    "issue:11",
+    "file:httpx/_multipart.py",
+    "release:0.23.1"
+   ],
+   "context_ids": [
+    "pr:1936",
+    "pr:2278",
+    "issue:2537",
+    "commit:0f1ff50a1e88ddee0c7ffe4ef1c04f0dc30cc6ab",
+    "issue:579",
+    "pr:167",
+    "file:python/httpx/_multipart.py",
+    "issue:11",
+    "file:httpx/_multipart.py",
+    "release:0.23.1"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 2974,
+    "prompt_tokens": 2629,
+    "completion_tokens": 345,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 6.076,
+   "cited_ids": [
+    "pr:1936",
+    "commit:0f1ff50a1e88ddee0c7ffe4ef1c04f0dc30cc6ab"
+   ],
+   "cited_existing": {
+    "pr:1936": "pr:1936",
+    "commit:0f1ff50a1e88ddee0c7ffe4ef1c04f0dc30cc6ab": "commit:0f1ff50a1e88ddee0c7ffe4ef1c04f0dc30cc6ab"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the provided evidence does not explicitly state which release version included the commit, whereas the release evidence [release:0.22.0] explicitly lists 'Support for custom headers in multipart/form-data requests (#1936)'. Therefore, the answer failed to find the correct version present in the evidence.",
+   "judge_usage": {
+    "llm_calls": 4,
+    "tokens": 1620,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-release-094",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Ensure that `Request(..., stream=...)` does not auto-generate any headers on the request instance.\"?",
+   "gold_ids": [
+    "release:0.18.1",
+    "pr:1607"
+   ],
+   "gold_answer": "0.18.1",
+   "answer_markdown": "The change \"Ensure that `Request(..., stream=...)` does not auto-generate any headers on the request instance.\" was first included in version 0.18.1 [[release:0.18.1]].",
+   "citations": [
+    {
+     "id": "release:0.18.1",
+     "quote": "Version 0.18.1\n## 0.18.1 (29th April, 2021)\n\n ### Changed\n\n * Update brotli support to use the `brotlicffi` package (Pull #1605)\n * Ensure that `Request(..., stream=...)` does not auto-generate any headers on the request instance. (Pull #1607)"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1295",
+    "pr:1583",
+    "pr:1617",
+    "issue:724",
+    "issue:152",
+    "issue:956",
+    "release:0.18.1",
+    "pr:2278",
+    "issue:1226",
+    "pr:898"
+   ],
+   "context_ids": [
+    "pr:1295",
+    "pr:1583",
+    "pr:1617",
+    "issue:724",
+    "issue:152",
+    "issue:956",
+    "release:0.18.1",
+    "pr:2278",
+    "issue:1226",
+    "pr:898"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 4840,
+    "prompt_tokens": 4650,
+    "completion_tokens": 190,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.067,
+   "cited_ids": [
+    "release:0.18.1"
+   ],
+   "cited_existing": {
+    "release:0.18.1": "release:0.18.1"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies version 0.18.1 as the first release containing the specified change, supported by the provided release evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 837,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-release-095",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Add `httpx.MockTransport()`, allowing to mock out a transport using pre-determined responses.\"?",
+   "gold_ids": [
+    "release:0.17.0",
+    "pr:1401",
+    "pr:1449"
+   ],
+   "gold_answer": "0.17.0",
+   "answer_markdown": "The change \"Add `httpx.MockTransport()`, allowing to mock out a transport using pre-determined responses.\" was first included in version `0.17.0` [[release:0.17.0]].",
+   "citations": [
+    {
+     "id": "release:0.17.0",
+     "quote": "Add `httpx.MockTransport()`, allowing to mock out a transport using pre-determined responses. (Pull #1401, Pull #1449)"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1401",
+    "issue:1394",
+    "issue:1303",
+    "issue:1274",
+    "release:0.17.0",
+    "file:python/httpx/_transports/mock.py",
+    "file:httpx/_transports/mock.py",
+    "pr:1621",
+    "commit:9c7c2ace99ce6732377e18d35bcdca1a8f1d37e4",
+    "issue:1302"
+   ],
+   "context_ids": [
+    "pr:1401",
+    "issue:1394",
+    "issue:1303",
+    "issue:1274",
+    "release:0.17.0",
+    "file:python/httpx/_transports/mock.py",
+    "file:httpx/_transports/mock.py",
+    "pr:1621",
+    "commit:9c7c2ace99ce6732377e18d35bcdca1a8f1d37e4",
+    "issue:1302"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 3910,
+    "prompt_tokens": 3779,
+    "completion_tokens": 131,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.395,
+   "cited_ids": [
+    "release:0.17.0"
+   ],
+   "cited_existing": {
+    "release:0.17.0": "release:0.17.0"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.3333333333333333,
+   "retrieval_recall": 0.6666666666666666,
+   "retrieval_hit": true,
+   "context_recall": 0.6666666666666666,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that version 0.17.0 first included httpx.MockTransport(), and cites the appropriate release evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1968,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-release-096",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Added support for monitoring download progress with `response.num_bytes_downloaded`.\"?",
+   "gold_ids": [
+    "release:0.15.0",
+    "pr:1268"
+   ],
+   "gold_answer": "0.15.0",
+   "answer_markdown": "The feature \"Added support for monitoring download progress with `response.num_bytes_downloaded`\" was first included in version 0.15.0 [[release:0.15.0]].",
+   "citations": [
+    {
+     "id": "release:0.15.0",
+     "quote": "Added support for monitoring download progress with `response.num_bytes_downloaded`. (Pull #1268)"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1301",
+    "issue:1208",
+    "issue:1392",
+    "pr:1268",
+    "release:0.15.0",
+    "issue:947",
+    "issue:2443",
+    "pr:3480",
+    "issue:2934",
+    "issue:1479"
+   ],
+   "context_ids": [
+    "pr:1301",
+    "issue:1208",
+    "issue:1392",
+    "pr:1268",
+    "release:0.15.0",
+    "issue:947",
+    "issue:2443",
+    "pr:3480",
+    "issue:2934",
+    "issue:1479"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 5719,
+    "prompt_tokens": 5277,
+    "completion_tokens": 442,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 9.122,
+   "cited_ids": [
+    "release:0.15.0"
+   ],
+   "cited_existing": {
+    "release:0.15.0": "release:0.15.0"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies version 0.15.0 as the release that introduced the feature, and the evidence provided directly supports this claim.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1903,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-release-097",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Call into transport `__enter__`/`__exit__` or `__aenter__`/`__aexit__` when client is used in a context manager style.\"?",
+   "gold_ids": [
+    "release:0.14.3",
+    "pr:1218"
+   ],
+   "gold_answer": "0.14.3",
+   "answer_markdown": "The provided evidence does not state which released version of `encode/httpx` first included the change to call into transport `__enter__`/`__exit__` or `__aenter__`/`__aexit__` when the client is used as a context manager. While the issue [[issue:1145]] and the corresponding pull request [[pr:1218]] document the implementation of this feature, the evidence does not link these to a specific release version.",
+   "citations": [
+    {
+     "id": "issue:1145",
+     "quote": "We need to ensure that the Client `__enter__`/`__exit__` and `__aenter__`/`__aexit__` methods also call into the transport dunder methods, for all installed transports/proxies."
+    },
+    {
+     "id": "pr:1218",
+     "quote": "Closes https://github.com/encode/httpx/issues/1145"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:1145",
+    "pr:1218",
+    "pr:2452",
+    "pr:998",
+    "issue:1358",
+    "issue:1092",
+    "issue:1317",
+    "pr:1355",
+    "issue:403",
+    "issue:917"
+   ],
+   "context_ids": [
+    "issue:1145",
+    "pr:1218",
+    "pr:2452",
+    "pr:998",
+    "issue:1358",
+    "issue:1092",
+    "issue:1317",
+    "pr:1355",
+    "issue:403",
+    "issue:917"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 6873,
+    "prompt_tokens": 5599,
+    "completion_tokens": 1274,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 6.65,
+   "cited_ids": [
+    "issue:1145",
+    "pr:1218"
+   ],
+   "cited_existing": {
+    "issue:1145": "issue:1145",
+    "pr:1218": "pr:1218"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the evidence does not state the release version. The provided gold evidence [release:0.14.3] explicitly lists the change 'Call into transport `__enter__`/`__exit__` or `__aenter__`/`__aexit__` when client is used in a context manager style. (Pull #1218)' under the version 0.14.3 header.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1950,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-release-098",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Use `httpx.Limits()` instead of `httpx.PoolLimits()`, and `limits=...` instead of `pool_limits=...`.\"?",
+   "gold_ids": [
+    "release:0.14.0",
+    "pr:1113"
+   ],
+   "gold_answer": "0.14.0",
+   "answer_markdown": "The change to use `httpx.Limits()` instead of `httpx.PoolLimits()` and `limits=...` instead of `pool_limits=...` was first included in release **0.14.0** [[release:0.14.0]].",
+   "citations": [
+    {
+     "id": "release:0.14.0",
+     "quote": "Use `httpx.Limits()` instead of `httpx.PoolLimits()`, and `limits=...` instead of `pool_limits=...`."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1113",
+    "issue:1094",
+    "pr:968",
+    "issue:948",
+    "issue:708",
+    "pr:1083",
+    "pr:980",
+    "commit:991915a9350cf61261df94856291d0516b0218fd",
+    "release:0.14.0",
+    "pr:712"
+   ],
+   "context_ids": [
+    "pr:1113",
+    "issue:1094",
+    "pr:968",
+    "issue:948",
+    "issue:708",
+    "pr:1083",
+    "pr:980",
+    "commit:991915a9350cf61261df94856291d0516b0218fd",
+    "release:0.14.0",
+    "pr:712"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 3916,
+    "prompt_tokens": 3648,
+    "completion_tokens": 268,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.172,
+   "cited_ids": [
+    "release:0.14.0"
+   ],
+   "cited_existing": {
+    "release:0.14.0": "release:0.14.0"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies version 0.14.0 as the released version that included the change, supported by the provided release evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1515,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-release-099",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Added `URLLib3Transport` class for optional `urllib3` transport support.\"?",
+   "gold_ids": [
+    "release:0.13.0",
+    "pr:804",
+    "pr:963"
+   ],
+   "gold_answer": "0.13.0",
+   "answer_markdown": "The evidence does not mention which released version first included the change adding the `URLLib3Transport` class for optional `urllib3` transport support.",
+   "citations": [],
+   "retrieved_ids": [
+    "file:httpx/_transports/urllib3.py",
+    "pr:969",
+    "issue:966",
+    "pr:1182",
+    "issue:1143",
+    "issue:1014",
+    "commit:c30acf09fb357d5c5fc24134db220e9d99322360",
+    "pr:963",
+    "release:0.13.1",
+    "issue:965"
+   ],
+   "context_ids": [
+    "file:httpx/_transports/urllib3.py",
+    "pr:969",
+    "issue:966",
+    "pr:1182",
+    "issue:1143",
+    "issue:1014",
+    "commit:c30acf09fb357d5c5fc24134db220e9d99322360",
+    "pr:963",
+    "release:0.13.1",
+    "issue:965"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 3192,
+    "prompt_tokens": 3143,
+    "completion_tokens": 49,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 0.787,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.3333333333333333,
+   "retrieval_hit": true,
+   "context_recall": 0.3333333333333333,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The user's prompt contains a gold answer of 0.13.0 and the grader expects the correct version, but the response provided in the context under 'Answer to judge' falsely claimed that the evidence does not mention the released version.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1665,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-release-100",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Switch to `response.aclose()` and `client.aclose()` for explicit closing.\"?",
+   "gold_ids": [
+    "release:0.10.0",
+    "pr:674",
+    "pr:675"
+   ],
+   "gold_answer": "0.10.0",
+   "answer_markdown": "The changes to switch to `response.aclose()` and `client.aclose()` were first included in version 0.10.0 [[issue:667]].",
+   "citations": [
+    {
+     "id": "issue:667",
+     "quote": "Let's get squared away what we need for Version 0.10.0. ... We need Response.read() and Response.close() to be Response.aread() and Response.aclose(). ... We ought to have Client.close() become Client.aclose() for consistency."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:667",
+    "commit:d5da7430a2be8134c826b17d58e4340de01b966e",
+    "issue:1813",
+    "issue:1463",
+    "issue:1464",
+    "issue:3782",
+    "pr:675",
+    "pr:1465",
+    "issue:1332",
+    "issue:1042"
+   ],
+   "context_ids": [
+    "issue:667",
+    "commit:d5da7430a2be8134c826b17d58e4340de01b966e",
+    "issue:1813",
+    "issue:1463",
+    "issue:1464",
+    "issue:3782",
+    "pr:675",
+    "pr:1465",
+    "issue:1332",
+    "issue:1042"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 7336,
+    "prompt_tokens": 6854,
+    "completion_tokens": 482,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.284,
+   "cited_ids": [
+    "issue:667"
+   ],
+   "cited_existing": {
+    "issue:667": "issue:667"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.3333333333333333,
+   "retrieval_hit": true,
+   "context_recall": 0.3333333333333333,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies version 0.10.0 as the release containing the changes. While it cites issue 667 instead of the specific PRs (674 and 675), issue 667 is the tracking issue for version 0.10.0 that explicitly lists these changes, making the citation relevant and supportive of the claim.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1043,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-release-101",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Pool timeouts are now on the timeout configuration, not the pool limits configuration.\"?",
+   "gold_ids": [
+    "release:0.9.0",
+    "pr:563"
+   ],
+   "gold_answer": "0.9.0",
+   "answer_markdown": "The change moving pool timeouts to the timeout configuration was first included in version 0.14.0 [[release:0.14.0]]. The release notes for 0.14.0 indicate that `httpx.Timeout()` usage should now include an explicit default, providing the example `httpx.Timeout(None, pool=5.0)` [[release:0.14.0]].",
+   "citations": [
+    {
+     "id": "release:0.14.0",
+     "quote": "Usage of `httpx.Timeout()` should now always include an explicit default. Eg. `httpx.Timeout(None, pool=5.0)`."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1420",
+    "release:0.14.0",
+    "pr:1083",
+    "issue:1094",
+    "issue:1092",
+    "issue:557",
+    "commit:f932af9172d15a803ad40061a4c2c0cd891645cf",
+    "issue:578",
+    "issue:817",
+    "commit:2f54b200deda274fe71ca678419142329111d6f7"
+   ],
+   "context_ids": [
+    "pr:1420",
+    "release:0.14.0",
+    "pr:1083",
+    "issue:1094",
+    "issue:1092",
+    "issue:557",
+    "commit:f932af9172d15a803ad40061a4c2c0cd891645cf",
+    "issue:578",
+    "issue:817",
+    "commit:2f54b200deda274fe71ca678419142329111d6f7"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 6760,
+    "prompt_tokens": 5535,
+    "completion_tokens": 1225,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 10.604,
+   "cited_ids": [
+    "release:0.14.0"
+   ],
+   "cited_existing": {
+    "release:0.14.0": "release:0.14.0"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly identifies version 0.14.0 as the release that introduced the change regarding pool timeouts. The gold evidence clearly indicates that this change was introduced in version 0.9.0 via PR 563.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 957,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "release:0.14.0"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 1,
+   "correct": false
+  },
+  {
+   "id": "httpx-release-102",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Add `.build_request()` method to `Client` and `AsyncClient`.\"?",
+   "gold_ids": [
+    "release:0.7.3",
+    "pr:319"
+   ],
+   "gold_answer": "0.7.3",
+   "answer_markdown": "The provided evidence does not state which released version first included the `.build_request()` method. While the evidence confirms that the method was added via pull request [[pr:319]] and commit [[commit:08edfac37dbe94faf5b99f09d62cadf608d010e0]], it does not contain information regarding specific release versions.",
+   "citations": [
+    {
+     "id": "pr:319",
+     "quote": "Add `build_request` for `Client`"
+    },
+    {
+     "id": "commit:08edfac37dbe94faf5b99f09d62cadf608d010e0",
+     "quote": "Add `build_request` to `Client` (#319)"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:319",
+    "issue:174",
+    "commit:08edfac37dbe94faf5b99f09d62cadf608d010e0",
+    "issue:2491",
+    "pr:2247",
+    "file:httpx/_clients/_async_client.py",
+    "issue:84",
+    "file:httpx/_async/client.py",
+    "issue:795",
+    "pr:3990"
+   ],
+   "context_ids": [
+    "pr:319",
+    "issue:174",
+    "commit:08edfac37dbe94faf5b99f09d62cadf608d010e0",
+    "issue:2491",
+    "pr:2247",
+    "file:httpx/_clients/_async_client.py",
+    "issue:84",
+    "file:httpx/_async/client.py",
+    "issue:795",
+    "pr:3990"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 2942,
+    "prompt_tokens": 2597,
+    "completion_tokens": 345,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.206,
+   "cited_ids": [
+    "pr:319",
+    "commit:08edfac37dbe94faf5b99f09d62cadf608d010e0"
+   ],
+   "cited_existing": {
+    "pr:319": "pr:319",
+    "commit:08edfac37dbe94faf5b99f09d62cadf608d010e0": "commit:08edfac37dbe94faf5b99f09d62cadf608d010e0"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the provided evidence does not state the released version, whereas the gold evidence and context support that version 0.7.3 included the change.",
+   "judge_usage": {
+    "llm_calls": 6,
+    "tokens": 1196,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-release-103",
+   "repo": "encode/httpx",
+   "category": "release",
+   "variant": "dense",
+   "question": "In encode/httpx, which released version first included this change: \"Add `Response.stream_text()` with incremental encoding detection.\"?",
+   "gold_ids": [
+    "release:0.7.0",
+    "pr:183"
+   ],
+   "gold_answer": "0.7.0",
+   "answer_markdown": "The evidence provided does not state which released version first included the change: \"Add `Response.stream_text()` with incremental encoding detection.\"",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:2852",
+    "pr:183",
+    "issue:872",
+    "pr:1152",
+    "commit:d8df61b44b9de52c9639cf2da828fc5ed364b004",
+    "issue:1479",
+    "release:0.25.1",
+    "pr:2165",
+    "issue:1018",
+    "pr:575"
+   ],
+   "context_ids": [
+    "pr:2852",
+    "pr:183",
+    "issue:872",
+    "pr:1152",
+    "commit:d8df61b44b9de52c9639cf2da828fc5ed364b004",
+    "issue:1479",
+    "release:0.25.1",
+    "pr:2165",
+    "issue:1018",
+    "pr:575"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 4772,
+    "prompt_tokens": 4726,
+    "completion_tokens": 46,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.309,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly states that the evidence does not provide the information, whereas the provided gold evidence (release:0.7.0 and pr:183) clearly links the feature to the 0.7.0 release.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 721,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-revert-079",
+   "repo": "encode/httpx",
+   "category": "revert",
+   "variant": "dense",
+   "question": "In encode/httpx, was the change \"Raise `TypeError` on invalid query params. (#2523)\" reverted? If it was, which commit reverted it and what reason was given?",
+   "gold_ids": [
+    "commit:bddd774ce065f3442c1f46af1db5b85b1bfb7613",
+    "commit:4cbf13ece2e584b45b935df0a0c670e1863c4569",
+    "pr:2539"
+   ],
+   "gold_answer": "Yes. Commit bddd774ce0 \"Revert \"Raise `TypeError` on invalid query params. (#2523)\" (#2539)\" reverted commit 4cbf13ece2.",
+   "answer_markdown": "Yes, the change \"Raise `TypeError` on invalid query params. (#2523)\" was reverted [[pr:2539], [commit:bddd774ce065f3442c1f46af1db5b85b1bfb7613]]. It was reverted by commit `bddd774ce065f3442c1f46af1db5b85b1bfb7613` (via pull request #2539) [[pr:2539], [commit:bddd774ce065f3442c1f46af1db5b85b1bfb7613]]. The reason given was that the change was potentially breaking and should instead be considered for a future release (i.e. 0.24.0), as it had accidentally crept into a minor release [[pr:2539]].",
+   "citations": [
+    {
+     "id": "pr:2539",
+     "quote": "Revert \"Raise `TypeError` on invalid query params. (#2523)\"\n\nThis reverts commit 4cbf13ece2e584b45b935df0a0c670e1863c4569 / PR #2523\n\nSee discussion at https://github.com/encode/httpx/discussions/2538 and in #2523 — this change is potentially breaking and should be considered for a future release instead (i.e. 0.24.0)."
+    },
+    {
+     "id": "commit:bddd774ce065f3442c1f46af1db5b85b1bfb7613",
+     "quote": "Revert \"Raise `TypeError` on invalid query params. (#2523)\" (#2539)"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:2523",
+    "pr:2539",
+    "commit:bddd774ce065f3442c1f46af1db5b85b1bfb7613",
+    "issue:3433",
+    "pr:2515",
+    "pr:374",
+    "pr:2723",
+    "pr:268",
+    "issue:1064",
+    "issue:3170"
+   ],
+   "context_ids": [
+    "pr:2523",
+    "pr:2539",
+    "commit:bddd774ce065f3442c1f46af1db5b85b1bfb7613",
+    "issue:3433",
+    "pr:2515",
+    "pr:374",
+    "pr:2723",
+    "pr:268",
+    "issue:1064",
+    "issue:3170"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 5314,
+    "prompt_tokens": 4844,
+    "completion_tokens": 470,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.854,
+   "cited_ids": [
+    "pr:2539",
+    "commit:bddd774ce065f3442c1f46af1db5b85b1bfb7613"
+   ],
+   "cited_existing": {
+    "pr:2539": "pr:2539",
+    "commit:bddd774ce065f3442c1f46af1db5b85b1bfb7613": "commit:bddd774ce065f3442c1f46af1db5b85b1bfb7613"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.6666666666666666,
+   "retrieval_recall": 0.6666666666666666,
+   "retrieval_hit": true,
+   "context_recall": 0.6666666666666666,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that the change was reverted, names the correct commit and PR, and accurately gives the reason provided in the history.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1502,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-revert-080",
+   "repo": "encode/httpx",
+   "category": "revert",
+   "variant": "dense",
+   "question": "In encode/httpx, was the change \"Add content-length header for empty bytestream (#866)\" reverted? If it was, which commit reverted it and what reason was given?",
+   "gold_ids": [
+    "commit:631ba97635262fc72556a1638bac42cc843fe2ea",
+    "commit:939f3ce7ce43d11f3a9829dabaa292b3a906b56d",
+    "pr:898"
+   ],
+   "gold_answer": "Yes. Commit 631ba97635 \"Revert \"Add content-length header for empty bytestream (#866)\" (#898)\" reverted commit 939f3ce7ce.",
+   "answer_markdown": "Yes, the change \"Add content-length header for empty bytestream (#866)\" was reverted [commit:631ba97635262fc72556a1638bac42cc843fe2ea]. It was reverted by commit `631ba97635262fc72556a1638bac42cc843fe2ea` (via pull request #898) [pr:898, commit:631ba97635262fc72556a1638bac42cc843fe2ea]. The reason given was that while it improved RFC behavior in one case, it regressed it in another regarding whether user agents should send a Content-Length header when a request message does not contain a payload body and method semantics do not anticipate such a body [pr:866].",
+   "citations": [
+    {
+     "id": "commit:631ba97635262fc72556a1638bac42cc843fe2ea",
+     "quote": "Revert \"Add content-length header for empty bytestream (#866)\" (#898)"
+    },
+    {
+     "id": "pr:898",
+     "quote": "Revert \"Add Content-Length header for empty bytestream\"\nReverts encode/httpx#866"
+    },
+    {
+     "id": "pr:866",
+     "quote": "I'd suggest we might want to start off with a PR reverting this change, since it improves the RFC behaviour in one case, but regresses it in another"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:866",
+    "pr:898",
+    "commit:631ba97635262fc72556a1638bac42cc843fe2ea",
+    "commit:939f3ce7ce43d11f3a9829dabaa292b3a906b56d",
+    "issue:1168",
+    "issue:987",
+    "pr:3948",
+    "pr:857",
+    "pr:310",
+    "pr:1352"
+   ],
+   "context_ids": [
+    "pr:866",
+    "pr:898",
+    "commit:631ba97635262fc72556a1638bac42cc843fe2ea",
+    "commit:939f3ce7ce43d11f3a9829dabaa292b3a906b56d",
+    "issue:1168",
+    "issue:987",
+    "pr:3948",
+    "pr:857",
+    "pr:310",
+    "pr:1352"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 4649,
+    "prompt_tokens": 4233,
+    "completion_tokens": 416,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.549,
+   "cited_ids": [
+    "commit:631ba97635262fc72556a1638bac42cc843fe2ea",
+    "pr:898",
+    "pr:866"
+   ],
+   "cited_existing": {
+    "commit:631ba97635262fc72556a1638bac42cc843fe2ea": "commit:631ba97635262fc72556a1638bac42cc843fe2ea",
+    "pr:898": "pr:898",
+    "pr:866": "pr:866"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.6666666666666666,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that the change was reverted, names the correct commit and PR, and provides the appropriate reason based on the provided evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1510,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-revert-081",
+   "repo": "encode/httpx",
+   "category": "revert",
+   "variant": "dense",
+   "question": "In encode/httpx, was the change \"Use Python 3.8 asyncio.Stream where possible (#369)\" reverted? If it was, which commit reverted it and what reason was given?",
+   "gold_ids": [
+    "commit:86a0eb0268bdc4beeb90d8136546233cd8401b0e",
+    "commit:71cbde8ba4cab32dd96ccb91e9db20216587fae9",
+    "pr:423"
+   ],
+   "gold_answer": "Yes. Commit 86a0eb0268 \"Revert \"Use Python 3.8 asyncio.Stream where possible (#369)\" (#423)\" reverted commit 71cbde8ba4.",
+   "answer_markdown": "Yes, the change \"Use Python 3.8 asyncio.Stream where possible (#369)\" was reverted [[commit:86a0eb0268bdc4beeb90d8136546233cd8401b0e]]. It was reverted because Python/asyncio decided to revert the new streaming API (Python issue 38242) [[issue:256]].",
+   "citations": [
+    {
+     "id": "commit:86a0eb0268bdc4beeb90d8136546233cd8401b0e",
+     "quote": "Revert \"Use Python 3.8 asyncio.Stream where possible (#369)\" (#423)"
+    },
+    {
+     "id": "issue:256",
+     "quote": "It looks like asyncio is reverting the new streaming API: https://bugs.python.org/issue38242. Does that means the work from #369 is going to be irrelevant? ... Looks like we’re going to have to revert too, indeed."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:369",
+    "commit:86a0eb0268bdc4beeb90d8136546233cd8401b0e",
+    "issue:515",
+    "commit:71cbde8ba4cab32dd96ccb91e9db20216587fae9",
+    "issue:256",
+    "pr:339",
+    "pr:1348",
+    "pr:2813",
+    "pr:1352",
+    "issue:2491"
+   ],
+   "context_ids": [
+    "pr:369",
+    "commit:86a0eb0268bdc4beeb90d8136546233cd8401b0e",
+    "issue:515",
+    "commit:71cbde8ba4cab32dd96ccb91e9db20216587fae9",
+    "issue:256",
+    "pr:339",
+    "pr:1348",
+    "pr:2813",
+    "pr:1352",
+    "issue:2491"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 3868,
+    "prompt_tokens": 3590,
+    "completion_tokens": 278,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.452,
+   "cited_ids": [
+    "commit:86a0eb0268bdc4beeb90d8136546233cd8401b0e",
+    "issue:256"
+   ],
+   "cited_existing": {
+    "commit:86a0eb0268bdc4beeb90d8136546233cd8401b0e": "commit:86a0eb0268bdc4beeb90d8136546233cd8401b0e",
+    "issue:256": "issue:256"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.3333333333333333,
+   "retrieval_recall": 0.6666666666666666,
+   "retrieval_hit": true,
+   "context_recall": 0.6666666666666666,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": false,
+   "judge_reason": "The answer correctly identifies that the change was reverted and cites the correct commit, but it provides an incorrect reason for the revert. The answer claims the revert was due to Python/asyncio reverting the streaming API (citing issue 256), whereas the actual evidence (PR 423) indicates the revert was due to failing tests in Travis CI on Python 3.8.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1959,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "issue:256"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 1,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-055",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_decoders.py` was changed by a merged pull request that resolved the issue \"Zstandard data is incomplete on HEAD requests\". Why was `httpx/_decoders.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:3412",
+    "issue:3411"
+   ],
+   "gold_answer": "PR #3412 \"Handle empty zstd responses\" resolved issue #3411 \"Zstandard data is incomplete on HEAD requests\".",
+   "answer_markdown": "The evidence provided does not mention the pull request that resolved the issue \"Zstandard data is incomplete on HEAD requests\" or why `httpx/_decoders.py` was changed in relation to it.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:3275",
+    "pr:3139",
+    "pr:3725",
+    "issue:3411",
+    "file:httpx/_decoders.py",
+    "issue:756",
+    "file:httpx/decoders.py",
+    "pr:1083",
+    "pr:3613",
+    "issue:2712"
+   ],
+   "context_ids": [
+    "pr:3275",
+    "pr:3139",
+    "pr:3725",
+    "issue:3411",
+    "file:httpx/_decoders.py",
+    "issue:756",
+    "file:httpx/decoders.py",
+    "pr:1083",
+    "pr:3613",
+    "issue:2712"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 5294,
+    "prompt_tokens": 5236,
+    "completion_tokens": 58,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.133,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer fails to explain why `httpx/_decoders.py` was changed and what the PR did, incorrectly claiming the evidence does not mention it.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 649,
+    "model": "gemini-3.6-flash",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-why-056",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_urlparse.py` was changed by a merged pull request that resolved the issue \"Use percent-encoding for `/` in query params, for better robustness.\". Why was `httpx/_urlparse.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2723",
+    "issue:2721"
+   ],
+   "gold_answer": "PR #2723 \"Always encode forward slashes as `%2F` in query parameters\" resolved issue #2721 \"Use percent-encoding for `/` in query params, for better robustness.\".",
+   "answer_markdown": "The file `httpx/_urlparse.py` was changed by the pull request [pr:2723] which closed issue [issue:2721] (\"Use percent-encoding for `/` in query params, for better robustness.\") [pr:2723]. The pull request encoded `/` as `%2F` in query parameters to provide more robust behavior that matches browser implementations [pr:2723].",
+   "citations": [
+    {
+     "id": "pr:2723",
+     "quote": "Encodes `/` as `%2F` in query parameters for more robust behavior matching browser implementations. See issue for discussion."
+    },
+    {
+     "id": "issue:2721",
+     "quote": "Use percent-encoding for `/` in query params, for better robustness."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2721",
+    "pr:2990",
+    "pr:3906",
+    "pr:2723",
+    "issue:2536",
+    "pr:1289",
+    "issue:2670",
+    "pr:1237",
+    "pr:1943",
+    "issue:3565"
+   ],
+   "context_ids": [
+    "issue:2721",
+    "pr:2990",
+    "pr:3906",
+    "pr:2723",
+    "issue:2536",
+    "pr:1289",
+    "issue:2670",
+    "pr:1237",
+    "pr:1943",
+    "issue:3565"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 5596,
+    "prompt_tokens": 5393,
+    "completion_tokens": 203,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.286,
+   "cited_ids": [
+    "pr:2723",
+    "issue:2721"
+   ],
+   "cited_existing": {
+    "pr:2723": "pr:2723",
+    "issue:2721": "issue:2721"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies the pull request and issue involved, and accurately explains that the change was made to encode forward slashes as %2F in query parameters for better robustness.",
+   "judge_usage": {
+    "llm_calls": 4,
+    "tokens": 2238,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-057",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_utils.py` was changed by a merged pull request that resolved the issue \"NetRCInfo.netrc_info() doesn't work when run in a systemd service with DynamicUser=true\". Why was `httpx/_utils.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2535",
+    "issue:2532"
+   ],
+   "gold_answer": "PR #2535 \"Add `NetRCAuth()` class.\" resolved issue #2532 \"NetRCInfo.netrc_info() doesn't work when run in a systemd service with DynamicUser=true\".",
+   "answer_markdown": "The evidence provided does not mention the merged pull request that resolved the issue \"NetRCInfo.netrc_info() doesn't work when run in a systemd service with DynamicUser=true\", nor does it explain why `httpx/_utils.py` was changed by that specific pull request.",
+   "citations": [],
+   "retrieved_ids": [
+    "issue:2532",
+    "pr:1943",
+    "pr:2652",
+    "issue:2184",
+    "pr:1289",
+    "file:python/httpx/_utils.py",
+    "file:httpx/utils.py",
+    "file:httpx/_utils.py",
+    "pr:1083",
+    "pr:810"
+   ],
+   "context_ids": [
+    "issue:2532",
+    "pr:1943",
+    "pr:2652",
+    "issue:2184",
+    "pr:1289",
+    "file:python/httpx/_utils.py",
+    "file:httpx/utils.py",
+    "file:httpx/_utils.py",
+    "pr:1083",
+    "pr:810"
+   ],
+   "usage": {
+    "llm_calls": 2,
+    "tokens": 4367,
+    "prompt_tokens": 4288,
+    "completion_tokens": 79,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 3.857,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that the provided evidence does not contain details about `httpx/_utils.py` or the specific pull request changing it, accurately reflecting the limitations of the provided context.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1472,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-058",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_models.py` was changed by a merged pull request that resolved the issue \"Relax `HeaderTypes` type alias definition\". Why was `httpx/_models.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2317",
+    "issue:2314"
+   ],
+   "gold_answer": "PR #2317 \"Relax `HeaderTypes` type alias definition\" resolved issue #2314 \"Relax `HeaderTypes` type alias definition\".",
+   "answer_markdown": "The provided evidence does not mention any changes to `httpx/_models.py` in relation to the pull request that relaxed the `HeaderTypes` type alias definition (pr:2317). Instead, the evidence indicates that pr:2317 replaced `Dict` with `Mapping` in `httpx/_types.py` [[pr:2317]].",
+   "citations": [
+    {
+     "id": "pr:2317",
+     "quote": "This replaces Dict[..., ...] with Mapping[..., ...] in the union definition for HeaderTypes. Closes #2314."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:2386",
+    "pr:2278",
+    "pr:2317",
+    "pr:161",
+    "pr:1289",
+    "pr:1248",
+    "pr:1284",
+    "issue:1413",
+    "issue:2314",
+    "pr:2465"
+   ],
+   "context_ids": [
+    "issue:2386",
+    "pr:2278",
+    "pr:2317",
+    "pr:161",
+    "pr:1289",
+    "pr:1248",
+    "pr:1284",
+    "issue:1413",
+    "issue:2314",
+    "pr:2465"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 4219,
+    "prompt_tokens": 3506,
+    "completion_tokens": 713,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.391,
+   "cited_ids": [
+    "pr:2317"
+   ],
+   "cited_existing": {
+    "pr:2317": "pr:2317"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": false,
+   "judge_reason": "The answer correctly points out that the evidence shows changes in httpx/_types.py rather than httpx/_models.py, but according to the task definition, answers stating they could not find the information or that contradict the premise are considered incorrect.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1151,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-059",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_main.py` was changed by a merged pull request that resolved the issue \"Displaying binary responses in the command line client.\". Why was `httpx/_main.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:2076",
+    "issue:2049"
+   ],
+   "gold_answer": "PR #2076 \"Suppress binary output on the command line.\" resolved issue #2049 \"Displaying binary responses in the command line client.\".",
+   "answer_markdown": "The provided evidence does not contain information about the pull request that resolved the issue \"Displaying binary responses in the command line client.\" or why `httpx/_main.py` was changed by it.",
+   "citations": [],
+   "retrieved_ids": [
+    "file:python/httpx/_main.py",
+    "file:httpx/__main__.py",
+    "pr:1943",
+    "file:httpx/_cli/main.py",
+    "file:httpx/_main.py",
+    "issue:2184",
+    "pr:1237",
+    "pr:1197",
+    "pr:1083",
+    "issue:2712"
+   ],
+   "context_ids": [
+    "file:python/httpx/_main.py",
+    "file:httpx/__main__.py",
+    "pr:1943",
+    "file:httpx/_cli/main.py",
+    "file:httpx/_main.py",
+    "issue:2184",
+    "pr:1237",
+    "pr:1197",
+    "pr:1083",
+    "issue:2712"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 3809,
+    "prompt_tokens": 3751,
+    "completion_tokens": 58,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.2,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the provided evidence does not contain information about the pull request or why httpx/_main.py was changed, whereas the gold evidence clearly describes PR #2076 and issue #2049.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1752,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-why-060",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_utils.py` was changed by a merged pull request that resolved the issue \"detect length of file-like object?\". Why was `httpx/_utils.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1619",
+    "issue:1490"
+   ],
+   "gold_answer": "PR #1619 \"Prefer `Content-Length` over `Transfer-Encoding: chunked` for `content=<file-like>` cases.\" resolved issue #1490 \"detect length of file-like object?\".",
+   "answer_markdown": "The provided evidence does not contain information about a merged pull request resolving the issue \"detect length of file-like object?\" or detailing why `httpx/_utils.py` was changed in connection to that specific issue.",
+   "citations": [],
+   "retrieved_ids": [
+    "issue:1490",
+    "pr:1943",
+    "pr:1289",
+    "pr:3948",
+    "pr:310",
+    "pr:1237",
+    "pr:2510",
+    "pr:1484",
+    "pr:1608",
+    "pr:2744"
+   ],
+   "context_ids": [
+    "issue:1490",
+    "pr:1943",
+    "pr:1289",
+    "pr:3948",
+    "pr:310",
+    "pr:1237",
+    "pr:2510",
+    "pr:1484",
+    "pr:1608",
+    "pr:2744"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 5186,
+    "prompt_tokens": 4493,
+    "completion_tokens": 693,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 2.459,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the evidence does not contain information about the merged pull request resolving issue 'detect length of file-like object?', whereas PR #1619 and Issue #1490 directly detail this change and why httpx/_utils.py was updated.",
+   "judge_usage": {
+    "llm_calls": 2,
+    "tokens": 1250,
+    "model": "gemini-3.6-flash",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-why-061",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_transports/wsgi.py` was changed by a merged pull request that resolved the issue \"environ[\"SERVER_PORT\"] can't be \"None\"\". Why was `httpx/_transports/wsgi.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1469",
+    "issue:1468"
+   ],
+   "gold_answer": "PR #1469 \"Handle default ports in WSGITransport\" resolved issue #1468 \"environ[\"SERVER_PORT\"] can't be \"None\"\".",
+   "answer_markdown": "`httpx/_transports/wsgi.py` was changed because `WSGITransport` unpacked the request URL into `scheme, host, port, full_path` where `port` was an `Optional[int]` [[issue:1468]]. When no port was explicitly set in the URL, `port` was `None`, resulting in `environ[",
+   "citations": [
+    {
+     "id": "issue:1468",
+     "quote": ""
+    }
+   ],
+   "retrieved_ids": [
+    "file:httpx/_transports/wsgi.py",
+    "file:python/httpx/_transports/wsgi.py",
+    "issue:1468",
+    "pr:1083",
+    "pr:3050",
+    "issue:947",
+    "pr:2801",
+    "release:0.14.0",
+    "pr:2708",
+    "issue:1274"
+   ],
+   "context_ids": [
+    "file:httpx/_transports/wsgi.py",
+    "file:python/httpx/_transports/wsgi.py",
+    "issue:1468",
+    "pr:1083",
+    "pr:3050",
+    "issue:947",
+    "pr:2801",
+    "release:0.14.0",
+    "pr:2708",
+    "issue:1274"
+   ],
+   "usage": {
+    "llm_calls": 2,
+    "tokens": 6333,
+    "prompt_tokens": 5973,
+    "completion_tokens": 360,
+    "provider": "gemini",
+    "model": "gemini-3.6-flash"
+   },
+   "latency_s": 25.471,
+   "cited_ids": [
+    "issue:1468"
+   ],
+   "cited_existing": {
+    "issue:1468": "issue:1468"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #1469 resolved issue #1468 regarding default ports and SERVER_PORT handling in WSGITransport.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1995,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-062",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_models.py` was changed by a merged pull request that resolved the issue \"ConnectError: [Errno -2] Name or service not known when URL contains IPv6\". Why was `httpx/_models.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1349",
+    "issue:1311"
+   ],
+   "gold_answer": "PR #1349 \"Correctly handle ipv6 addresses as a part of URL\" resolved issue #1311 \"ConnectError: [Errno -2] Name or service not known when URL contains IPv6\".",
+   "answer_markdown": "The evidence does not mention the pull request that changed `httpx/_models.py` or why it was modified in relation to the issue \"ConnectError: [Errno -2] Name or service not known when URL contains IPv6\".",
+   "citations": [],
+   "retrieved_ids": [
+    "issue:1311",
+    "pr:3916",
+    "pr:814",
+    "pr:849",
+    "pr:1083",
+    "pr:788",
+    "pr:1799",
+    "file:httpx/_requests.py",
+    "issue:3386",
+    "issue:2174"
+   ],
+   "context_ids": [
+    "issue:1311",
+    "pr:3916",
+    "pr:814",
+    "pr:849",
+    "pr:1083",
+    "pr:788",
+    "pr:1799",
+    "file:httpx/_requests.py",
+    "issue:3386",
+    "issue:2174"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 5344,
+    "prompt_tokens": 5277,
+    "completion_tokens": 67,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 5.345,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the evidence does not mention the pull request or the reason for the change. The provided evidence explicitly identifies PR #1349 as the fix for issue #1311 and explains that the change was necessary to correctly handle IPv6 addresses in URLs, specifically noting a problem in the URL constructor where IPv6 hosts needed to be enclosed in square brackets.",
+   "judge_usage": {
+    "llm_calls": 5,
+    "tokens": 1513,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-why-063",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_content_streams.py` was changed by a merged pull request that resolved the issue \"Separate `httpx.post(content=...)` from `httpx(data=...)`?\". Why was `httpx/_content_streams.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1266",
+    "issue:1210"
+   ],
+   "gold_answer": "PR #1266 \"Seperate `content=...` and `data=...` parameters\" resolved issue #1210 \"Separate `httpx.post(content=...)` from `httpx(data=...)`?\".",
+   "answer_markdown": "The file `httpx/_content_streams.py` was changed by pull request `[pr:1266]` to support separating the `content` and `data` parameters. This pull request added support for using `content` (e.g., `httpx.post(..., content=<bytes|byte iterator|byte aiterator>)`) to upload raw content, distinguishing it from using `data` (e.g., `httpx.post(..., data=<dict>)`) for sending form data.",
+   "citations": [
+    {
+     "id": "pr:1266",
+     "quote": "Seperate `content=...` and `data=...` parameters... Adds support for eg. `httpx.post(..., content=<bytes|byte iterator|byte aiterator>)` for uploading raw content. This is distinct from `httpx.post(..., data=<dict>)` for sending form data."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1583",
+    "pr:1083",
+    "pr:1943",
+    "pr:2494",
+    "file:httpx/_content_streams.py",
+    "pr:1266",
+    "pr:1289",
+    "pr:1295",
+    "pr:1237",
+    "pr:3670"
+   ],
+   "context_ids": [
+    "pr:1583",
+    "pr:1083",
+    "pr:1943",
+    "pr:2494",
+    "file:httpx/_content_streams.py",
+    "pr:1266",
+    "pr:1289",
+    "pr:1295",
+    "pr:1237",
+    "pr:3670"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 3682,
+    "prompt_tokens": 3338,
+    "completion_tokens": 344,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.192,
+   "cited_ids": [
+    "pr:1266"
+   ],
+   "cited_existing": {
+    "pr:1266": "pr:1266"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies the pull request (pr:1266) and the issue it resolved (issue:1210), and accurately describes the purpose of the change (separating content and data parameters for raw content vs form data).",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1428,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-064",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_client.py` was changed by a merged pull request that resolved the issue \"Add warning about unclosed AsyncClient\". Why was `httpx/_client.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1197",
+    "issue:871"
+   ],
+   "gold_answer": "PR #1197 \"Issue warning on unclosed `AsyncClient`.\" resolved issue #871 \"Add warning about unclosed AsyncClient\".",
+   "answer_markdown": "The file `httpx/_client.py` was changed in pull request `pr:1197` to address the issue of unclosed `AsyncClient` instances [[pr:1197]], [[issue:871]]. The pull request implemented a check in the `__del__` method of `Client` and `AsyncClient` to issue a `UserWarning` if a client is garbage collected without being closed, which helps users identify unclosed resources [[commit:def9f1c320fd416c8ab8a5359afa36467ad831ad]]. Additionally, the changes prevented `httpx.Client` and `httpx.AsyncClient` from sending requests after they have been closed [[pr:1197]].",
+   "citations": [
+    {
+     "id": "pr:1197",
+     "quote": "As a part of https://github.com/encode/httpx/issues/871 it has been decided to prevent `httpx.Client` and `httpx.AsyncClient` from sending requests after being closed."
+    },
+    {
+     "id": "issue:871",
+     "quote": "Add warning about unclosed AsyncClient"
+    },
+    {
+     "id": "commit:def9f1c320fd416c8ab8a5359afa36467ad831ad",
+     "quote": "Made Client and AsyncClient checking for being closed in __del__ (#871)\n\n* Changed the AsyncClient closing warning type from ResourceWarning (which is too quiet) to UserWarning  (#871)"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1197",
+    "pr:1219",
+    "pr:1083",
+    "issue:871",
+    "pr:1346",
+    "issue:1813",
+    "pr:1576",
+    "issue:1042",
+    "commit:def9f1c320fd416c8ab8a5359afa36467ad831ad",
+    "issue:1332"
+   ],
+   "context_ids": [
+    "pr:1197",
+    "pr:1219",
+    "pr:1083",
+    "issue:871",
+    "pr:1346",
+    "issue:1813",
+    "pr:1576",
+    "issue:1042",
+    "commit:def9f1c320fd416c8ab8a5359afa36467ad831ad",
+    "issue:1332"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 7830,
+    "prompt_tokens": 6637,
+    "completion_tokens": 1193,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 6.112,
+   "cited_ids": [
+    "pr:1197",
+    "issue:871",
+    "commit:def9f1c320fd416c8ab8a5359afa36467ad831ad"
+   ],
+   "cited_existing": {
+    "pr:1197": "pr:1197",
+    "issue:871": "issue:871",
+    "commit:def9f1c320fd416c8ab8a5359afa36467ad831ad": "commit:def9f1c320fd416c8ab8a5359afa36467ad831ad"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies the pull request and issue involved, and accurately describes the changes made to httpx/_client.py, including the implementation of a warning in __del__ and the prevention of requests on closed clients.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 2593,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 3,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-065",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_client.py` was changed by a merged pull request that resolved the issue \"Public API tightening\". Why was `httpx/_client.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1185",
+    "issue:1066"
+   ],
+   "gold_answer": "PR #1185 \"Add `Client.auth` setter\" resolved issue #1066 \"Public API tightening\".",
+   "answer_markdown": "The file `httpx/_client.py` was changed by pull request #1155, which was titled \"Set `__module__ = 'httpx'` on everything we expose via the public API.\" This pull request was part of an effort to tighten the public API by ensuring that classes exposed via the public API reported their module as `httpx` rather than their internal implementation module (e.g., `httpx._auth.DigestAuth` became `httpx.DigestAuth`). This change was primarily useful for improving the output of code-introspection tooling and classes that did not define a custom `__repr__` method [[pr:1155]].",
+   "citations": [
+    {
+     "id": "pr:1155",
+     "quote": "Set `__module__ = 'httpx'` on all our public API. Primarily useful for classes that haven't declared a `__repr__` method, but might also improve the output of other code-introspection tooling?"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1083",
+    "pr:1289",
+    "pr:849",
+    "pr:1943",
+    "pr:3796",
+    "file:python/httpx/_client.py",
+    "issue:2184",
+    "release:0.14.0",
+    "pr:1197",
+    "pr:1155"
+   ],
+   "context_ids": [
+    "pr:1083",
+    "pr:1289",
+    "pr:849",
+    "pr:1943",
+    "pr:3796",
+    "file:python/httpx/_client.py",
+    "issue:2184",
+    "release:0.14.0",
+    "pr:1197",
+    "pr:1155"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 4753,
+    "prompt_tokens": 4424,
+    "completion_tokens": 329,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.036,
+   "cited_ids": [
+    "pr:1155"
+   ],
+   "cited_existing": {
+    "pr:1155": "pr:1155"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly identifies the pull request associated with the 'Public API tightening' issue. The correct pull request is #1185, which implemented a setter for 'Client.auth' to address issue #1066, whereas the answer cites PR #1155, which dealt with setting the '__module__' attribute.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1533,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "pr:1155"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 1,
+   "correct": false
+  },
+  {
+   "id": "httpx-why-066",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_client.py` was changed by a merged pull request that resolved the issue \"base_url strips relative path\". Why was `httpx/_client.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1130",
+    "issue:846"
+   ],
+   "gold_answer": "PR #1130 \"Base URL improvements\" resolved issue #846 \"base_url strips relative path\".",
+   "answer_markdown": "The file `httpx/_client.py` was changed in pull request [[pr:1130]] to resolve the issue \"base_url strips relative path\" [[issue:846]]. The pull request improved how `base_url` handles URL joining by ensuring that the `base_url` always includes a trailing slash on the path and that any leading slash on relative URLs is stripped during the join process [[pr:1130]].",
+   "citations": [
+    {
+     "id": "pr:1130",
+     "quote": "So, an alternative implementation that closes #846, prompted by work in #1117. The implementation here handles this by... Always ensuring that base_url includes a trailing slash on the path. Eg. https://www.example.com/subpath/. Always stripping any leading '/' when joining relative URLs."
+    },
+    {
+     "id": "issue:846",
+     "quote": "base_url strips relative path"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:846",
+    "pr:1532",
+    "issue:1498",
+    "pr:3975",
+    "pr:1289",
+    "pr:1083",
+    "issue:1405",
+    "pr:1130",
+    "file:src/httpx/_request.py",
+    "issue:2184"
+   ],
+   "context_ids": [
+    "issue:846",
+    "pr:1532",
+    "issue:1498",
+    "pr:3975",
+    "pr:1289",
+    "pr:1083",
+    "issue:1405",
+    "pr:1130",
+    "file:src/httpx/_request.py",
+    "issue:2184"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 5540,
+    "prompt_tokens": 5211,
+    "completion_tokens": 329,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.476,
+   "cited_ids": [
+    "pr:1130",
+    "issue:846"
+   ],
+   "cited_existing": {
+    "pr:1130": "pr:1130",
+    "issue:846": "issue:846"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #1130 resolved issue #846 regarding base_url, and accurately explains the changes made (ensuring trailing slashes and stripping leading slashes for relative URLs) supported by the evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2168,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-067",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_client.py` was changed by a merged pull request that resolved the issue \"Considering non env-var 'no_proxy' support?\". Why was `httpx/_client.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:1099",
+    "issue:1043"
+   ],
+   "gold_answer": "PR #1099 \"Add support for no-proxy configurations\" resolved issue #1043 \"Considering non env-var 'no_proxy' support?\".",
+   "answer_markdown": "The file `httpx/_client.py` was changed by the merged pull request [[pr:1099]] which resolved the issue \"Considering non env-var 'no_proxy' support?\" [[issue:1043]]. The pull request added support for no-proxy configurations by allowing values in the `proxies` dictionary to optionally be set to `None`, which ensures that no proxy is used for matching URLs [[pr:1099]].",
+   "citations": [
+    {
+     "id": "issue:1043",
+     "quote": "Considering non env-var 'no_proxy' support?"
+    },
+    {
+     "id": "pr:1099",
+     "quote": "This pull request adds support for client configurations like the following... To be more specific, values in the `proxies` dict may optionally be `None`, in which case no proxy is used for matching URLs."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:1043",
+    "pr:1083",
+    "pr:1099",
+    "pr:1122",
+    "issue:3781",
+    "release:0.14.0",
+    "issue:764",
+    "issue:806",
+    "pr:835",
+    "issue:1992"
+   ],
+   "context_ids": [
+    "issue:1043",
+    "pr:1083",
+    "pr:1099",
+    "pr:1122",
+    "issue:3781",
+    "release:0.14.0",
+    "issue:764",
+    "issue:806",
+    "pr:835",
+    "issue:1992"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 5985,
+    "prompt_tokens": 5290,
+    "completion_tokens": 695,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 4.665,
+   "cited_ids": [
+    "issue:1043",
+    "pr:1099"
+   ],
+   "cited_existing": {
+    "issue:1043": "issue:1043",
+    "pr:1099": "pr:1099"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #1099 resolved issue #1043 and explains that it added support for no-proxy configurations by allowing values in the proxies dict to be None.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1882,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-068",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_client.py` was changed by a merged pull request that resolved the issue \"Transport API\". Why was `httpx/_client.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:963",
+    "issue:768"
+   ],
+   "gold_answer": "PR #963 \"Transport API\" resolved issue #768 \"Transport API\".",
+   "answer_markdown": "The file `httpx/_client.py` was changed by the pull request titled \"Transport API\" (pr:963, which closed issue:768). Based on the provided evidence, the text does not contain specific details explaining why `httpx/_client.py` was changed or what that specific pull request did to it.",
+   "citations": [
+    {
+     "id": "pr:963",
+     "quote": "Transport API\nCloses https://github.com/encode/httpx/issues/768"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1083",
+    "pr:1576",
+    "pr:963",
+    "pr:1289",
+    "release:0.14.0",
+    "pr:1515",
+    "pr:3050",
+    "pr:849",
+    "pr:1522",
+    "pr:2525"
+   ],
+   "context_ids": [
+    "pr:1083",
+    "pr:1576",
+    "pr:963",
+    "pr:1289",
+    "release:0.14.0",
+    "pr:1515",
+    "pr:3050",
+    "pr:849",
+    "pr:1522",
+    "pr:2525"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 5594,
+    "prompt_tokens": 5456,
+    "completion_tokens": 138,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 3.025,
+   "cited_ids": [
+    "pr:963"
+   ],
+   "cited_existing": {
+    "pr:963": "pr:963"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": false,
+   "judge_reason": "The answer claims that the provided evidence does not contain details explaining why httpx/_client.py was changed or what the pull request did, failing to synthesize the renaming from dispatch to transport and promoting transports to public API as indicated by the PR context.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1498,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "pr:963"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 1,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-069",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/_client.py` was changed by a merged pull request that resolved the issue \"Too many open files if keep changing proxy\". Why was `httpx/_client.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:826",
+    "issue:824"
+   ],
+   "gold_answer": "PR #826 \"Close proxy dispatch classes on Client.close()\" resolved issue #824 \"Too many open files if keep changing proxy\".",
+   "answer_markdown": "The file `httpx/_client.py` was changed to fix an issue where proxy dispatch classes were not being closed when the client was closed, leading to unclosed connections (or \"too many open files\") when frequently changing proxies [[issue:824], [pr:849]]. The pull request (Pull #826) ensured that proxy dispatch classes are properly closed upon client close [[pr:849]].",
+   "citations": [
+    {
+     "id": "issue:824",
+     "quote": "Too many open files if keep changing proxy"
+    },
+    {
+     "id": "pr:849",
+     "quote": "Close proxy dispatches classes on client close. (Pull #826)"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1083",
+    "release:0.14.0",
+    "issue:824",
+    "issue:1376",
+    "issue:1178",
+    "pr:788",
+    "issue:3781",
+    "pr:1347",
+    "issue:1992",
+    "pr:849"
+   ],
+   "context_ids": [
+    "pr:1083",
+    "release:0.14.0",
+    "issue:824",
+    "issue:1376",
+    "issue:1178",
+    "pr:788",
+    "issue:3781",
+    "pr:1347",
+    "issue:1992",
+    "pr:849"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 6609,
+    "prompt_tokens": 6426,
+    "completion_tokens": 183,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 4.472,
+   "cited_ids": [
+    "issue:824",
+    "pr:849"
+   ],
+   "cited_existing": {
+    "issue:824": "issue:824",
+    "pr:849": "pr:849"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly cites PR #849 as the pull request that resolved the issue, whereas the gold evidence clearly identifies PR #826 as the correct pull request. PR #849 is a release note for version 0.12, which merely lists the fix from PR #826.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 2718,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "pr:849"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 1,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-070",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/dispatch/proxy_http.py` was changed by a merged pull request that resolved the issue \"Drop `Origin` from public API.\". Why was `httpx/dispatch/proxy_http.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:688",
+    "issue:656"
+   ],
+   "gold_answer": "PR #688 \"Drop `Origin` from public API\" resolved issue #656 \"Drop `Origin` from public API.\".",
+   "answer_markdown": "The file `httpx/dispatch/proxy_http.py` was changed as part of the 0.11.0 release, which removed the `request.origin` property and the `httpx.Origin` class from the public API [[pr:737]]. This change was part of a broader effort to stabilize the API, which also included switching to `httpx.Proxy()` for proxy configuration and introducing `httpx.Client()` and `httpx.AsyncClient()` [[pr:737]].",
+   "citations": [
+    {
+     "id": "pr:737",
+     "quote": "The 0.11 release reintroduces our sync support... The `request.origin` property and `httpx.Origin` class are no longer available."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1083",
+    "pr:608",
+    "pr:788",
+    "release:0.14.0",
+    "file:httpx/_dispatch/proxy_http.py",
+    "file:httpx/dispatch/proxy_http.py",
+    "pr:1795",
+    "pr:737",
+    "issue:1992",
+    "pr:849"
+   ],
+   "context_ids": [
+    "pr:1083",
+    "pr:608",
+    "pr:788",
+    "release:0.14.0",
+    "file:httpx/_dispatch/proxy_http.py",
+    "file:httpx/dispatch/proxy_http.py",
+    "pr:1795",
+    "pr:737",
+    "issue:1992",
+    "pr:849"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 4225,
+    "prompt_tokens": 3930,
+    "completion_tokens": 295,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.078,
+   "cited_ids": [
+    "pr:737"
+   ],
+   "cited_existing": {
+    "pr:737": "pr:737"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly identifies the pull request as #737, whereas the gold evidence clearly states that PR #688 was the one that dropped the 'Origin' property and necessitated the change in 'httpx/dispatch/proxy_http.py' to fix a CI failure.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1650,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "pr:737"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 1,
+   "correct": false
+  },
+  {
+   "id": "httpx-why-071",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/models.py` was changed by a merged pull request that resolved the issue \"Make `.elapsed` reflect the entire response time.\". Why was `httpx/models.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:692",
+    "issue:655"
+   ],
+   "gold_answer": "PR #692 \"response.elapsed now reflects entire request/response time.\" resolved issue #655 \"Make `.elapsed` reflect the entire response time.\".",
+   "answer_markdown": "The file `httpx/models.py` was changed by pull request [[pr:351]], which added an `.elapsed` attribute to `Response` objects to track the duration of a request. The pull request resolved issue #338 by implementing logic to track the time taken for a request, which was moved into `BaseClient._get_response()` to capture the response time more accurately.",
+   "citations": [
+    {
+     "id": "pr:351",
+     "quote": "Add `.elapsed` onto Response objects tracking how long a request took. This should fix https://github.com/encode/httpx/issues/338"
+    }
+   ],
+   "retrieved_ids": [
+    "pr:1289",
+    "pr:351",
+    "pr:1943",
+    "pr:1284",
+    "pr:237",
+    "pr:1083",
+    "issue:331",
+    "pr:3670",
+    "pr:849",
+    "pr:2525"
+   ],
+   "context_ids": [
+    "pr:1289",
+    "pr:351",
+    "pr:1943",
+    "pr:1284",
+    "pr:237",
+    "pr:1083",
+    "issue:331",
+    "pr:3670",
+    "pr:849",
+    "pr:2525"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 4573,
+    "prompt_tokens": 4253,
+    "completion_tokens": 320,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.379,
+   "cited_ids": [
+    "pr:351"
+   ],
+   "cited_existing": {
+    "pr:351": "pr:351"
+   },
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly identifies the pull request and issue number. The correct pull request is #692 and the correct issue is #655, as specified in the gold evidence. The answer cites #351 and #338, which are incorrect.",
+   "judge_usage": {
+    "llm_calls": 3,
+    "tokens": 1438,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [
+    "pr:351"
+   ],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 1,
+   "correct": false
+  },
+  {
+   "id": "httpx-why-072",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/models.py` was changed by a merged pull request that resolved the issue \"Any explicit `Content-Type` header should take precedence over the encoding default.\". Why was `httpx/models.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:633",
+    "issue:620"
+   ],
+   "gold_answer": "PR #633 \"Explicit Content-Type headers should take precedence over encoding Content-Type headers.\" resolved issue #620 \"Any explicit `Content-Type` header should take precedence over the encoding default.\".",
+   "answer_markdown": "The provided evidence does not identify the specific pull request that resolved the issue. However, the issue \"Any explicit `Content-Type` header should take precedence over the encoding default\" [[issue:620]] explains that `httpx/models.py` required a change because the library was overwriting user-provided `Content-Type` headers with a default `application/json` value when a `json` argument was passed. The proposed fix in the issue discussion was to change the implementation to use `self.headers.setdefault('Content-Type', content_type)` so that any `Content-Type` header explicitly set by the user would take precedence [[issue:620]].",
+   "citations": [
+    {
+     "id": "issue:620",
+     "quote": "Any explicit `Content-Type` header should take precedence over the encoding default. ... We shouold probably change this... To `self.headers.setdefault('Content-Type', content_type)`, so that if the user has *explicitly* set a Content-Type header that takes precedence."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:620",
+    "pr:2278",
+    "pr:161",
+    "issue:3238",
+    "pr:310",
+    "pr:1289",
+    "pr:1943",
+    "pr:820",
+    "pr:1248",
+    "issue:1413"
+   ],
+   "context_ids": [
+    "issue:620",
+    "pr:2278",
+    "pr:161",
+    "issue:3238",
+    "pr:310",
+    "pr:1289",
+    "pr:1943",
+    "pr:820",
+    "pr:1248",
+    "issue:1413"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 6445,
+    "prompt_tokens": 4766,
+    "completion_tokens": 1679,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 7.695,
+   "cited_ids": [
+    "issue:620"
+   ],
+   "cited_existing": {
+    "issue:620": "issue:620"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": true,
+   "judge_reason": "The answer accurately explains why httpx/models.py was changed based on the issue discussion, noting that explicit Content-Type headers were being overwritten, and correctly cites the issue.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1314,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-073",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/utils.py` was changed by a merged pull request that resolved the issue \"Drop `MessageLoggerASGIMiddleware`\". Why was `httpx/utils.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:573",
+    "issue:571"
+   ],
+   "gold_answer": "PR #573 \"Drop MessageLoggerASGIMiddleware.\" resolved issue #571 \"Drop `MessageLoggerASGIMiddleware`\".",
+   "answer_markdown": "The provided evidence does not contain information about a pull request that resolved the issue \"Drop `MessageLoggerASGIMiddleware`\" or why `httpx/utils.py` was changed in relation to it.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:1083",
+    "pr:1943",
+    "pr:1289",
+    "release:0.14.0",
+    "pr:2652",
+    "issue:2184",
+    "pr:1237",
+    "file:python/httpx/_utils.py",
+    "file:httpx/utils.py",
+    "file:httpx/_utils.py"
+   ],
+   "context_ids": [
+    "pr:1083",
+    "pr:1943",
+    "pr:1289",
+    "release:0.14.0",
+    "pr:2652",
+    "issue:2184",
+    "pr:1237",
+    "file:python/httpx/_utils.py",
+    "file:httpx/utils.py",
+    "file:httpx/_utils.py"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 3640,
+    "prompt_tokens": 3579,
+    "completion_tokens": 61,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 1.926,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.0,
+   "retrieval_hit": false,
+   "context_recall": 0.0,
+   "context_hit": false,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The answer incorrectly claims that the provided evidence does not contain information about the pull request or the issue, whereas the gold evidence clearly points to PR #573 and issue #571.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 549,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-why-074",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/multipart.py` was changed by a merged pull request that resolved the issue \"HTTP Post with files works with Requests but not HTTPX\". Why was `httpx/multipart.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:482",
+    "issue:481"
+   ],
+   "gold_answer": "PR #482 \"Multipart files tweaks\" resolved issue #481 \"HTTP Post with files works with Requests but not HTTPX\".",
+   "answer_markdown": "The provided evidence does not mention any pull request that resolved the issue \"HTTP Post with files works with Requests but not HTTPX\" [issue:481], nor does it explain why `httpx/multipart.py` was changed in connection with that specific issue.",
+   "citations": [],
+   "retrieved_ids": [
+    "pr:2525",
+    "file:python/httpx/_multipart.py",
+    "issue:481",
+    "file:httpx/_multipart.py",
+    "file:httpx/multipart.py",
+    "pr:3877",
+    "pr:2278",
+    "pr:636",
+    "pr:3397",
+    "pr:891"
+   ],
+   "context_ids": [
+    "pr:2525",
+    "file:python/httpx/_multipart.py",
+    "issue:481",
+    "file:httpx/_multipart.py",
+    "file:httpx/multipart.py",
+    "pr:3877",
+    "pr:2278",
+    "pr:636",
+    "pr:3397",
+    "pr:891"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 3801,
+    "prompt_tokens": 3729,
+    "completion_tokens": 72,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 3.878,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #482 resolved issue #481 regarding multipart files and explains the changes made to support None filenames and string contents in the files dictionary.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1351,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-075",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/client.py` was changed by a merged pull request that resolved the issue \"SSL handshake failed on verifying the certificate\". Why was `httpx/client.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:377",
+    "issue:376"
+   ],
+   "gold_answer": "PR #377 \"Propogate Client config to HTTPProxy\" resolved issue #376 \"SSL handshake failed on verifying the certificate\".",
+   "answer_markdown": "The provided evidence does not mention why `httpx/client.py` was changed or what a pull request resolving the issue \"SSL handshake failed on verifying the certificate\" did.",
+   "citations": [],
+   "retrieved_ids": [
+    "issue:376",
+    "pr:3358",
+    "issue:878",
+    "pr:3022",
+    "issue:761",
+    "pr:1570",
+    "issue:1174",
+    "issue:646",
+    "issue:430",
+    "issue:302"
+   ],
+   "context_ids": [
+    "issue:376",
+    "pr:3358",
+    "issue:878",
+    "pr:3022",
+    "issue:761",
+    "pr:1570",
+    "issue:1174",
+    "issue:646",
+    "issue:430",
+    "issue:302"
+   ],
+   "usage": {
+    "llm_calls": 1,
+    "tokens": 7325,
+    "prompt_tokens": 7272,
+    "completion_tokens": 53,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "latency_s": 3.411,
+   "cited_ids": [],
+   "cited_existing": {},
+   "citation_hit": false,
+   "citation_recall": 0.0,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": false,
+   "judge_correct": false,
+   "judge_reason": "The model answer incorrectly claims that the evidence does not contain the answer, whereas the gold evidence clearly states that PR #377 propagated Client config to HTTPProxy to fix SSL verification issues with custom proxies/certificates.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1260,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 0,
+   "n_bad_citations": 0,
+   "correct": false
+  },
+  {
+   "id": "httpx-why-076",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/middleware.py` was changed by a merged pull request that resolved the issue \"h11._util.LocalProtocolError: Too little data for declared Content-Length\". Why was `httpx/middleware.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:310",
+    "issue:309"
+   ],
+   "gold_answer": "PR #310 \"Drop Content-Length headers on GET redirects\" resolved issue #309 \"h11._util.LocalProtocolError: Too little data for declared Content-Length\".",
+   "answer_markdown": "The file `httpx/middleware.py` was changed by pull request #310 [[pr:310]] to resolve the issue \"h11._util.LocalProtocolError: Too little data for declared Content-Length\" [[issue:309]]. The issue occurred because `httpx` was not correctly handling redirects for POST requests; specifically, it was redirecting with a GET request but failing to strip the original `Content-Length` header, which caused protocol errors [[issue:309]]. Pull request #310 addressed this by dropping `Content-Length` headers on GET redirects [[pr:310]].",
+   "citations": [
+    {
+     "id": "issue:309",
+     "quote": "h11._util.LocalProtocolError: Too little data for declared Content-Length"
+    },
+    {
+     "id": "pr:310",
+     "quote": "Drop Content-Length headers on GET redirects"
+    }
+   ],
+   "retrieved_ids": [
+    "issue:309",
+    "pr:310",
+    "issue:1482",
+    "pr:898",
+    "file:httpx/_middleware.py",
+    "file:httpx/middleware.py",
+    "issue:767",
+    "commit:f3bdbfb01a06c67cf70138115f7535ede40356c0",
+    "pr:1001",
+    "pr:1943"
+   ],
+   "context_ids": [
+    "issue:309",
+    "pr:310",
+    "issue:1482",
+    "pr:898",
+    "file:httpx/_middleware.py",
+    "file:httpx/middleware.py",
+    "issue:767",
+    "commit:f3bdbfb01a06c67cf70138115f7535ede40356c0",
+    "pr:1001",
+    "pr:1943"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 4363,
+    "prompt_tokens": 3925,
+    "completion_tokens": 438,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.493,
+   "cited_ids": [
+    "issue:309",
+    "pr:310"
+   ],
+   "cited_existing": {
+    "issue:309": "issue:309",
+    "pr:310": "pr:310"
+   },
+   "citation_hit": true,
+   "citation_recall": 1.0,
+   "retrieval_recall": 1.0,
+   "retrieval_hit": true,
+   "context_recall": 1.0,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #310 resolved issue #309 by dropping Content-Length headers on GET redirects, matching the repository history.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 2566,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-077",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/concurrency/base.py` was changed by a merged pull request that resolved the issue \"Concurrency interfaces\". Why was `httpx/concurrency/base.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:252",
+    "issue:249"
+   ],
+   "gold_answer": "PR #252 \"Refactor interfaces\" resolved issue #249 \"Concurrency interfaces\".",
+   "answer_markdown": "The file `httpx/concurrency/base.py` was created and modified as part of pull request `pr:252`, titled \"Refactor interfaces,\" which aimed to isolate concurrency and dispatch logic. This pull request moved the concurrency interfaces into `httpx/concurrency/base.py` and the dispatch interfaces into `httpx/dispatch/base.py`, while also dropping `httpx/interfaces.py` [[pr:252]]. This change was part of an effort to clean up the codebase by separating base interfaces from specific backend implementations [[issue:245]].",
+   "citations": [
+    {
+     "id": "pr:252",
+     "quote": "Move concurrency interfaces into httpx/concurrency/base.py"
+    },
+    {
+     "id": "issue:245",
+     "quote": "Let's also go for concurrency/base.py or concurrency/interfaces.py for the base interfaces, to keep things cleaner."
+    }
+   ],
+   "retrieved_ids": [
+    "issue:245",
+    "file:httpx/concurrency/base.py",
+    "file:httpx/_concurrency.py",
+    "pr:252",
+    "file:httpx/concurrency.py",
+    "file:httpx/concurrency/utils.py",
+    "pr:1199",
+    "file:httpx/concurrency/__init__.py",
+    "pr:1532",
+    "pr:1289"
+   ],
+   "context_ids": [
+    "issue:245",
+    "file:httpx/concurrency/base.py",
+    "file:httpx/_concurrency.py",
+    "pr:252",
+    "file:httpx/concurrency.py",
+    "file:httpx/concurrency/utils.py",
+    "pr:1199",
+    "file:httpx/concurrency/__init__.py",
+    "pr:1532",
+    "pr:1289"
+   ],
+   "usage": {
+    "llm_calls": 3,
+    "tokens": 2327,
+    "prompt_tokens": 2017,
+    "completion_tokens": 310,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "latency_s": 4.119,
+   "cited_ids": [
+    "pr:252",
+    "issue:245"
+   ],
+   "cited_existing": {
+    "pr:252": "pr:252",
+    "issue:245": "issue:245"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer correctly identifies that PR #252 was responsible for the changes to httpx/concurrency/base.py, explains the purpose of the PR (refactoring interfaces to isolate concurrency and dispatch logic), and correctly cites the relevant PR and issue.",
+   "judge_usage": {
+    "llm_calls": 4,
+    "tokens": 1143,
+    "model": "gemini-3.1-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 2,
+   "n_bad_citations": 0,
+   "correct": true
+  },
+  {
+   "id": "httpx-why-078",
+   "repo": "encode/httpx",
+   "category": "why",
+   "variant": "dense",
+   "question": "In encode/httpx, the file `httpx/exceptions.py` was changed by a merged pull request that resolved the issue \"Add request and response properties to Exceptions\". Why was `httpx/exceptions.py` changed, and what did that pull request do?",
+   "gold_ids": [
+    "pr:162",
+    "issue:141"
+   ],
+   "gold_answer": "PR #162 \"Added base class HttpxError with request/response attribute\" resolved issue #141 \"Add request and response properties to Exceptions\".",
+   "answer_markdown": "Pull request [#162](https://github.com/encode/httpx/pull/162) (which resolved issue #141) changed `httpx/exceptions.py` to add `request` and `response` attributes to HTTPX exceptions [[pr:162]].\n\nSpecifically, the PR:\n- Created `HttpxError` as a base class for other HTTPX exceptions [[pr:162]].\n- Added a `request` property/attribute for exceptions occurring during `send` (such as `ConnectTimeout` and `ReadTimeout`) [[pr:162]].\n- Added a `response` property/attribute for `raise_for_status` and redirect errors (such as \"too many redirect\") to align closely with the `requests` API [[pr:162]].",
+   "citations": [
+    {
+     "id": "pr:162",
+     "quote": "I created a HttpxError as base class for other Httpx exception. And added request for exception happening during the \"send\" (e.g. ConnectTimeout, ReadTimeout) and response for raise_for_status and errors linked to \"too many redirect\" (which should be close to the requests API)."
+    }
+   ],
+   "retrieved_ids": [
+    "pr:162",
+    "pr:1083",
+    "pr:1125",
+    "file:python/httpx/_exceptions.py",
+    "file:httpx/_exceptions.py",
+    "file:httpx/exceptions.py",
+    "pr:1943",
+    "pr:1199",
+    "pr:869",
+    "pr:3649"
+   ],
+   "context_ids": [
+    "pr:162",
+    "pr:1083",
+    "pr:1125",
+    "file:python/httpx/_exceptions.py",
+    "file:httpx/_exceptions.py",
+    "file:httpx/exceptions.py",
+    "pr:1943",
+    "pr:1199",
+    "pr:869",
+    "pr:3649"
+   ],
+   "usage": {
+    "llm_calls": 2,
+    "tokens": 4585,
+    "prompt_tokens": 3944,
+    "completion_tokens": 641,
+    "provider": "gemini",
+    "model": "gemini-3.6-flash"
+   },
+   "latency_s": 30.665,
+   "cited_ids": [
+    "pr:162"
+   ],
+   "cited_existing": {
+    "pr:162": "pr:162"
+   },
+   "citation_hit": true,
+   "citation_recall": 0.5,
+   "retrieval_recall": 0.5,
+   "retrieval_hit": true,
+   "context_recall": 0.5,
+   "context_hit": true,
+   "exact_match": true,
+   "judge_correct": true,
+   "judge_reason": "The answer accurately explains why httpx/exceptions.py was changed and what the pull request did, citing the correct PR and matching the gold evidence.",
+   "judge_usage": {
+    "llm_calls": 1,
+    "tokens": 1538,
+    "model": "gemini-3.5-flash-lite",
+    "provider": "gemini"
+   },
+   "citations_unsupported": [],
+   "citations_nonexistent": [],
+   "n_citations": 1,
+   "n_bad_citations": 0,
+   "correct": true
+  }
+ ]
+}
